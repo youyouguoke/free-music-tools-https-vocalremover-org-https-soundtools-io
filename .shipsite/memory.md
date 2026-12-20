@@ -14,6 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
+- 2026-12-20 · This site is positioned as a collection of free music tools, not a single vocal remover: frame chrome/footer copy that way (owner, 2026-12). — why: Owner verbatim: 「我想做的是音乐工具集合站，不是单纯的vocal remover」 (orq_r35dq08ee4). (from run_ba0603ef-05a)
 - 2026-12-20 · Owner positions this site as a music tools collection, not a single vocal remover site; collection framing lives in the footer line ("A collection of free music tools… the vocal remover is the first") and future tool pag — why: Owner 2026-12: 「我想做的是音乐工具集合站，不是单纯的vocal remover」 — approved copy keeps the vocal-remover routes, so the collection identity is carried by the site's own chrome copy. (from run_ba0603ef-05a)
 
 ## Open issues
