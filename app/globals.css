@@ -755,7 +755,6 @@ body {
   cursor: pointer;
 }
 .ft-add-another:hover { border-color: var(--accent); }
-.ft-add-another .ft-hidden-input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
 .ft-settings {
   display: grid;
