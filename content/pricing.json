@@ -7,15 +7,12 @@
     {
       "label": "Open the free tool",
       "href": "/",
-      "primary": false
+      "primary": true
     },
     {
-      "label": "Get Pro",
-      "href": "checkout",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
+      "label": "Paid plans — coming soon",
+      "href": "#plans",
+      "primary": false
     }
   ],
   "sections": [

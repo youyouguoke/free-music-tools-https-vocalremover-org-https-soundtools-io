@@ -1,27 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
 
 export type PlanItem = { title: string; body: string };
-
-// Checkout anchors. Each paid tier gets its own link; the monthly/annual
-// toggle only switches which set is visible — both sets stay in the HTML.
-function checkoutHref(tier: string, period: "month" | "year") {
-  return period === "month"
-    ? `/api/pay/checkout?plan=${tier}`
-    : `/api/pay/checkout?plan=${tier}&period=year`;
-}
-
-function checkoutAttrs(tier: string, period: "month" | "year") {
-  return {
-    "data-shipsite-checkout": "",
-    "data-product": tier,
-    "data-shipsite-cta": "",
-    "data-shipsite-moment": "page",
-    "data-shipsite-offer": tier,
-  } as const;
-}
 
 export default function PricingPlans({
   id,
@@ -41,11 +23,6 @@ export default function PricingPlans({
   t: UiStrings;
 }) {
   const [billing, setBilling] = useState<"month" | "year">("month");
-  const [payReady, setPayReady] = useState(false);
-  useEffect(() => {
-    fetch("/api/pay/status").then((r) => r.json()).then((p) => setPayReady(p?.ready === true)).catch(() => {});
-  }, []);
-
   return (
     <section id={id} className="plan-area">
       <div className="billing-toggle" role="group" aria-label="Billing period">
@@ -84,20 +61,9 @@ export default function PricingPlans({
           </p>
           <p className="plan-terms" hidden={billing !== "year"}>{t.billedYearly} $75</p>
           <p>{billing === "month" ? proMonthly.body : proYearly.body}</p>
-          {payReady ? (
-            <a
-              className="btn btn-primary"
-              href={checkoutHref("pro", billing)}
-              {...checkoutAttrs("pro", billing)}
-              data-billing={billing}
-            >
-              {t.choosePro ?? "Get Pro"}
-            </a>
-          ) : (
-            <button type="button" className="btn btn-primary" disabled>
-              {t.payPending ?? "Checkout coming soon"}
-            </button>
-          )}
+          <button type="button" className="btn btn-primary" disabled data-billing={billing}>
+            {t.payPending ?? "Checkout coming soon"}
+          </button>
         </article>
 
         <article className="plan-card">
@@ -109,20 +75,9 @@ export default function PricingPlans({
           </p>
           <p className="plan-terms" hidden={billing !== "year"}>{t.billedYearly} $150</p>
           <p>{billing === "month" ? studioMonthly.body : studioYearly.body}</p>
-          {payReady ? (
-            <a
-              className="btn btn-secondary"
-              href={checkoutHref("studio", billing)}
-              {...checkoutAttrs("studio", billing)}
-              data-billing={billing}
-            >
-              {t.chooseStudio ?? "Get Studio"}
-            </a>
-          ) : (
-            <button type="button" className="btn btn-secondary" disabled>
-              {t.payPending ?? "Checkout coming soon"}
-            </button>
-          )}
+          <button type="button" className="btn btn-secondary" disabled data-billing={billing}>
+            {t.payPending ?? "Checkout coming soon"}
+          </button>
         </article>
       </div>
     </section>

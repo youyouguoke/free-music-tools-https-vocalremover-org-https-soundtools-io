@@ -584,7 +584,7 @@ body {
 .text-link { color: var(--secondary); font-weight: 600; }
 
 /* pricing / contact / legal reading column */
-.reading-column { max-width: 76ch; margin: 0 auto; width: 100%; min-width: 0; }
+.reading-column { max-width: 76ch; margin: 0; width: 100%; min-width: 0; }
 .reading-column > * { min-width: 0; }
 .page-lede { color: var(--text-muted); margin: 0 0 10px; }
 .points-list {

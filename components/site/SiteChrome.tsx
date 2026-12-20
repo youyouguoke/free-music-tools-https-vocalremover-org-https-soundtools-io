@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
-import { AccountArea } from "@/components/AccountArea";
 import { SiteEvents } from "@/components/SiteEvents";
 
 /**
@@ -12,8 +11,15 @@ import { SiteEvents } from "@/components/SiteEvents";
  * No hairline rules: the footer is a tone step, not a bordered band.
  */
 
-export function SiteHeader({ config }: { config: SiteConfig }) {
-  const pathname = usePathname() ?? "/";
+export function SiteHeader({
+  config,
+  currentPath,
+}: {
+  config: SiteConfig;
+  currentPath?: string;
+}) {
+  const routePath = usePathname() ?? "/";
+  const pathname = currentPath ?? routePath;
   const [open, setOpen] = useState(false);
   useEffect(() => {
     if (!open) return;
@@ -27,11 +33,15 @@ export function SiteHeader({ config }: { config: SiteConfig }) {
       <SiteEvents />
       <div className="ss-container site-header-inner">
         <a className="brand" href="/" aria-label="Vocal Remover home">
+          {config.brandLogo ? (
+            <img className="brand-logo" src={config.brandLogo} alt="" width={26} height={26} />
+          ) : (
           <svg width="26" height="26" viewBox="0 0 48 48" aria-hidden="true">
             <rect x="4" y="18" width="8" height="12" rx="4" fill="#45d8c8" />
             <rect x="18" y="6" width="8" height="36" rx="4" fill="#f24fa0" />
             <rect x="32" y="14" width="8" height="20" rx="4" fill="#45d8c8" />
           </svg>
+          )}
           {config.brandName ?? "Vocal Remover"}
         </a>
         <nav className="site-nav" aria-label="Main">
@@ -42,7 +52,6 @@ export function SiteHeader({ config }: { config: SiteConfig }) {
           ))}
         </nav>
         <div className="site-header-actions">
-          <AccountArea />
           <button
             type="button"
             className="menu-btn"
@@ -65,7 +74,6 @@ export function SiteHeader({ config }: { config: SiteConfig }) {
                 {item.label}
               </a>
             ))}
-            <AccountArea layout="list" />
           </nav>
         </div>
       ) : null}
