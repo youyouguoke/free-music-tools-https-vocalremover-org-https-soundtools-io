@@ -7,7 +7,7 @@ import { formatMessage, type UiStrings } from "@/lib/ui-strings";
  * The Vocal Remover tool: centre-channel cancellation, entirely in the browser.
  * Ported from the approved prototype (Lucian #032 drag-and-drop, MIT, in the
  * dropzone markup) into React with the plan's attribute contract:
- *   section[data-capability="browser-vocal-remover"][data-operation="tool-spec"][data-state]
+ *   section[data-capability="vocal-remover"][data-operation="tool-spec"][data-state]
  *   primary button in .capability-actions button.primary, result in [data-tool-output],
  *   progress with role=progressbar and the stage in words.
  * State widgets are mutually exclusive via [data-state] scoping in CSS.
@@ -318,7 +318,7 @@ export default function VocalRemoverTool({ t, example }: {
   return (
     <section
       className="vr-tool ss-tool"
-      data-capability="browser-vocal-remover"
+      data-capability="vocal-remover"
       data-operation="tool-spec"
       data-state={state === "done" ? "result" : state}
       aria-label={t.vocalRemover}
