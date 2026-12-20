@@ -1,48 +1,29 @@
 {
-  "title": "Privacy Policy — Vocal Remover",
-  "description": "Song files are processed in your browser and never uploaded. What this site stores, who else sees it, and how to have it deleted.",
+  "title": "Privacy Policy — Music Tools",
+  "description": "How Music Tools handles your audio files: free tools run on your device and upload nothing, and this page lists the small data the site itself keeps.",
   "h1": "Privacy Policy",
-  "heroText": "Short version: your song files never leave your device, so this site physically cannot store, read or leak them. The rest covers the small amount of data an account or a payment creates.",
+  "heroText": "This page explains what happens to your files and your data on Music Tools. The short version: the free tools run on your own device and never upload your audio; only paid vocal separations send a file to the site's server.",
   "ctas": [],
   "sections": [
     {
-      "id": "data-we-handle",
-      "title": "What this site handles",
-      "body": "Three kinds of data touch this site, and only one of them leaves your browser:",
-      "items": [
-        {
-          "title": "Song files",
-          "body": "Read and processed entirely in your browser, then saved back by you. They are never uploaded, never stored, never seen by anyone here."
-        },
-        {
-          "title": "Account email",
-          "body": "Kept while your account is open, used for sign-in, receipts and plan notices, and deleted on request."
-        },
-        {
-          "title": "Payment details",
-          "body": "Held by our payment provider at checkout, never by this site. We see only that a payment succeeded."
-        }
-      ]
+      "id": "files",
+      "title": "Your audio files",
+      "body": "When you convert, cut, join, retune or clean a file with the free tools, the work happens inside your browser. That file is never uploaded to any server, and closing the tab leaves no copy behind. The one exception is vocal separation on a paid plan: that job runs on the site's server, so the file you open there is sent to it for processing."
     },
     {
-      "id": "processors",
-      "title": "Who else is involved",
-      "body": "Sign-in runs through our sign-in provider and payments through our payment provider. Neither receives your song files, because those never leave your browser."
+      "id": "data-kept",
+      "title": "Data the site keeps",
+      "body": "If you buy a plan, the payment provider processes the payment and keeps a record of the purchase tied to the email you used, so the owner can answer billing questions and handle refunds. The site does not build advertising profiles and does not sell data."
     },
     {
-      "id": "cookies-line",
+      "id": "cookies",
       "title": "Cookies",
-      "body": "Only the functional cookies sign-in and checkout need — no advertising and no tracking. Details are in our [cookie notice](/cookies/)."
+      "body": "Cookies used on this site, and how to control them, are listed on the [cookies policy](/cookies/)."
     },
     {
-      "id": "rights",
-      "title": "Your rights",
-      "body": "Ask for your account data to be deleted through the [contact form](/contact/) and it is removed, along with the account itself."
-    },
-    {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "id": "contact",
+      "title": "Questions or deletion requests",
+      "body": "Write through the [contact form](/contact/), saying what you want deleted and the email the purchase was made with."
     }
   ],
   "schema": {
@@ -51,8 +32,7 @@
     "headline": "Privacy Policy",
     "publisher": {
       "@type": "Organization",
-      "name": "Vocal Remover"
-    },
-    "url": "https://site.example/privacy/"
+      "name": "Music Tools"
+    }
   }
 }

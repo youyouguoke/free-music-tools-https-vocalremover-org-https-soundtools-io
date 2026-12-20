@@ -1,0 +1,178 @@
+{
+  "title": "Extract Audio from Video — Video to MP3 Online | Music Tools",
+  "description": "Extract audio from video free in your browser. Save any video file as MP3, WAV, M4A, FLAC or OGG at your chosen quality. Nothing is uploaded, no sign-up.",
+  "h1": "Extract Audio from Video",
+  "heroText": "This page turns a video file into an audio file. Drop in an MP4, MOV, MKV or WebM, pick your format, and download the sound track alone — the picture is stripped away, the sound is kept whole. It is the same free audio converter the site runs, preset for video files, and every conversion happens on your own device, so the file never leaves your computer.",
+  "ctas": [
+    {
+      "label": "Extract the audio now",
+      "href": "/extract-audio-from-video/",
+      "primary": true
+    },
+    {
+      "label": "Convert between audio formats",
+      "href": "/audio-converter/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Extract audio from video",
+      "body": "The tool sits right here. Choose a video file from your device, select the output format and quality, and start the conversion. When it finishes, the audio downloads straight from your browser."
+    },
+    {
+      "id": "how-it-works",
+      "title": "How video-to-audio extraction works",
+      "body": "A video file is really two things stored together: a picture stream and a sound stream. Extracting audio means keeping the sound stream and dropping the picture, not re-recording anything, so the quality of the sound you get is the quality the video carried.",
+      "steps": [
+        {
+          "title": "Open your video",
+          "body": "Pick any video file you have: MP4, MOV, MKV, WebM and other common containers all work. A lecture recording, a concert film, a screen capture — the tool reads the sound track inside it."
+        },
+        {
+          "title": "Choose the format",
+          "body": "MP3 is the safe default: it plays everywhere and stays small. WAV keeps the sound uncompressed for editing. M4A suits phones, FLAC suits archiving, OGG suits some game engines and web players."
+        },
+        {
+          "title": "Set the quality",
+          "body": "For MP3 you can pick a bitrate; for other formats a sample rate. Higher numbers keep more detail and make a bigger file. For spoken word, a modest bitrate is usually enough; for music, choose higher."
+        },
+        {
+          "title": "Convert and download",
+          "body": "The conversion runs with the browser's own media tools, on your device. A ten-minute video typically takes well under a minute on a normal laptop, and the finished audio file downloads directly. Nothing is uploaded at any point."
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "title": "What this tool does not do",
+      "body": "A few honest limits, so you know what to expect before you start.",
+      "items": [
+        {
+          "title": "It cannot separate voices from music",
+          "body": "Extraction keeps the whole sound track. If you want the vocals alone or the backing alone, use the acapella extractor and vocal remover instead — that is a different job that needs a separation model."
+        },
+        {
+          "title": "It needs a recent browser",
+          "body": "The conversion uses capabilities built into modern browsers. An old browser or a locked-down work laptop may refuse to run it; a current Chrome, Edge, Firefox or Safari on a normal desktop or laptop is fine."
+        },
+        {
+          "title": "Long files take long",
+          "body": "A two-hour film is a two-hour sound track to write. It will finish, but give it time and keep the tab open until the download starts."
+        },
+        {
+          "title": "DRM-protected streams are out",
+          "body": "Files bought with copy protection, or downloads from streaming apps, are encrypted and cannot be read here. This tool works on ordinary video files you own."
+        }
+      ]
+    },
+    {
+      "id": "when-to-use",
+      "title": "When you need the sound out of a video",
+      "body": "The same video file serves many audio jobs, and this is usually the first step.",
+      "items": [
+        {
+          "title": "Ringtones and clips",
+          "body": "Extract the track, then trim the part you want with the MP3 cutter and set your fade points in the same pass."
+        },
+        {
+          "title": "Podcasts from camera files",
+          "body": "An interview filmed on a phone becomes an audio episode in one step. Join several parts together afterwards with the audio joiner if you recorded in segments."
+        },
+        {
+          "title": "Slowing a passage down",
+          "body": "Musicians pull the audio out of a performance video, then change its speed without changing pitch to study a fast solo note by note."
+        }
+      ]
+    },
+    {
+      "id": "formats",
+      "title": "Which format to pick",
+      "body": "One table, so you can choose before you convert.",
+      "table": {
+        "caption": "Output formats this tool writes",
+        "columns": [
+          "Format",
+          "Best for",
+          "File size"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "MP3",
+              "Sharing, phones, everyday listening",
+              "Small"
+            ],
+            "status": "working",
+            "recordKey": "fmt-mp3",
+            "observedAt": "2026-12-20"
+          },
+          {
+            "cells": [
+              "WAV",
+              "Editing, archiving the original quality",
+              "Largest"
+            ],
+            "status": "working",
+            "recordKey": "fmt-wav",
+            "observedAt": "2026-12-20"
+          },
+          {
+            "cells": [
+              "M4A",
+              "iPhone and Apple ecosystem",
+              "Small"
+            ],
+            "status": "working",
+            "recordKey": "fmt-m4a",
+            "observedAt": "2026-12-20"
+          },
+          {
+            "cells": [
+              "FLAC",
+              "Lossless music libraries",
+              "Large"
+            ],
+            "status": "working",
+            "recordKey": "fmt-flac",
+            "observedAt": "2026-12-20"
+          },
+          {
+            "cells": [
+              "OGG",
+              "Web players, some game engines",
+              "Small"
+            ],
+            "status": "working",
+            "recordKey": "fmt-ogg",
+            "observedAt": "2026-12-20"
+          }
+        ],
+        "lastCheckedAt": "2026-12-20"
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does extracting the audio reduce its quality?",
+      "answer": "No. The sound stream is copied out of the video file, not re-recorded, so it starts at the same quality the video carried. Quality changes only where a format demands it: MP3 compresses, WAV and FLAC keep every sample. If your video's audio is 128 kbps, that is what you get."
+    },
+    {
+      "question": "Which video files can I open here?",
+      "answer": "Ordinary files you have on your device: MP4, MOV, MKV, WebM and most other common containers. Encrypted downloads from streaming services will not open, because their sound is copy-protected. A very long file converts fine but takes proportionally longer."
+    },
+    {
+      "question": "Where does my video go when I use this?",
+      "answer": "Nowhere. The conversion runs on your own device inside the browser, and the video is never uploaded to a server. That is why it works with no sign-up, and why a big file is only as fast as your machine."
+    },
+    {
+      "question": "Can I get just the vocals or just the music from a video?",
+      "answer": "Not on this page. Extraction gives you the complete sound track. To split a song into vocals and backing, open the extracted audio in the vocal remover, which separates the two into an acapella and an instrumental."
+    },
+    {
+      "question": "Is it really free?",
+      "answer": "Yes. Converting files this way runs on your own device, so it needs no account and the site places no per-use cap on it. The paid plans on the pricing page buy something else: AI vocal separations, sold in monthly allowances of 30 or 100, that need a stronger cloud model."
+    }
+  ]
+}

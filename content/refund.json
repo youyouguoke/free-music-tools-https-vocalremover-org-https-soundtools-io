@@ -1,25 +1,82 @@
 {
-  "title": "Refund Policy — Vocal Remover",
-  "description": "Refund Policy for Vocal Remover: data practices, commitments, and how to reach the operator.",
-  "h1": "Refund Policy",
-  "heroText": "This page states the refund policy for Vocal Remover. Practices change only after this page is updated.",
-  "ctas": [],
-  "sections": [
+  "title": "Refunds & Cancellation — Music Tools",
+  "description": "How to cancel a Music Tools subscription and request a refund. One-time credits never expire, and cancelling stops the next renewal.",
+  "h1": "Refunds & Cancellation",
+  "heroText": "",
+  "ctas": [
     {
-      "id": "refund",
-      "title": "Refund",
-      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
+      "label": "Contact us about a refund",
+      "href": "/contact/",
+      "primary": true
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "label": "See plans and prices",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "cancel-a-subscription",
+      "title": "Cancel a subscription",
+      "body": "You can cancel either paid plan at any time. Cancelling stops the next renewal; your plan stays active until the end of the period you already paid for.",
+      "steps": [
+        {
+          "title": "Open the payment provider's subscription page",
+          "body": "Use the same account and payment method you paid with. Your receipt email links to it."
+        },
+        {
+          "title": "Choose cancel",
+          "body": "The plan runs to the end of its paid month or year, then stops. No further charge is made."
+        }
+      ]
+    },
+    {
+      "id": "what-you-keep",
+      "title": "What you keep after cancelling",
+      "body": "Cloud separations bought as a one-time pack never expire, so a cancellation does not touch them. Monthly plan allowances reset while the plan is active; unused monthly allowances do not carry over after the plan ends."
+    },
+    {
+      "id": "request-a-refund",
+      "title": "Request a refund",
+      "body": "Write to us through the form on the contact page. Include the email address you paid with, the date of the charge, and what went wrong — a double charge, a cloud separation that failed, or a plan bought by mistake. We read every message and reply to the address on the request."
+    },
+    {
+      "id": "what-refunds-cover",
+      "title": "What refunds cover",
+      "body": "A failed cloud separation that never returned a usable result is refunded. Charges made in error are refunded. Change of mind after significant use of a monthly plan is judged case by case; the free on-device tools, which need no account and process files like an audio conversion between formats or an extract-audio-from-video job entirely in your browser, let you try the core of the site before paying."
+    },
+    {
+      "id": "the-free-alternative",
+      "title": "Before you pay",
+      "body": "Every browser-based tool on Music Tools is free and needs no sign-in, so you can confirm the site does what you need before any purchase. Cloud separation is the only paid step."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will I be charged again after I cancel?",
+      "answer": "No. Cancelling stops the next renewal. Your plan keeps its monthly cloud separations until the end of the period you already paid for, then closes without a further charge."
+    },
+    {
+      "question": "Do one-time credits expire?",
+      "answer": "No. A pack of cloud separations bought once stays on your account until you use it, whether that takes a month or a year. Cancelling a subscription never removes them."
+    },
+    {
+      "question": "How do I ask for my money back?",
+      "answer": "Send a message through the contact page form. Give the email you paid with, the charge date, and a short description of the problem. Failed cloud separations and charges made in error are refunded."
+    },
+    {
+      "question": "Can I get a refund if I simply changed my mind?",
+      "answer": "We judge unused plans bought recently case by case — write to us and say what happened. The free tools that run on your own device cover most everyday jobs, so a plan is only needed for cloud separation."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Refund Policy",
-    "dateModified": "2026-12-20"
+    "name": "Refunds & Cancellation",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Music Tools"
+    }
   }
 }

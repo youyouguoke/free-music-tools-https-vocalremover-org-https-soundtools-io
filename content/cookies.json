@@ -1,25 +1,33 @@
 {
-  "title": "Cookie Policy — Vocal Remover",
-  "description": "Cookie Policy for Vocal Remover: data practices, commitments, and how to reach the operator.",
-  "h1": "Cookie Policy",
-  "heroText": "This page states the cookie policy for Vocal Remover. Practices change only after this page is updated.",
+  "title": "Cookies Policy — Music Tools",
+  "description": "The cookies Music Tools sets: what each one does, how long it lasts, and how to block or delete cookies in your browser.",
+  "h1": "Cookies Policy",
+  "heroText": "This page lists the cookies Music Tools sets and how to control them.",
   "ctas": [],
   "sections": [
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "id": "essential",
+      "title": "Essential cookies",
+      "body": "These keep a signed-in session working after you buy a plan, so the site can show your remaining allowance. They are set only after a purchase and do not track you anywhere else."
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "preferences",
+      "title": "Preference storage",
+      "body": "Choices you make in the tools, such as a preferred output format, are remembered on your device so the tool opens ready next time. This is local browser storage, not a tracking cookie."
+    },
+    {
+      "id": "control",
+      "title": "Controlling cookies",
+      "body": "Every browser lets you block or delete cookies in its settings; blocking essential cookies will break sign-in on the site. Questions about this policy go through the [contact form](/contact/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Cookie Policy",
-    "dateModified": "2026-12-20"
+    "@type": "Article",
+    "headline": "Cookies Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Music Tools"
+    }
   }
 }
