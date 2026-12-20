@@ -10,24 +10,89 @@
 // `uiStringsFor(language)` to its "use client" tool as a prop; the tool
 // renders `t.someKey`. This module imports nothing, so a client component
 // that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  // Vocal Remover tool
+  openAudioFile: "Open audio file",
+  dropHint: "Drop an MP3, WAV, FLAC or M4A here, or pick one — the file never leaves your device.",
+  changeFile: "Choose a different file",
+  removeFile: "Remove file",
+  separate: "Separate vocals",
+  separateNotReady: "Open a song first",
+  separateWorking: "Separating…",
+  stageReading: "Reading the file…",
+  stageCancelling: "Cancelling the centre channel…",
+  stageWriting: "Writing WAV files…",
+  stageDone: "Done",
+  secondsLeft: "{seconds}s left",
+  errorDecode: "This browser could not read that file. Try a WAV or MP3 export of the song.",
+  errorTooLarge: "That file is over {limit}. Trim it or export a smaller version first.",
+  monoWarning: "This mix is mono — centre cancellation works best on stereo.",
+  instrumental: "Instrumental",
+  vocals: "Vocals",
+  original: "Original",
+  play: "Play",
+  pause: "Pause",
+  playInstrumental: "Play instrumental",
+  pauseInstrumental: "Pause instrumental",
+  playVocals: "Play vocals",
+  pauseVocals: "Pause vocals",
+  volume: "Volume",
+  volumeInstrumental: "Instrumental volume",
+  volumeVocals: "Vocals volume",
+  download: "Download",
+  downloadInstrumental: "Download instrumental (WAV)",
+  downloadVocals: "Download vocals (WAV)",
+  startOver: "Separate another song",
+  vocalRemover: "Vocal remover",
+  // Tool example (licensed sample pair shown beside the tool)
+  exampleHeading: "Hear a finished separation",
+  exampleBody: "A finished job from a freely licensed track, separated by this page's own tool.",
+  exampleSource: "Sample: “{title}” by {artist} ({license}).",
+  exampleSourceLink: "Source recording on Wikimedia Commons",
+  playOriginal: "Play original",
+  pauseOriginal: "Pause original",
+  playExampleInstrumental: "Play example instrumental",
+  pauseExampleInstrumental: "Pause example instrumental",
+  playExampleVocals: "Play example vocals",
+  pauseExampleVocals: "Pause example vocals",
+  downloadExample: "Download this example (WAV)",
+  tryExample: "Use this example in the tool",
+  exampleLoadFailed: "Could not load the example file.",
+  downloadExampleInstrumental: "Download example instrumental (WAV)",
+  downloadExampleVocals: "Download example vocals (WAV)",
+  payPending: "Checkout coming soon",
+  // Chrome
+  menu: "Menu",
+  backToTop: "Back to the vocal remover",
+  // Contact form
+  yourName: "Your name",
+  yourEmail: "Your email",
+  yourMessage: "Your message",
+  send: "Send message",
+  sending: "Sending…",
+  enterValidEmail: "Enter a valid email address",
+  fillEverything: "Fill in your name, email and message first.",
+  contactSent: "Thanks — your message is in. We reply by email.",
+  contactFailed: "That did not go through. Try again in a moment, or write to the address on this page.",
+  // Pricing
+  monthly: "Monthly",
+  yearly: "Yearly",
+  perMonth: "/month",
+  perYear: "/year",
+  billedYearly: "billed yearly",
+  choosePro: "Get Pro — $7.50 first month",
+  chooseStudio: "Get Studio — $15 first month",
+  choose: "Choose",
+  currentPlan: "Current plan",
+  free: "Free",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
 export type UiStrings = Record<UiStringKey, string>;
 
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
+/** Each secondary language, keyed by its locale code. */
 const translations: Record<string, Partial<UiStrings>> = {
 };
 
@@ -38,17 +103,12 @@ export function uiStringsFor(language: string): UiStrings {
   return { ...primary, ...own } as UiStrings;
 }
 
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
+/** Fill "{name}" slots. */
 export function formatMessage(template: string, values: Record<string, string | number>): string {
   return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
 }
 
-/** A number as this language writes it (1,234.5 or 1.234,5). */
+/** A number as this language writes it. */
 export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
   return new Intl.NumberFormat(language || "en", options).format(value);
-}
-
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
-export function formatPrice(amount: number, currency: string, language: string): string {
-  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
 }

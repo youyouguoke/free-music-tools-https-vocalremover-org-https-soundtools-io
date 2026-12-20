@@ -1,0 +1,82 @@
+import { inlineMd } from "@/lib/inline-md";
+import { uiStringsFor } from "@/lib/ui-strings";
+import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import VocalRemoverTool from "./VocalRemoverTool";
+import type { NativeRouteProps } from "./registry";
+
+export default function HomePage({ content, config }: NativeRouteProps) {
+  const t = uiStringsFor(config.language);
+
+  return (
+    <>
+      <SiteHeader config={config} />
+      <main id="main">
+        <section className="tool-stage" id="remover" aria-labelledby="page-title">
+          <h1 id="page-title" className="stage-title">{content.h1}</h1>
+          <VocalRemoverTool
+            t={t}
+            example={{
+              original: "/examples/original.wav",
+              instrumental: "/examples/instrumental.wav",
+              vocals: "/examples/vocals.wav",
+              title: "Maple Leaf Rag",
+              artist: "United States Air Force Band, Strolling Strings",
+              license: "public domain",
+              source: "https://commons.wikimedia.org/wiki/File:Maple_Leaf_Rag_-_United_States_Air_Force_Band.ogg",
+            }}
+          />
+          <p className="stage-intro">{inlineMd(content.heroText)}</p>
+        </section>
+
+        {content.sections.map((section) => (
+          <section className="page-section" id={section.id} key={section.id}>
+            <div className="section-inner">
+              <h2>{section.title}</h2>
+              {"steps" in section && section.steps ? (
+                <>
+                  <p className="section-lede">{inlineMd(section.body)}</p>
+                  <ol className="step-grid">
+                    {section.steps.map((step) => (
+                      <li key={step.title}>
+                        <h3>{step.title}</h3>
+                        <p>{inlineMd(step.body)}</p>
+                      </li>
+                    ))}
+                  </ol>
+                </>
+              ) : (
+                <>
+                  <p className="section-lede">{inlineMd(section.body)}</p>
+                  <div className="cta-row">
+                    {content.ctas.map((cta) =>
+                      cta.primary ? (
+                        <a className="btn btn-primary" key={cta.href} href={cta.href}>{cta.label}</a>
+                      ) : (
+                        <a className="btn btn-ghost" key={cta.href} href={cta.href}>{cta.label}</a>
+                      ),
+                    )}
+                  </div>
+                </>
+              )}
+            </div>
+          </section>
+        ))}
+
+        <section className="page-section" id="faq">
+          <div className="section-inner">
+            <h2>Frequently asked questions</h2>
+            <div className="faq-list">
+              {(content.faq ?? []).map((item) => (
+                <details key={item.question}>
+                  <summary>{item.question}</summary>
+                  <p>{inlineMd(item.answer)}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
+      <SiteFooter config={config} />
+    </>
+  );
+}

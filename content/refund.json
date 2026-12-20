@@ -1,34 +1,25 @@
 {
   "title": "Refund Policy — Vocal Remover",
-  "description": "When a charge is refunded, how to ask, and how long it takes to arrive back on your card.",
+  "description": "Refund Policy for Vocal Remover: data practices, commitments, and how to reach the operator.",
   "h1": "Refund Policy",
-  "heroText": "Cancelling is the normal way out and needs no refund — it simply stops the next charge. Refunds are for charges that went wrong.",
+  "heroText": "This page states the refund policy for Vocal Remover. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "refund-eligibility",
-      "title": "When a refund is due",
-      "body": "If a charge was taken in error, taken twice, or taken after you cancelled, it is refunded. A charge for a period you used is not refundable — cancelling stops the next one instead."
+      "id": "refund",
+      "title": "Refund",
+      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
     },
     {
-      "id": "refund-process",
-      "title": "How to ask",
-      "body": "Message us through the [contact form](/contact/) with the date of the charge and the plan it was for. We confirm and submit the refund to our payment provider, which returns it to your original payment method."
-    },
-    {
-      "id": "refund-timing",
-      "title": "How long it takes",
-      "body": "Refunds are usually back on your statement within a few business days, depending on your bank or card provider. Plan details and prices live on the [pricing plans](/pricing/) page."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Refund Policy",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Vocal Remover"
-    },
-    "url": "https://site.example/refund/"
+    "@type": "WebPage",
+    "name": "Refund Policy",
+    "dateModified": "2026-12-20"
   }
 }

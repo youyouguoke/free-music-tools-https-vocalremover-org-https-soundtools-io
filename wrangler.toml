@@ -38,7 +38,13 @@ enabled = true
 [env.preview.version_metadata]
 binding = "CF_VERSION_METADATA"
 
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "vocalremover-preview"
+database_id = "ad9dcb89-4d44-41fb-80aa-ae0f1d792bfe"
+
 [env.preview.vars]
+SHIPSITE_PROJECT_ID = "prj_8dba1fa3-bbe"
 NEXT_PUBLIC_SITE_URL = "https://prj-8dba1fa3-bbe-free-music-tool.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 
@@ -58,6 +64,12 @@ enabled = true
 [env.production.version_metadata]
 binding = "CF_VERSION_METADATA"
 
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "vocalremover-db"
+database_id = "cd5b7f0d-adc3-44ba-909a-db7f0b6398db"
+
 [env.production.vars]
+SHIPSITE_PROJECT_ID = "prj_8dba1fa3-bbe"
 NEXT_PUBLIC_SITE_URL = "https://prj-8dba1fa3-bbe-free-music-tool.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
