@@ -1,0 +1,220 @@
+{
+  "title": "Free Audio Converter — MP3, WAV, M4A, FLAC, OGG",
+  "description": "Convert audio files between MP3, WAV, M4A, FLAC and OGG right in your browser. Pick the bitrate or sample rate, extract sound from video, download instantly.",
+  "h1": "Free Audio Converter — MP3, WAV, M4A, FLAC, OGG",
+  "heroText": "Convert any audio file to MP3, WAV, M4A, FLAC or OGG and download the result in seconds. The file is processed on your own device, so nothing is uploaded and your music never leaves your computer. You choose the output format, and you can also set the bitrate or sample rate to match what you need the file for.",
+  "ctas": [
+    {
+      "label": "Convert my file",
+      "href": "/audio-converter/",
+      "primary": true
+    },
+    {
+      "label": "Extract audio from video",
+      "href": "/extract-audio-from-video/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Audio converter",
+      "body": "Drop a file in, choose the format, convert. The converted file is ready to download as soon as the progress bar finishes."
+    },
+    {
+      "id": "formats",
+      "title": "Formats this audio converter handles",
+      "body": "Every format converts to every other, in either direction.",
+      "table": {
+        "caption": "Supported conversions",
+        "columns": [
+          "From",
+          "To",
+          "Typical use"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "MP3",
+              "WAV",
+              "Lossless copy for editing in other tools"
+            ],
+            "status": "working",
+            "recordKey": "conv-mp3-wav",
+            "observedAt": "2026-12-20"
+          },
+          {
+            "cells": [
+              "WAV",
+              "MP3",
+              "Smaller files for phones and messaging apps"
+            ],
+            "status": "working",
+            "recordKey": "conv-wav-mp3",
+            "observedAt": "2026-12-20"
+          },
+          {
+            "cells": [
+              "FLAC",
+              "M4A",
+              "A lossless library turned into Apple-friendly files"
+            ],
+            "status": "working",
+            "recordKey": "conv-flac-m4a",
+            "observedAt": "2026-12-20"
+          },
+          {
+            "cells": [
+              "OGG",
+              "MP3",
+              "Old downloads made playable everywhere"
+            ],
+            "status": "working",
+            "recordKey": "conv-ogg-mp3",
+            "observedAt": "2026-12-20"
+          },
+          {
+            "cells": [
+              "Video (MP4 and similar)",
+              "Any listed format",
+              "The audio track pulled out on its own"
+            ],
+            "status": "working",
+            "recordKey": "conv-video-audio",
+            "observedAt": "2026-12-20"
+          }
+        ],
+        "lastCheckedAt": "2026-12-20"
+      }
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "The conversion runs entirely inside your browser, so a 100 MB WAV never travels over your connection and never sits on anyone else's computer.",
+      "steps": [
+        {
+          "title": "Open your file",
+          "body": "Pick or drag in the audio or video file you want converted. The file stays on your device for the whole job."
+        },
+        {
+          "title": "Choose the output format",
+          "body": "Select mp3, wav, m4a, flac or ogg. Where the format allows it, you also choose the bitrate or the sample rate: a lower bitrate makes a smaller MP3, a higher sample rate keeps more detail for editing."
+        },
+        {
+          "title": "Convert and download",
+          "body": "Conversion runs locally and usually finishes faster than an upload would even start. Download the converted file straight from the result screen."
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "title": "Limits worth knowing before you start",
+      "body": "The tool converts one file at a time, in the browser you already have open.",
+      "items": [
+        {
+          "title": "Very large files need memory",
+          "body": "Conversion happens in your device's memory, so on a phone a very long recording may fail where a desktop handles it fine. Close heavy tabs first."
+        },
+        {
+          "title": "No metadata editing",
+          "body": "The tool converts sound, not tags. Album art and ID3 tags from the source may not carry over; use a tag editor afterwards if they matter."
+        },
+        {
+          "title": "Lossy formats stay lossy",
+          "body": "Converting MP3 to WAV makes a big file but does not restore detail already lost. For real quality gains, convert from the original lossless source."
+        }
+      ]
+    },
+    {
+      "id": "next-steps",
+      "title": "What to do with the converted file",
+      "body": "Conversion is often one step in a longer job. These tools run on the same page set, the same way: nothing is uploaded.",
+      "items": [
+        {
+          "title": "Cut it",
+          "body": "Trim the converted track to a section with the [MP3 cutter](/mp3-cutter/), with optional fade in and fade out for a ringtone."
+        },
+        {
+          "title": "Retune it",
+          "body": "Shift a song into a different key without changing its tempo on the [pitch changer](/pitch-changer/), or slow a practice track down on the [speed changer](/speed-changer/)."
+        },
+        {
+          "title": "Clean it",
+          "body": "Remove steady hiss or hum from a voice recording with the [noise remover](/noise-remover/)."
+        },
+        {
+          "title": "Combine it",
+          "body": "Stitch several converted tracks into one file with the [audio joiner](/audio-joiner/)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this audio converter really free?",
+      "answer": "Yes. Conversion runs on your own device, which costs the site nothing to run, so no account, sign-in or payment is involved. The only paid part of Music Tools is the cloud vocal separation sold on the pricing page; every converter use is free and unmetered."
+    },
+    {
+      "question": "Which formats can I convert between?",
+      "answer": "MP3, WAV, M4A, FLAC and OGG, in any direction, plus video files whose audio track you want out as one of those formats. You pick the output format and, where the format allows it, the bitrate or sample rate."
+    },
+    {
+      "question": "Does converting a file upload it anywhere?",
+      "answer": "No. The conversion runs inside your browser and the file never leaves your device. Only the vocal separation tool sends a file to a server, and only on a paid plan."
+    },
+    {
+      "question": "Why is my converted MP3 bigger at a higher bitrate?",
+      "answer": "Bitrate is the amount of data kept per second of audio. A higher bitrate keeps more detail and produces a larger file; a lower one shrinks the file and loses some fidelity. 192 kbps is a common everyday choice, 320 kbps is near the top of what MP3 can express."
+    },
+    {
+      "question": "Can I make a karaoke version or remove vocals here?",
+      "answer": "Not on this page. Simple conversion cannot split a mix. For a karaoke version or an isolated vocal, use the [vocal remover](/vocal-remover/): the free device path separates a song on your own machine."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Music Tools Audio Converter",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any (browser)",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Browser-based audio converter for MP3, WAV, M4A, FLAC and OGG with bitrate and sample rate options and video audio extraction."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this audio converter really free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Conversion runs on your own device, so no account or payment is involved."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which formats can I convert between?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "MP3, WAV, M4A, FLAC and OGG, in any direction, plus video audio extraction."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does converting a file upload it anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The conversion runs inside your browser."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

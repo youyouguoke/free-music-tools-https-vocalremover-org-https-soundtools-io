@@ -1,0 +1,92 @@
+{
+  "title": "Free Online Vocal Remover — Music Tools",
+  "description": "Free vocal remover that runs in your browser: open a song, get an instrumental and a vocals track, download both. Nothing is uploaded, no account needed.",
+  "h1": "Free Online Vocal Remover",
+  "heroText": "Open a song below and this vocal remover splits it into a karaoke-ready instrumental and an isolated vocals track. The separation runs on your own device, the file is never uploaded, and both tracks download in full for free.",
+  "ctas": [
+    {
+      "label": "Open a song to remove vocals",
+      "href": "/vocal-remover/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "The tool",
+      "body": "The vocal remover sits right here. Choose an mp3, wav, m4a, flac or ogg file from your device and wait a few seconds: you get two players, one for the instrumental and one for the vocals, each with its own download button."
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it separates the vocals",
+      "body": "The tool uses center-channel cancellation, and knowing what that means tells you when it will work well.",
+      "steps": [
+        {
+          "title": "Read the stereo field",
+          "body": "Most pop, rock and folk mixes place the lead vocal in the exact center of the stereo image, with guitars, keyboards and ambience spread to the sides."
+        },
+        {
+          "title": "Cancel the center",
+          "body": "The tool subtracts the center channel from the sides and isolates the center on its own. What was centered — usually the vocal — ends up in one track; what was spread — the instruments — ends up in the other."
+        },
+        {
+          "title": "Render both tracks",
+          "body": "The two results are built entirely on your device, so a three-minute song is ready in seconds even on a modest laptop, and neither track is ever sent over the internet."
+        },
+        {
+          "title": "Use the result",
+          "body": "The instrumental works as a karaoke version or a backing track for cover videos; the vocal-only track is handy as an acapella for remix practice or transcription. Need a specific format or a shorter clip afterwards? The [audio converter](/audio-converter/) and [MP3 cutter](/mp3-cutter/) take the downloaded file straight in."
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "title": "Where center-channel cancellation falls short",
+      "body": "This method is instant and private, and it is not the same as a studio-quality stem split.",
+      "items": [
+        {
+          "title": "Bleed both ways",
+          "body": "Any instrument mixed dead center — a bass, a snare, a doubled vocal — is treated as vocal and pulled into the vocal track. Expect a faint ghost of those sounds in both results."
+        },
+        {
+          "title": "Mono and heavily mixed songs",
+          "body": "A mono file has no stereo field to cancel against, so separation does not apply. Dense modern productions with effects on the vocal separate less cleanly than a classic stereo mix."
+        },
+        {
+          "title": "The paid alternative",
+          "body": "When you need a cleaner result, the site sells cloud separations that run a stronger separation model with far less bleed. They are a paid feature only — there is no free cloud trial — and the plans and prices are on the [pricing page](/pricing/)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is my song uploaded to a server?",
+      "answer": "No. The separation runs in your browser on your own device, and the file never leaves your computer. That is also why there is no upload wait and no account requirement."
+    },
+    {
+      "question": "What formats can I open and download?",
+      "answer": "You can open mp3, wav, m4a, flac and ogg files. Both results download in the same family of formats, and the converter page can change the format of either track afterwards."
+    },
+    {
+      "question": "Why do instruments still show up in the vocal track?",
+      "answer": "Center-channel cancellation isolates whatever was mixed into the center, and bass, drums or doubled vocals often sit there too. What you hear in the vocal track is that shared center content, not a malfunction."
+    },
+    {
+      "question": "Can I get a cleaner separation without installing anything?",
+      "answer": "Yes, as a paid option: cloud separations run a stronger model with far less bleed. You can compare the plans on the pricing page — the free browser tool stays exactly as it is."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Music Tools Vocal Remover",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any (browser-based)",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+}
