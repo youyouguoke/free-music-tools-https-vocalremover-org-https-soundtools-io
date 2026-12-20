@@ -1,0 +1,16 @@
+{
+  "name": "Vocal Remover",
+  "short_name": "Vocal Remover",
+  "description": "Remove vocals from any song right in your browser. Free, no sign-up, no upload — download the instrumental and vocals tracks instantly.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#17121a",
+  "theme_color": "#17121a",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "title": "Contact Vocal Remover",
+  "description": "Questions about a separation result, billing, a missing feature or your data — write the owner of Vocal Remover directly through the form.",
+  "h1": "Contact Vocal Remover",
+  "heroText": "Vocal Remover is an independent site run by its owner, and messages through the form below land with the person who built the separation engine. There is no ticket queue and no call centre — just tell us what happened and what you expected.",
+  "ctas": [
+    {
+      "label": "See the pricing plans first",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Four kinds of messages are most useful, and each comes with what to include so it can be acted on:",
+      "items": [
+        {
+          "title": "A result that sounds wrong",
+          "body": "Name the song, say roughly where in it the voice bleeds through, and what you expected. Processing stays on your device, so a description of the mix is exactly what we need."
+        },
+        {
+          "title": "A billing question",
+          "body": "Name the plan and roughly when the charge landed. The caps and prices live on the [pricing plans](/pricing/) page, so check there first."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Describe the job you wanted done, not the button you looked for. Requests from people who use the tool every week shape what gets built next."
+        },
+        {
+          "title": "A privacy request",
+          "body": "Say what you want deleted and the email address it is tied to. What counts as account data is listed in our [privacy policy](/privacy/)."
+        }
+      ]
+    },
+    {
+      "id": "cannot-help",
+      "title": "What we cannot help with",
+      "body": "We cannot clear rights to a song or speak for any record label, and we cannot troubleshoot other sites' tools. Everything else about this site is fair game."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact Vocal Remover",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Vocal Remover"
+    },
+    "url": "https://site.example/contact/"
+  }
+}

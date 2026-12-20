@@ -1,0 +1,201 @@
+{
+  "title": "Vocal Remover Pricing Plans — Free Tool & Paid Upgrades",
+  "description": "Free full downloads in your browser, or a paid plan for AI-enhanced quality, 500 MB files and batch jobs. Monthly or yearly, cancel anytime.",
+  "h1": "Vocal Remover pricing plans",
+  "heroText": "Singers, cover artists and remix creators who split songs every week can stay free forever — the browser tool costs nothing and always will. The paid plans buy sharper separation and bigger jobs.",
+  "ctas": [
+    {
+      "label": "Open the free tool",
+      "href": "/",
+      "primary": false
+    },
+    {
+      "label": "Get Pro",
+      "href": "checkout",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "The plans",
+      "body": "Every plan runs the separation on your own device. The difference is the engine behind it and how much work one job can carry.",
+      "items": [
+        {
+          "title": "Free — $0",
+          "body": "The full center-channel separation, with complete unwatermarked downloads in your browser. No account needed."
+        },
+        {
+          "title": "Pro — $7.50 a month",
+          "body": "Everything free, plus an AI-enhanced separation mode for mixes the center-channel trick struggles with. Files up to 500 MB and five files in one job."
+        },
+        {
+          "title": "Pro yearly — $6.25 a month",
+          "body": "The same Pro plan, billed $75 once a year. Save 17% against paying monthly."
+        },
+        {
+          "title": "Studio — $15 a month",
+          "body": "For working sets: the AI-enhanced mode, files up to 2000 MB and twenty files per job."
+        },
+        {
+          "title": "Studio yearly — $12.50 a month",
+          "body": "The same Studio plan, billed $150 once a year. Save 17% against paying monthly."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "One look at the differences:",
+      "table": {
+        "caption": "Plan limits at a glance",
+        "columns": [
+          "Free",
+          "Pro",
+          "Studio"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Separation mode",
+              "Center-channel",
+              "Center-channel + AI-enhanced"
+            ],
+            "status": "working",
+            "recordKey": "mode-row",
+            "observedAt": "2026-12-20",
+            "sourceUrl": "https://site.example/pricing/"
+          },
+          {
+            "cells": [
+              "Max file size",
+              "—",
+              "500 MB"
+            ],
+            "status": "working",
+            "recordKey": "filesize-row",
+            "observedAt": "2026-12-20",
+            "sourceUrl": "https://site.example/pricing/"
+          },
+          {
+            "cells": [
+              "Files per job",
+              "—",
+              "5"
+            ],
+            "status": "working",
+            "recordKey": "filesper-row",
+            "observedAt": "2026-12-20",
+            "sourceUrl": "https://site.example/pricing/"
+          },
+          {
+            "cells": [
+              "Account",
+              "Not needed",
+              "Needed for billing"
+            ],
+            "status": "working",
+            "recordKey": "account-row",
+            "observedAt": "2026-12-20",
+            "sourceUrl": "https://site.example/pricing/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-20"
+      }
+    },
+    {
+      "id": "trust",
+      "title": "How payment works",
+      "body": "Checkout runs on Stripe's hosted payment page; your card details go to Stripe and never touch this site."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I cancel a plan?",
+      "answer": "Yes, anytime. Cancelling stops the next charge and keeps your plan active to the end of the period you already paid for. You keep using it until that date, and nothing you made is deleted."
+    },
+    {
+      "question": "How do refunds work?",
+      "answer": "Cancelling handles most cases. If a charge was taken in error or twice, message us through the [contact form](/contact/) with your receipt date and we will refund it to your original payment method. The full terms are on our [refund policy](/refund/)."
+    },
+    {
+      "question": "Monthly or yearly?",
+      "answer": "The entitlements are identical; a yearly plan simply bills once and costs less per month than paying monthly. Choose yearly when you expect to keep the plan past a couple of months."
+    },
+    {
+      "question": "How do I pay?",
+      "answer": "Card payments run through Stripe's hosted checkout, so your card details go to Stripe, not to this site. The charge appears from our payment provider on your card statement."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "name": "Vocal Remover plans",
+        "description": "Separation plans for the Vocal Remover browser tool.",
+        "brand": {
+          "@type": "Brand",
+          "name": "Vocal Remover"
+        },
+        "url": "https://site.example/pricing/",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "7.50",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro yearly",
+            "price": "75",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio",
+            "price": "15",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio yearly",
+            "price": "150",
+            "priceCurrency": "USD"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I cancel a plan?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, anytime. Cancelling stops the next charge and keeps your plan active to the end of the period you already paid for."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do refunds work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If a charge was taken in error or twice, contact us with your receipt date and we will refund it to your original payment method."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

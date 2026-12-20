@@ -1,0 +1,53 @@
+{
+  "title": "Privacy Policy — Vocal Remover",
+  "description": "Song files are processed in your browser and never uploaded. What this site stores, who else sees it, and how to have it deleted.",
+  "h1": "Privacy Policy",
+  "heroText": "Short version: your song files never leave your device, so this site physically cannot store, read or leak them. The rest covers the small amount of data an account or a payment creates.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "data-we-handle",
+      "title": "What this site handles",
+      "body": "Three kinds of data touch this site, and only one of them leaves your browser:",
+      "items": [
+        {
+          "title": "Song files",
+          "body": "Read and processed entirely in your browser, then saved back by you. They are never uploaded, never stored, never seen by anyone here."
+        },
+        {
+          "title": "Account email",
+          "body": "Kept while your account is open, used for sign-in, receipts and plan notices, and deleted on request."
+        },
+        {
+          "title": "Payment details",
+          "body": "Held by our payment provider at checkout, never by this site. We see only that a payment succeeded."
+        }
+      ]
+    },
+    {
+      "id": "processors",
+      "title": "Who else is involved",
+      "body": "Sign-in runs through our sign-in provider and payments through our payment provider. Neither receives your song files, because those never leave your browser."
+    },
+    {
+      "id": "cookies-line",
+      "title": "Cookies",
+      "body": "Only the functional cookies sign-in and checkout need — no advertising and no tracking. Details are in our [cookie notice](/cookies/)."
+    },
+    {
+      "id": "rights",
+      "title": "Your rights",
+      "body": "Ask for your account data to be deleted through the [contact form](/contact/) and it is removed, along with the account itself."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Vocal Remover"
+    },
+    "url": "https://site.example/privacy/"
+  }
+}

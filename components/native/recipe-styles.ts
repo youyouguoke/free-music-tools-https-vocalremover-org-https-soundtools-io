@@ -1,0 +1,6 @@
+// The site's own visual recipe, written by the design stage and owned by the
+// site's engineer from then on. PageRenderer links it in every page's <head>.
+// The page's geometry is the platform's layout kit (app/frame.css); the site's
+// look is this recipe and the styles its engineer writes. Rules that fetch,
+// execute or cover the page are not allowed in it.
+export const recipeStyles: string = ":root{--background:#17121a;--surface:#221a26;--surface-alt:#2b202f;--text:#f4edf4;--text-dim:#b9aabc;--accent:#f24fa0;--on-accent:#1c0813;--secondary:#45d8c8;--on-secondary:#06231f;--line:#3a2e3f;--radius:12px;--font-display:'Bricolage Grotesque','Hanken Grotesk',sans-serif;--font-body:'Hanken Grotesk',system-ui,sans-serif}html{background:var(--background);color:var(--text);font-family:var(--font-body);line-height:1.6}h1,h2,h3{font-family:var(--font-display);font-weight:650;letter-spacing:-0.015em;line-height:1.12;text-wrap:balance}a{color:var(--secondary)}:focus-visible{outline:3px solid var(--secondary);outline-offset:2px}.track-vocals{color:var(--accent)}.track-instrumental{color:var(--secondary)}.twin-bars span{width:5px;border-radius:3px}.twin-bars .v{background:var(--accent)}.twin-bars .i{background:var(--secondary)}@media (prefers-reduced-motion:reduce){*{animation-duration:0.01ms !important;transition-duration:0.01ms !important}}";

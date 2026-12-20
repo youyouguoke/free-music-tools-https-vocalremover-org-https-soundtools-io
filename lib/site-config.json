@@ -1,0 +1,870 @@
+{
+  "title": "Vocal Remover",
+  "description": "Remove vocals from any song right in your browser. Free, no sign-up, no upload — download the instrumental and vocals tracks instantly.",
+  "brandName": "Vocal Remover",
+  "domain": "free-music-tools-https-vocalremover-org-https-soundtools-io.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Vocal Remover — Remove Vocals from a Song Online Free",
+    "description": "Split a song into instrumental and vocals in your browser. Free, no sign-up, nothing uploads. Download both tracks as WAV files.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Vocal Remover",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "e18bbd29f090c00c79e0407563c66b9c68454b011f4282635f06bae0a0c38f2e",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:e4156531d98bfad6e5ffd9d243301e0c191612bb8840ffebe6a79283d289aaea",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-20"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Vocal Remover Pricing Plans — Free Tool & Paid Upgrades",
+    "description": "Free full downloads in your browser, or a paid plan for AI-enhanced quality, 500 MB files and batch jobs. Monthly or yearly, cancel anytime.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "3d3673a26608471fd62d393a5005a8b06c35e4ee409f1a4dacf37bc17e466c54",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:a1479eaac87c92f2e4f4419d7ad5976fc96d1bd65ff58ef51c1ed72c8a5b82bf",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-20"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact Vocal Remover",
+    "description": "Questions about a separation result, billing, a missing feature or your data — write the owner of Vocal Remover directly through the form.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "d9cdbc31d87078c4fae0efcc5a0f8a47e6a94d3adc71e2d3e3dc25850e7cf788",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:4cbb00e81f7074b94e9b444f01d3881ee6669e66332645cdeb75bce40c84d4d3",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-20"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy — Vocal Remover",
+    "description": "Song files are processed in your browser and never uploaded. What this site stores, who else sees it, and how to have it deleted.",
+    "index": true,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "341cef253d9098b174d43d4b93f3516354385093ef97882d8e7108ad78c96209",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:c6a58758923433a9a9901d5f0c1e20a2c05b2d0cae3abbb06fdb085c0f4c6f56",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-20"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Use — Vocal Remover",
+    "description": "The rules for using Vocal Remover: your files, your rights to the underlying songs, our liability boundary and how plans end.",
+    "index": true,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "93391719ea59d7764fc7a21c81a8a922ac04f94ff73a297a36c231335d8ee18e",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:9ed9268cd8e022a37f8d52d27dae10a2abcc275a4b9946372d71d2114e926432",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-20"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookie Notice — Vocal Remover",
+    "description": "Only the functional cookies sign-in and checkout need. No advertising, no tracking — and how to clear them.",
+    "index": true,
+    "canonical": "/cookies/",
+    "navLabel": "Cookie Notice — Vocal Remover",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "67c6eb55d79db18a000e6a9cf7d33b0b0464afdc9bd39d40645f15fac0529a20",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:2ad64caf7b17cebbf9b89de9188dad0077832975e4d6585ed91d81430f872599",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-20"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "Refund Policy — Vocal Remover",
+    "description": "When a charge is refunded, how to ask, and how long it takes to arrive back on your card.",
+    "index": true,
+    "canonical": "/refund/",
+    "navLabel": "Refund Policy — Vocal Remover",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "c63c30a173198fb0a91eb1489c21f6f7f586a844e3abbce66fe8fe7adef0a8b4",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:0a16c92df72c4c6631eed86e194b8e1d1dd486314abd7719fc8acfcfa87e6614",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-20"
+  }
+],
+  "nav": [
+  {
+    "label": "Vocal Remover",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#17121a",
+  "surface": "#221b28",
+  "text": "#f4edf4",
+  "accent": "#f24fa0",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "",
+  "navigationModel": "",
+  "heroComposition": "",
+  "radiusFamily": "",
+  "buttonGeometry": "",
+  "surfaceTreatment": "",
+  "backgroundTexture": "",
+  "dataDisplay": "",
+  "iconLanguage": "",
+  "sectionSequence": [],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "",
+    "",
+    ""
+  ],
+  "typeScale": 1.35,
+  "headingWeight": 650,
+  "headingCase": "none",
+  "contentMeasure": 72,
+  "maxWidth": 1120,
+  "colors": {
+    "background": "#17121a",
+    "surface": "#221b28",
+    "text": "#f4edf4",
+    "accent": "#f24fa0",
+    "secondary": "#45d8c8",
+    "gradient": {
+      "angle": 150,
+      "from": "#31192a",
+      "to": "#592442"
+    },
+    "font": "'Hanken Grotesk',system-ui,sans-serif",
+    "headingFont": "'Bricolage Grotesque','Hanken Grotesk',sans-serif"
+  },
+  "variantDefaults": {
+    "hero": "",
+    "tool": ""
+  },
+  "aestheticDirection": "",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.15,
+      "section": 1.2
+    },
+    "displayFloorBoost": 1.05,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.8,
+      "distance": 1,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Your song, split in your browser.",
+    "lede": "Drop in a song and download the instrumental and vocals as WAV files — no sign-up, nothing uploads."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "group",
+        "variant": "tool stage：一个居中的大工具卡，占首屏宽度约七成",
+        "children": [
+          {
+            "type": "hero",
+            "variant": "只一行紧凑标题，读作工具名",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "声轨台：一个有边界的面板，拖放区在中央，主按钮洋红实心；结果在原位换成两条镜像彩色波形",
+            "capability": "browser-vocal-remover"
+          }
+        ]
+      },
+      {
+        "type": "prose",
+        "variant": "中置抵消三步说明，短段加编号",
+        "source": "how-it-works-brief"
+      },
+      {
+        "type": "actions",
+        "variant": "安静的收尾条，只有一个回到本页工具的动作",
+        "source": "start"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "一行短标题，读作定价页的名字",
+          "emphasis": "lead"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "cards",
+              "variant": "三张并列套餐卡：Free 安静描边，Pro 高亮带色带与唯一实心按钮，Studio 作锚点；年付切换在同一卡内换大字价格",
+              "source": "plans",
+              "span": 12
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "variant": "分组的功能对照表，推荐列染色；手机转带标签的行卡",
+          "source": "comparison",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "prose",
+          "variant": "卡片下的一小段真实信任说明",
+          "source": "trust"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "一行标题：Contact Vocal Remover",
+          "emphasis": "lead"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "form",
+              "span": 7,
+              "capability": "contact-message",
+              "children": [
+                {
+                  "type": "input",
+                  "label": "Your name",
+                  "name": "name",
+                  "required": true,
+                  "inputType": "text"
+                },
+                {
+                  "type": "input",
+                  "label": "Your email",
+                  "name": "email",
+                  "required": true,
+                  "inputType": "email"
+                },
+                {
+                  "type": "textarea",
+                  "label": "Your message",
+                  "name": "message",
+                  "required": true
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 4,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "写什么、多久回复，紧跟表单",
+                  "source": "what-to-write"
+                },
+                {
+                  "type": "alert",
+                  "variant": "info",
+                  "label": "Your song files never reach us — they are processed in your browser."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "variant": "站里做不到的事，放在表单之后",
+          "source": "cannot-help"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "data-we-handle",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "processors"
+        },
+        {
+          "type": "prose",
+          "source": "cookies-line"
+        },
+        {
+          "type": "prose",
+          "source": "rights"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "acceptable-use",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "no-guarantee"
+        },
+        {
+          "type": "prose",
+          "source": "liability"
+        },
+        {
+          "type": "prose",
+          "source": "ending"
+        },
+        {
+          "type": "prose",
+          "source": "independence"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "cookie-types",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "cookie-withdrawal"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "refund-eligibility",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "refund-process"
+        },
+        {
+          "type": "prose",
+          "source": "refund-timing"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "group",
+          "variant": "tool stage：一个居中的大工具卡，占首屏宽度约七成",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "只一行紧凑标题，读作工具名",
+              "emphasis": "lead"
+            },
+            {
+              "type": "tool",
+              "variant": "声轨台：一个有边界的面板，拖放区在中央，主按钮洋红实心；结果在原位换成两条镜像彩色波形",
+              "capability": "browser-vocal-remover"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "variant": "中置抵消三步说明，短段加编号",
+          "source": "how-it-works-brief"
+        },
+        {
+          "type": "actions",
+          "variant": "安静的收尾条，只有一个回到本页工具的动作",
+          "source": "start"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [
+  {
+    "id": "contact-message",
+    "title": "Send a message to the owner",
+    "summary": "校验并整理访客在联系表单里写的消息，交给站内联系处理",
+    "operation": "text-transform",
+    "params": {
+      "pipeline": [
+        "trim",
+        "collapse-whitespace"
+      ],
+      "sourceInput": "message"
+    },
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "消息只发给站长用于回复，不进入任何营销列表",
+    "inputs": [
+      {
+        "id": "name",
+        "kind": "text",
+        "label": "Your name",
+        "required": true
+      },
+      {
+        "id": "email",
+        "kind": "text",
+        "label": "Your email",
+        "required": true
+      },
+      {
+        "id": "message",
+        "kind": "text",
+        "label": "Your message",
+        "required": true
+      }
+    ],
+    "outputs": [
+      {
+        "kind": "text",
+        "label": "Message sent confirmation"
+      }
+    ],
+    "states": {
+      "idle": "表单空着，等待填写",
+      "working": "发送中，提交按钮显示等待",
+      "success": "状态行确认消息已发出",
+      "error": "状态行说明哪一项没填或发送失败",
+      "empty": "空表单"
+    },
+    "validation": [
+      {
+        "id": "email-format",
+        "rule": "email 必须是有效格式",
+        "message": "Enter a valid email address"
+      }
+    ],
+    "limits": {
+      "maxInputBytes": 20000,
+      "notes": "单条消息上限 20000 字节"
+    },
+    "telemetry": [
+      "cta-click"
+    ]
+  }
+],
+  "toolSpecs": [
+  {
+    "id": "browser-vocal-remover",
+    "title": "Vocal Remover",
+    "jtbd": "Separates a song file the visitor opens, entirely in their browser using center-channel cancellation, into a downloadable instrumental track and a downloadable vocals track without uploading the file anywhere.",
+    "inputs": [
+      {
+        "id": "song",
+        "kind": "file",
+        "label": "Open audio file",
+        "required": true
+      }
+    ],
+    "output": {
+      "label": "Two WAV tracks: Instrumental and Vocals, each playable and downloadable"
+    },
+    "acceptance": [
+      {
+        "id": "ac-split-stereo",
+        "given": {},
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Instrumental"
+          },
+          {
+            "kind": "contains",
+            "value": "Vocals"
+          },
+          {
+            "kind": "contains",
+            "value": "Download"
+          }
+        ],
+        "files": {
+          "song": {
+            "name": "shipsite-test-music.wav",
+            "mimeType": "audio/wav",
+            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+          }
+        }
+      },
+      {
+        "id": "ac-progress-names",
+        "given": {},
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Cancelling the centre channel"
+          }
+        ],
+        "files": {
+          "song": {
+            "name": "shipsite-test-music.wav",
+            "mimeType": "audio/wav",
+            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+          }
+        }
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Runs entirely in the visitor's browser. The song file never leaves the device; nothing is uploaded. 单声道文件读入后显示警告 This mix is mono — centre cancellation works best on stereo，不拦截操作；未选文件时 Separate 以降对比度加"
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Separates a song file the visitor opens, entirely in their browser using center-channel cancellation, into a downloadable instrumental track and a downloadable vocals track without uploading the file anywhere."],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","payment_platform"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "399bb0caaa8a288e8904ead38fb4aa7219d0e1525c9073019d0f34d22b2de109",
+  "assetPlan": [
+  {
+    "path": "/images/entities/mode-row.svg",
+    "subject": "Separation mode",
+    "purpose": "",
+    "alt": "Separation mode",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "mode-row",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/filesize-row.svg",
+    "subject": "Max file size",
+    "purpose": "",
+    "alt": "Max file size",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "filesize-row",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/filesper-row.svg",
+    "subject": "Files per job",
+    "purpose": "",
+    "alt": "Files per job",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "filesper-row",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/account-row.svg",
+    "subject": "Account",
+    "purpose": "",
+    "alt": "Account",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "account-row",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#17121a;--surface:#221a26;--surface-alt:#2b202f;--text:#f4edf4;--text-dim:#b9aabc;--accent:#f24fa0;--on-accent:#1c0813;--secondary:#45d8c8;--on-secondary:#06231f;--line:#3a2e3f;--radius:12px;--font-display:'Bricolage Grotesque','Hanken Grotesk',sans-serif;--font-body:'Hanken Grotesk',system-ui,sans-serif}html{background:var(--background);color:var(--text);font-family:var(--font-body);line-height:1.6}h1,h2,h3{font-family:var(--font-display);font-weight:650;letter-spacing:-0.015em;line-height:1.12;text-wrap:balance}a{color:var(--secondary)}:focus-visible{outline:3px solid var(--secondary);outline-offset:2px}.track-vocals{color:var(--accent)}.track-instrumental{color:var(--secondary)}.twin-bars span{width:5px;border-radius:3px}.twin-bars .v{background:var(--accent)}.twin-bars .i{background:var(--secondary)}@media (prefers-reduced-motion:reduce){*{animation-duration:0.01ms !important;transition-duration:0.01ms !important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "contact-message",
+    "browser-vocal-remover"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700&display=swap"],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Product",
+    "links": [
+      {
+        "label": "Vocal Remover",
+        "href": "/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      }
+    ]
+  },
+  {
+    "title": "Support",
+    "links": [
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      },
+      {
+        "label": "Refund Policy",
+        "href": "/refund/"
+      }
+    ]
+  },
+  {
+    "title": "Legal",
+    "links": [
+      {
+        "label": "Privacy Policy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms of Use",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookie Notice",
+        "href": "/cookies/"
+      }
+    ]
+  }
+],
+  "footerNote": "Vocal Remover is an independent site and is not affiliated with Vocalremover.org, LALAL.AI or Moises. Your songs are processed in your browser and never uploaded."
+}

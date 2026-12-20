@@ -1,0 +1,29 @@
+{
+  "title": "Cookie Notice — Vocal Remover",
+  "description": "Only the functional cookies sign-in and checkout need. No advertising, no tracking — and how to clear them.",
+  "h1": "Cookie Notice",
+  "heroText": "This site sets no advertising or tracking cookies. The only cookies are the functional ones sign-in and checkout need to remember you are you.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cookie-types",
+      "title": "The only cookies here",
+      "body": "Session cookies from sign-in and from the hosted checkout keep you logged in and carry your payment through. They are strictly necessary; the site works without them until you sign in or buy."
+    },
+    {
+      "id": "cookie-withdrawal",
+      "title": "Changing your mind",
+      "body": "Clear this site's cookies in your browser settings to withdraw consent at any time. You will simply be signed out; everything else keeps working. What else is stored is described in the [Privacy Policy](/privacy/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Cookie Notice",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Vocal Remover"
+    },
+    "url": "https://site.example/cookies/"
+  }
+}

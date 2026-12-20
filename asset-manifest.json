@@ -1,0 +1,9 @@
+{
+  "available": [
+    "/images/entities/mode-row.svg",
+    "/images/entities/filesize-row.svg",
+    "/images/entities/filesper-row.svg",
+    "/images/entities/account-row.svg"
+  ],
+  "missing": []
+}
