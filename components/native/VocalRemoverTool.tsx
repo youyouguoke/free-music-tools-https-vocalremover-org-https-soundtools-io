@@ -338,7 +338,7 @@ export default function VocalRemoverTool({ t, example }: {
             <>
               <label className="ss-file ss-secondary vr-choose">
                 {t.openAudioFile}
-                <input ref={inputRef} type="file" accept="audio/*,.mp3,.wav,.flac,.ogg,.m4a,.aac" onChange={onPick} data-tool-input="song" />
+                <input ref={inputRef} type="file" accept="audio/*,.mp3,.wav,.flac,.ogg,.m4a,.aac" onChange={onPick} data-tool-input="fp" />
               </label>
               <p className="vr-drophint">{t.dropHint}</p>
             </>
@@ -354,7 +354,7 @@ export default function VocalRemoverTool({ t, example }: {
         {ready ? (
           <button type="button" className="vr-quietlink" onClick={() => inputRef.current?.click()}>
             {t.changeFile}
-            <input ref={inputRef} type="file" accept="audio/*,.mp3,.wav,.flac,.ogg,.m4a,.aac" onChange={onPick} data-tool-input="song" hidden />
+            <input ref={inputRef} type="file" accept="audio/*,.mp3,.wav,.flac,.ogg,.m4a,.aac" onChange={onPick} data-tool-input="fp" hidden />
           </button>
         ) : null}
       </div>
