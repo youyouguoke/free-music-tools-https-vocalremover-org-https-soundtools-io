@@ -168,7 +168,7 @@
     },
     {
       "question": "Can I make a karaoke version or remove vocals here?",
-      "answer": "Not on this page. Simple conversion cannot split a mix. For a karaoke version or an isolated vocal, use the [vocal remover](/vocal-remover/): the free device path separates a song on your own machine."
+      "answer": "Not on this page. Simple conversion cannot split a mix. For a karaoke version or an isolated vocal, use the [vocal remover](/vocal-remover/): the free device path separates a song on your own machine. If you only want the voice on its own, the [acapella extractor](/acapella-extractor/) runs the same engine and gives you the vocal stem instead."
     }
   ],
   "schema": {

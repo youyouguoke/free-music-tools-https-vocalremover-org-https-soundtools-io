@@ -445,6 +445,17 @@
       "copyContractRef": "copy:45b0fc1cb5d6f7c008d14471e42983d18a4c01da9a20de77badaeef9eef35903",
       "verdict": "not_applicable",
       "lastModified": "2026-12-20"
+    },
+    {
+      "path": "/acapella-extractor/",
+      "contentKey": "acapella-extractor",
+      "role": "tool_adjacent",
+      "title": "Acapella Extractor — Extract Vocals from a Song Free",
+      "description": "Extract vocals from any song and download the acapella free. Runs in your browser, no sign-in. See how it differs from a vocal remover and get cleaner results.",
+      "index": true,
+      "navLabel": "Acapella extractor",
+      "lastModified": "2026-12-20",
+      "canonical": "/acapella-extractor/"
     }
   ],
   "nav": [
@@ -459,6 +470,10 @@
     {
       "label": "Vocal Remover",
       "href": "/vocal-remover/"
+    },
+    {
+      "label": "Acapella extractor",
+      "href": "/acapella-extractor/"
     }
   ],
   "navGroups": [],
@@ -1464,14 +1479,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in",
-      "payment_platform"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1944,6 +1951,10 @@
           "href": "/vocal-remover/"
         },
         {
+          "label": "Acapella Extractor",
+          "href": "/acapella-extractor/"
+        },
+        {
           "label": "MP3 Cutter",
           "href": "/mp3-cutter/"
         },
@@ -2008,5 +2019,13 @@
       ]
     }
   ],
-  "footerNote": "Music Tools is an independent site, not affiliated with vocalremover.org, LALAL.AI, 123apps or any label. Free tools run in your browser and upload nothing; cloud separations are the paid fast lane. Results are for files you have the right to process."
+  "footerNote": "Music Tools is an independent site, not affiliated with vocalremover.org, LALAL.AI, 123apps or any label. Free tools run in your browser and upload nothing; cloud separations are the paid fast lane. Results are for files you have the right to process.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
+    ]
+  }
 }

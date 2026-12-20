@@ -1,0 +1,79 @@
+{
+  "title": "Acapella Extractor — Extract Vocals from a Song Free",
+  "description": "Extract vocals from any song and download the acapella free. Runs in your browser, no sign-in. See how it differs from a vocal remover and get cleaner results.",
+  "h1": "Acapella Extractor — Extract Vocals from a Song Free",
+  "heroText": "This acapella extractor pulls the isolated vocal track out of a mixed song and hands it to you as a downloadable file. It runs free in your browser, the song never leaves your device, and there is no sign-in.",
+  "ctas": [
+    {
+      "label": "Pick a song to extract the vocals",
+      "href": "/acapella-extractor/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-does",
+      "title": "What an acapella extractor does",
+      "body": "A mixed song carries the voice and the instruments together in one waveform. An acapella extractor separates that waveform into stems and isolates the vocal stem, giving you the voice on its own. That isolated vocal is what singers use to study phrasing, remixers and DJs use to build edits and mashups, karaoke hosts use for practice tracks, and sample makers chop for new productions. If you are after any of those, the tool below is built for exactly that job."
+    },
+    {
+      "id": "how-to-extract",
+      "title": "How to extract the acapella",
+      "body": "The whole job is three steps, and none of them involves installing anything or creating an account.",
+      "items": [
+        {
+          "title": "Pick a song from your device",
+          "body": "Choose the audio file you want the vocals from. It stays on your machine — the tool reads it directly in the browser."
+        },
+        {
+          "title": "Run the separation",
+          "body": "The extractor runs the same vocal-separation engine as the site's vocal remover, splitting the song into its vocal and instrumental parts right on your device. The file is never uploaded to a server, so nothing about your song leaves your computer."
+        },
+        {
+          "title": "Download the vocals track",
+          "body": "When the separation finishes, listen to the vocal-only result and download it. That file is your acapella, ready for whatever you want to do next."
+        }
+      ]
+    },
+    {
+      "id": "vs-vocal-remover",
+      "title": "How it differs from a vocal remover",
+      "body": "Both tools run the same separation — they just hand you the opposite stem. This acapella extractor gives you the vocals, which is the track you want for remixes, sampling and vocal practice. The [vocal remover](/vocal-remover/) gives you the instrumental output: the karaoke or backing track with the voice taken out. So if you came here wanting to sing over a song, that page is the one for that need; if you want the voice alone, stay here. Same engine, opposite result."
+    },
+    {
+      "id": "cleaner-results",
+      "title": "Tips for the cleanest results",
+      "body": "The quality of your acapella depends a lot on the file you feed in. Three things make the biggest difference.",
+      "items": [
+        {
+          "title": "Start from a good source file",
+          "body": "A studio recording or a high-bitrate file separates far more cleanly than a heavily compressed rip. Every loss in the source is a loss the extractor cannot recover."
+        },
+        {
+          "title": "Watch for reverb and backing vocals",
+          "body": "Songs with dense reverb on the voice or heavy backing vocal layers separate less cleanly, because those effects blur the line between voice and instruments."
+        },
+        {
+          "title": "Give longer files their time",
+          "body": "Processing runs on your device, so a longer song simply takes longer to finish. There is no speed trade-off to configure — just let it run."
+        }
+      ]
+    },
+    {
+      "id": "free-no-sign-in",
+      "title": "Free, no sign-in",
+      "body": "The extractor is free to use, with no sign-in and no account, on the same path as every other tool on the site: open the page, give it a file, get the result in your browser."
+    },
+    {
+      "id": "next-steps",
+      "title": "What to do with your acapella",
+      "body": "The downloaded vocal file slots straight into the rest of the collection. The [audio converter](/audio-converter/) can change its format, the [pitch changer](/pitch-changer/) can move its key for practice in a comfortable range, and the full set of tools is on the [home page](/). When you are ready, pick a song above and extract the vocals."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is my song uploaded anywhere?",
+      "answer": "No. The separation engine runs in your browser on your own device, so the file never leaves your computer — that is also why there is no upload wait and no account."
+    }
+  ]
+}

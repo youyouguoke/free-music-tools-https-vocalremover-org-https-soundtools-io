@@ -98,6 +98,7 @@ const primary = {
   ringtoneNote: "iPhone ringtones (.m4r) play at most 40 seconds.",
   semitones: "Semitones",
   tempo: "Speed",
+  changeMode: "Change",
   outputFormat: "Output format",
   mp3Quality: "MP3 quality",
   strength: "Reduction strength",

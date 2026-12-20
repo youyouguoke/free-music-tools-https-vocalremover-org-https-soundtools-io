@@ -21,6 +21,11 @@ export function VocalRemoverPage(props: NativeRouteProps) {
   return <ToolPage {...props} tool={<VocalRemoverTool t={t} example={EXAMPLE} />} />;
 }
 
+export function AcapellaExtractorPage(props: NativeRouteProps) {
+  const t = uiStringsFor(props.config.language);
+  return <ToolPage {...props} tool={<VocalRemoverTool t={t} example={EXAMPLE} />} />;
+}
+
 function ffmpegPage(mode: FfmpegMode) {
   return function Page(props: NativeRouteProps) {
     const t = uiStringsFor(props.config.language);

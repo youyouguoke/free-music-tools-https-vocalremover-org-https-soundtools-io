@@ -47,12 +47,14 @@ async function fetchBytes(url: string): Promise<Uint8Array> {
   return new Uint8Array(await res.arrayBuffer());
 }
 
-async function scriptBlobUrl(url: string, pin: string): Promise<string> {
+async function scriptBlobUrl(url: string, pin: string, patch?: (src: string) => string): Promise<string> {
   const bytes = await fetchBytes(url);
   if ((await sha256Hex(bytes.buffer as ArrayBuffer)) !== pin) {
     throw new Error("sha256 mismatch");
   }
-  return URL.createObjectURL(new Blob([bytes as Uint8Array<ArrayBuffer>], { type: "application/javascript" }));
+  let source = new TextDecoder().decode(bytes as Uint8Array<ArrayBuffer>);
+  if (patch) source = patch(source);
+  return URL.createObjectURL(new Blob([source], { type: "application/javascript" }));
 }
 
 async function wasmBlobUrl(base: string, cdnBase: string): Promise<string> {
@@ -98,13 +100,22 @@ let cached: Promise<FFmpeg> | null = null;
 export function loadFfmpeg(): Promise<FFmpeg> {
   if (!cached) {
     cached = (async () => {
-      const coreURL = await scriptBlobUrl(
-        `${LOCAL}ffmpeg-core.js`,
-        PINS.coreJs,
-      ).catch(() => scriptBlobUrl(`${CDN_CORE}ffmpeg-core.js`, PINS.coreJs));
+      const coreFrom = (base: string) =>
+        scriptBlobUrl(
+          `${base}ffmpeg-core.js`,
+          PINS.coreJs,
+          // Emscripten's UMD leaves the factory in a module-scoped `var` with
+          // no export; publish it on self so the worker's module import finds it.
+          (src) => `${src}\n;self.createFFmpegCore = createFFmpegCore;\n`,
+        );
+      const coreURL = await coreFrom(LOCAL).catch(() => coreFrom(CDN_CORE));
       const classWorkerURL = await scriptBlobUrl(
         `${LOCAL}814.ffmpeg.js`,
         PINS.worker,
+        // The UMD class spawns this worker as a module worker, where
+        // importScripts does not exist; import the core module natively
+        // instead (the UMD core assigns self.createFFmpegCore either way).
+        (src) => src.replace("importScripts(o)", "await import(o)"),
       ).catch(() => scriptBlobUrl(`${CDN_WORKER}814.ffmpeg.js`, PINS.worker));
       const wasmURL = await wasmBlobUrl(LOCAL, CDN_CORE);
       const classUrl = await scriptBlobUrl(

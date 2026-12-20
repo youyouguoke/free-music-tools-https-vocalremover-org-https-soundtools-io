@@ -5,6 +5,7 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 import type { PageContent } from "../../lib/content";
 
 import HomePage from "./HomePage";
+import { AcapellaExtractorPage } from "./ToolPages";
 import { AudioConverterPage } from "./ToolPages";
 import { AudioJoinerPage } from "./ToolPages";
 import ContactPage from "./ContactPage";
@@ -32,6 +33,7 @@ export type NativeRouteProps = {
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
+  "/acapella-extractor/": AcapellaExtractorPage,
   "/audio-converter/": AudioConverterPage,
   "/audio-joiner/": AudioJoinerPage,
   "/contact/": ContactPage,
