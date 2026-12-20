@@ -3,48 +3,6 @@
   "description": "Music Tools Premium plans: cloud AI vocal separation from $7 a month, or a one-time pack that never expires. The browser tools stay free.",
   "h1": "Music Tools Premium pricing",
   "heroText": "Every browser tool on Music Tools is free, with no sign-up and no usage count. Premium adds the one thing a browser cannot do: vocal separation with a stronger cloud model that leaves far less bleed between the vocal and the music. Pick a plan only if you need that cleaner result.",
-  "ctas": [
-    {
-      "label": "Get Pro — $7/month",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Pro yearly — $70/year",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-annual",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Studio — $15/month",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Studio yearly — $150/year",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio-annual",
-      "provider": "stripe"
-    },
-    {
-      "label": "Buy 10 Cloud Songs — $9",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pack-10",
-      "provider": "stripe"
-    }
-  ],
   "sections": [
     {
       "id": "plans",

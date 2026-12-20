@@ -3,27 +3,27 @@
 
 /* Vocal Remover — the site's own stylesheet.
    Palette and type from the approved design: a deep plum-black studio ground,
-   the magenta accent (#f24fa0) for the one primary action, teal (#45d8c8) for
+   the magenta accent (#F5A83C) for the one primary action, teal (#35C4A0) for
    the instrumental track. Panel layering is fill steps only — no hairline
    rules between header, sections or footer. */
 
 :root {
-  --background: #17121a;
-  --surface: #221b28;
-  --surface-alt: #2a2230;
-  --text: #f4edf4;
-  --text-muted: #b9abC6;
-  --line: #4a3f52;
+  --background: #171B20;
+  --surface: #20262D;
+  --surface-alt: #2A313A;
+  --text: #F3F5F7;
+  --text-muted: #9AA6B2;
+  --line: #46505B;
 
-  --accent: #f24fa0;
-  --accent-deep: #b32e74;
-  --on-accent: #2b0a1c;
-  --accent-soft: rgba(242, 79, 160, 0.16);
-  --accent-line: rgba(242, 79, 160, 0.45);
+  --accent: #F5A83C;
+  --accent-deep: #C9822E;
+  --on-accent: #201505;
+  --accent-soft: rgba(245,168,60, 0.16);
+  --accent-line: rgba(245,168,60, 0.45);
 
-  --secondary: #45d8c8;
-  --secondary-soft: rgba(69, 216, 200, 0.14);
-  --secondary-line: rgba(69, 216, 200, 0.4);
+  --secondary: #35C4A0;
+  --secondary-soft: rgba(53,196,160, 0.14);
+  --secondary-line: rgba(53,196,160, 0.4);
 
   --ok: #5fd68a;
   --warn: #e8c35a;
@@ -32,7 +32,7 @@
   --warn-soft: rgba(232, 195, 90, 0.15);
   --bad-soft: rgba(242, 105, 95, 0.15);
 
-  --radius: 16px;
+  --radius: 12px;
   --radius-control: 10px;
   --dur: 160ms;
 }
@@ -441,7 +441,7 @@ body {
 }
 .billing-btn:hover { color: var(--text); border-color: var(--accent-line); }
 .billing-btn[aria-pressed="true"] {
-  color: var(--on-accent, #17121a);
+  color: var(--on-accent, #171B20);
   background: var(--accent);
   border-color: var(--accent);
 }
