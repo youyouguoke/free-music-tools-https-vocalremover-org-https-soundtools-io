@@ -71,5 +71,5 @@ database_id = "cd5b7f0d-adc3-44ba-909a-db7f0b6398db"
 
 [env.production.vars]
 SHIPSITE_PROJECT_ID = "prj_8dba1fa3-bbe"
-NEXT_PUBLIC_SITE_URL = "https://prj-8dba1fa3-bbe-free-music-tool.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://freemusictools.net"
 SHIPSITE_ENVIRONMENT = "production"

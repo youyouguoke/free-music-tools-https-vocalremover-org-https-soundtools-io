@@ -2,7 +2,7 @@
   "title": "Music Tools — Free Online Audio Tools",
   "description": "Free online audio tools that run in your browser: vocal remover, MP3 cutter, pitch changer, audio converter and more. No install, no sign-up, your files stay on your device.",
   "brandName": "Music Tools",
-  "domain": "free-music-tools-https-vocalremover-org-https-soundtools-io.shipsite-preview.dev",
+  "domain": "freemusictools.net",
   "language": "en",
   "locales": [],
   "routes": [
@@ -1464,14 +1464,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in",
-      "payment_platform"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -2008,5 +2000,20 @@
       ]
     }
   ],
-  "footerNote": "Music Tools is an independent site, not affiliated with vocalremover.org, LALAL.AI, 123apps or any label. Free tools run in your browser and upload nothing; cloud separations are the paid fast lane. Results are for files you have the right to process."
+  "footerNote": "Music Tools is an independent site, not affiliated with vocalremover.org, LALAL.AI, 123apps or any label. Free tools run in your browser and upload nothing; cloud separations are the paid fast lane. Results are for files you have the right to process.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
+    ]
+  },
+  "analyticsTags": {
+    "clarity": "zwaidij8fv",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "freemusictools.net"
+    }
+  }
 }
