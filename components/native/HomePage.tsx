@@ -75,6 +75,15 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             </div>
           </div>
         </section>
+
+        <section className="page-section closing-band" id="start">
+          <div className="section-inner">
+            <p className="closing-line">Open a song and remove the vocals in the browser.</p>
+            <div className="cta-row">
+              <a className="btn btn-primary" href="#remover">Open a song first</a>
+            </div>
+          </div>
+        </section>
       </main>
       <SiteFooter config={config} />
     </>

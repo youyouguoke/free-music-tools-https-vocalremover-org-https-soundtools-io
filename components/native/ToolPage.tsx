@@ -27,6 +27,21 @@ export default function ToolPage({
     ...cta,
     href: cta.href === selfPath ? "#tool" : cta.href,
   }));
+  // The page's last action uses the tool's own verb, not a second offer.
+  const closeByRoute: Record<string, { verb: string; line: string }> = {
+    "/vocal-remover/": { verb: "Open a song first", line: "Open a song and remove the vocals in the browser." },
+    "/pitch-changer/": { verb: "Choose a song first", line: "Choose a song and change the pitch in the browser." },
+    "/speed-changer/": { verb: "Choose a song first", line: "Choose a song and change the speed in the browser." },
+    "/mp3-cutter/": { verb: "Choose a file first", line: "Choose a file and cut it in the browser." },
+    "/audio-converter/": { verb: "Choose a file first", line: "Choose a file and convert it in the browser." },
+    "/audio-joiner/": { verb: "Add at least two files", line: "Add your files and merge them in the browser." },
+    "/extract-audio-from-video/": { verb: "Choose a video first", line: "Choose a video and extract the audio in the browser." },
+    "/noise-remover/": { verb: "Choose a file first", line: "Choose a file and remove the noise in the browser." },
+    "/how-to-make-a-ringtone/": { verb: "Choose a file first", line: "Choose a file and cut a ringtone in the browser." },
+  };
+  const close = closeByRoute[selfPath] ?? { verb: "Open a song first", line: "Open a song and start in the browser." };
+  const closeVerb = close.verb;
+  const closeLine = close.line;
 
   return (
     <>
@@ -112,22 +127,14 @@ export default function ToolPage({
           </section>
         ) : null}
 
-        {ctas.length > 0 ? (
-          <section className="page-section closing-band" id="start">
-            <div className="section-inner">
-              <h2>Ready when your file is</h2>
-              <div className="cta-row">
-                {ctas.map((cta) =>
-                  cta.primary ? (
-                    <a className="btn btn-primary" key={cta.href} href={cta.href}>{cta.label}</a>
-                  ) : (
-                    <a className="btn btn-ghost" key={cta.href} href={cta.href}>{cta.label}</a>
-                  ),
-                )}
-              </div>
+        <section className="page-section closing-band" id="start">
+          <div className="section-inner">
+            <p className="closing-line">{closeLine}</p>
+            <div className="cta-row">
+              <a className="btn btn-primary" href="#tool">{closeVerb}</a>
             </div>
-          </section>
-        ) : null}
+          </div>
+        </section>
       </main>
       <SiteFooter config={config} />
     </>

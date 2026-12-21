@@ -330,8 +330,8 @@ export default function FfmpegTool({ t, mode }: { t: UiStrings; mode: FfmpegMode
             ) : null}
           </ul>
         )}
-        <label className="ss-file ss-secondary">
-          {t.chooseFile}
+        <label className={`ss-file ${items.length === 0 ? "ss-primary" : "ss-secondary"}`}>
+{t.chooseFile}
           <input
             ref={input}
             type="file"
@@ -441,7 +441,7 @@ export default function FfmpegTool({ t, mode }: { t: UiStrings; mode: FfmpegMode
       <div className="capability-actions">
         <button
           type="button"
-          className="primary"
+          className={ready ? "primary" : "secondary"}
           aria-disabled={!ready || state === "working"}
           aria-busy={state === "working"}
           onClick={() => {

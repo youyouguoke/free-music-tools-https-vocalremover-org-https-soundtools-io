@@ -246,25 +246,42 @@ body {
 }
 .vr-quietlink:hover { color: var(--text); }
 
+/* Before a file is chosen the separate button is not the available step.
+   Keep it tonal so the file control is the only solid accent. */
+.vr-actions .ss-primary[aria-disabled="true"] {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--line);
+  opacity: 1;
+  font-size: 15.5px;
+  padding: 10px 18px;
+  flex: 0 1 auto;
+  cursor: not-allowed;
+}
+.vr-actions .ss-primary[aria-disabled="true"]:hover {
+  background: transparent;
+  color: var(--text-muted);
+}
+
 /* ---------- the tool ---------- */
 
 .vr-tool {
   background: var(--surface);
   border-radius: var(--radius);
-  padding: 28px;
+  padding: 16px 20px;
   display: grid;
-  gap: 18px;
+  gap: 10px;
 }
-@media (max-width: 640px) { .vr-tool { padding: 18px; } }
+@media (max-width: 640px) { .vr-tool { padding: 12px; gap: 8px; } }
 
 .vr-drop {
   border: 2px dashed var(--line);
   border-radius: 12px;
   background: var(--surface-alt);
-  padding: 34px 20px;
+  padding: 16px 16px;
   display: grid;
   justify-items: center;
-  gap: 14px;
+  gap: 8px;
   text-align: center;
   cursor: pointer;
 }
@@ -336,32 +353,44 @@ body {
 
 [data-tool-output] { display: grid; gap: 12px; }
 
-.vr-tracks { display: grid; gap: 12px; }
+.vr-tracks { display: grid; gap: 6px; }
 
+/* One row per result track so the drop zone, the three players and the
+   next-song control fit on a 900px screen after a run. */
 .vr-track {
   display: grid;
-  grid-template-columns: 14px 1fr auto;
-  grid-template-areas:
-    "swatch label dur"
-    "swatch wave wave"
-    "swatch meta meta";
+  grid-template-columns: 10px auto minmax(0, 1fr) auto auto auto;
+  grid-template-areas: "swatch label wave play vol dl";
   align-items: center;
-  column-gap: 14px;
-  row-gap: 10px;
+  column-gap: 8px;
+  row-gap: 0;
   background: var(--surface-alt);
-  border-radius: 12px;
-  padding: 16px 18px;
+  border-radius: 10px;
+  padding: 4px 8px;
+  min-height: 40px;
 }
-.vr-swatch { grid-area: swatch; width: 14px; height: 14px; border-radius: 4px; background: var(--secondary); }
+@media (max-width: 640px) {
+  .vr-track {
+    grid-template-columns: 10px 1fr auto auto;
+    grid-template-areas:
+      "swatch label play dl"
+      "wave wave wave wave";
+    row-gap: 4px;
+    padding: 6px 8px;
+  }
+  .vr-volwrap { display: none; }
+}
+.vr-swatch { grid-area: swatch; width: 10px; height: 10px; border-radius: 3px; background: var(--secondary); }
 .vr-voc .vr-swatch { background: var(--accent); }
 .vr-orig .vr-swatch { background: var(--text-muted); }
-.vr-tlabel { grid-area: label; font-weight: 700; }
-.vr-tdur { grid-area: dur; color: var(--text-muted); font-size: 14px; font-variant-numeric: tabular-nums; }
-.vr-wave { grid-area: wave; width: 100%; height: 36px; }
+.vr-tlabel { grid-area: label; font-weight: 700; font-size: 14.5px; white-space: nowrap; }
+.vr-tdur { display: none; }
+.vr-wave { grid-area: wave; width: 100%; height: 22px; }
 .vr-wave rect { fill: var(--line); }
 .vr-wave rect.hi { fill: var(--secondary); }
 .vr-voc .vr-wave rect.hi { fill: var(--accent); }
 .vr-playbtn {
+  grid-area: play;
   width: 40px;
   height: 40px;
   border-radius: 999px;
@@ -372,22 +401,75 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex: none;
 }
 .vr-playbtn:hover { background: var(--accent); color: var(--on-accent); }
-.vr-volwrap { grid-area: meta; display: flex; align-items: center; gap: 10px; color: var(--text-muted); font-size: 13.5px; }
-.vr-vol { width: 160px; max-width: 40vw; accent-color: var(--accent); }
-.vr-download { grid-area: meta; justify-self: end; }
-.vr-track .vr-volwrap, .vr-track .vr-download { grid-row: 3; }
-.vr-again { display: flex; justify-content: flex-end; }
+.vr-volwrap { grid-area: vol; display: flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: 12.5px; }
+.vr-vol { width: 72px; max-width: 18vw; accent-color: var(--accent); }
+.vr-download { grid-area: dl; justify-self: end; min-height: 40px; padding: 4px 12px; font-size: 14px; }
+.vr-again { display: flex; justify-content: flex-end; margin: 0; }
+/* Until a file is chosen the separate control is not the available step. */
+.vr-tool[data-state="idle"] .capability-actions .ss-primary {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--line);
+  opacity: 1;
+  font-size: 15.5px;
+}
+.vr-tool[data-state="idle"] .capability-actions .ss-primary:hover { background: transparent; }
+.vr-tool[data-state="result"] > .ss-tool-body,
+.vr-tool[data-state="result"] .vr-dropzone-part,
+.vr-tool[data-state="result"] .vr-example,
+.vr-tool[data-state="result"] .vr-working-note,
+.vr-tool[data-state="result"] .vr-orig,
+.vr-tool[data-state="result"] ~ .vr-example { display: none; }
+.vr-tool[data-state="result"] { padding: 10px; gap: 6px; }
+.vr-tool[data-state="result"] .vr-actions { margin-top: 0; }
+.vr-tool[data-state="result"] .vr-player {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 0;
+  background: none;
+}
+.vr-tool[data-state="result"] .vr-track {
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  grid-template-areas: "play label dl" "wave wave wave";
+  gap: 4px 8px;
+  padding: 8px;
+}
+.vr-tool[data-state="result"] .vr-swatch,
+.vr-tool[data-state="result"] .vr-volwrap { display: none; }
+.vr-tool[data-state="result"] .vr-wave { height: 16px; }
+@media (max-width: 640px) {
+  .vr-tool[data-state="result"] .vr-player { grid-template-columns: 1fr; }
+}
 
 .vr-example {
   margin-top: 4px;
   background: var(--surface);
   border-radius: var(--radius);
-  padding: 24px;
+  padding: 16px 20px;
   display: grid;
-  gap: 12px;
+  gap: 8px;
 }
+.vr-useexample {
+  font: inherit;
+  font-weight: 700;
+  font-size: 15.5px;
+  min-height: 40px;
+  padding: 8px 18px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--line);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+}
+.vr-useexample:hover { border-color: var(--accent); color: var(--accent); }
 .vr-example-head { margin: 0; font-weight: 800; font-size: 17px; }
 .vr-example-body { margin: 0; color: var(--text-muted); font-size: 15px; }
 .vr-example-tracks { display: grid; gap: 8px; }
@@ -546,6 +628,8 @@ body {
 .step-grid p { margin: 0; color: var(--text-muted); font-size: 15px; }
 
 .cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
+.closing-band { padding-bottom: 56px; }
+.closing-line { margin: 0 0 14px; max-width: 62ch; color: var(--text-muted); }
 
 .btn {
   display: inline-flex;
@@ -803,6 +887,44 @@ body {
 
 .capability-actions { display: flex; }
 .capability-actions .primary { flex: 1 1 auto; }
+/* The file control is the available step until a file is chosen. The run
+   button stays outlined until then, then takes the solid accent. */
+.ft-root[data-state="idle"] .capability-actions .secondary,
+.ft-root[data-state="idle"] .capability-actions .primary {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--line);
+  opacity: 1;
+  font-size: 15.5px;
+  box-shadow: none;
+  flex: 0 1 auto;
+  min-height: 40px;
+  padding: 8px 16px;
+}
+.ft-root[data-state="idle"] .capability-actions .secondary:hover,
+.ft-root[data-state="idle"] .capability-actions .primary:hover {
+  background: transparent;
+  color: var(--text-muted);
+}
+.ft-root:not([data-state="idle"]) .ft-dropzone .ss-file.ss-primary,
+.ft-root:not([data-state="idle"]) .ft-dropzone .ss-file.ss-secondary {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line);
+  min-block-size: 0;
+  padding: 10px 16px;
+  font-size: 15px;
+}
+.ft-root:not([data-state="idle"]) .ft-dropzone { min-block-size: 0; padding: 12px; gap: 8px; }
+.ft-root[data-state="done"] .ft-dropzone,
+.ft-root[data-state="done"] .ft-settings { display: none; }
+.ft-root[data-state="done"] { gap: 8px; padding: 12px; }
+.ft-root[data-state="done"] .ft-result { margin-top: 0; padding: 12px; gap: 8px; }
+.ft-root:not([data-state="idle"]) .ft-dropzone .ss-file.ss-primary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: transparent;
+}
 
 .ft-hint {
   margin: 0;
