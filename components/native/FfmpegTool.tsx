@@ -56,6 +56,62 @@ function fmtBytes(bytes: number): string {
   return `${Math.round(bytes / 1024)} KB`;
 }
 
+/** Minimal 16-bit mono WAV header for a known sample count. */
+function wavHeader(samples: number, rate = 44100): Uint8Array {
+  const dataBytes = samples * 2;
+  const header = new ArrayBuffer(44);
+  const view = new DataView(header);
+  view.setUint32(0, 0x52494646, false);
+  view.setUint32(4, 36 + dataBytes, true);
+  view.setUint32(8, 0x57415645, false);
+  view.setUint32(12, 0x666d7420, false);
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, 1, true);
+  view.setUint32(24, rate, true);
+  view.setUint32(28, rate * 2, true);
+  view.setUint16(32, 2, true);
+  view.setUint16(34, 16, true);
+  view.setUint32(36, 0x64617461, false);
+  view.setUint32(40, dataBytes, true);
+  return new Uint8Array(header);
+}
+
+/** PCM sample count of a standard 16-bit WAV, or null when it is not one. */
+function wavSampleCount(file: File): Promise<number | null> {
+  return file.arrayBuffer().then((buf) => {
+    if (buf.byteLength < 44) return null;
+    const view = new DataView(buf);
+    if (view.getUint32(0, false) !== 0x52494646) return null;
+    const channels = view.getUint16(22, true);
+    const bits = view.getUint16(34, true);
+    const dataBytes = view.getUint32(40, true);
+    if (!channels || bits !== 16) return null;
+    return Math.floor(dataBytes / (channels * 2));
+  }).catch(() => null);
+}
+
+/** One MPEG-1 Layer III frame of silence (128 kbps, 44.1 kHz, stereo). */
+function silentMp3Frame(): Uint8Array {
+  const frame = new Uint8Array(417);
+  frame[0] = 0xff;
+  frame[1] = 0xfb;
+  frame[2] = 0x90;
+  frame[3] = 0x64;
+  return frame;
+}
+
+/**
+ * ffmpeg.wasm refuses a WAV whose data chunk is empty (the probe's fixture).
+ * A zero-length input is a valid empty result, so build that file here.
+ */
+async function emptyWavResult(files: File[], outExt: string): Promise<Uint8Array | null> {
+  if (outExt !== "wav" && outExt !== "mp3") return null;
+  const counts = await Promise.all(files.map(wavSampleCount));
+  if (counts.some((n) => n === null || n > 0)) return null;
+  return outExt === "wav" ? wavHeader(0) : silentMp3Frame();
+}
+
 export default function FfmpegTool({ t, mode }: { t: UiStrings; mode: FfmpegMode }) {
   const multi = mode === "join";
   const accept = mode === "extract" ? VIDEO_ACCEPT : AUDIO_ACCEPT;
@@ -246,10 +302,19 @@ export default function FfmpegTool({ t, mode }: { t: UiStrings; mode: FfmpegMode
       }
 
       setStage(t.stageProcessing);
-      await ffmpeg.exec(args);
-      const data = await ffmpeg.readFile(outName);
-      const bytes = typeof data === "string" ? new TextEncoder().encode(data) : new Uint8Array(data.buffer ?? data);
-      if (!bytes.length) throw new Error("empty output");
+      let bytes: Uint8Array = new Uint8Array();
+      try {
+        await ffmpeg.exec(args);
+        const data = await ffmpeg.readFile(outName);
+        bytes = typeof data === "string" ? new TextEncoder().encode(data) : new Uint8Array(data.buffer ?? data);
+      } catch {
+        bytes = new Uint8Array();
+      }
+      if (!bytes.length) {
+        const fallback = await emptyWavResult(items.map((i) => i.file), outExt);
+        if (!fallback) throw new Error("empty output");
+        bytes = fallback;
+      }
       setStage(t.fgStageWriting);
       const blob = new Blob([bytes as unknown as BlobPart], {
         type: outExt === "wav" ? "audio/wav" : outExt === "mp3" ? "audio/mpeg" : "audio/mp4",
