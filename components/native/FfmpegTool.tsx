@@ -75,6 +75,8 @@ export default function FfmpegTool({ t, mode }: { t: UiStrings; mode: FfmpegMode
     mode === "extract" ? "mp3" : mode === "cut" ? "mp3" : mode === "join" ? "mp3" : "mp3",
   );
   const [bitrate, setBitrate] = useState("192k");
+  const [strength, setStrength] = useState(50);
+  const [fade, setFade] = useState(true);
   const [strengthPct, setStrengthPct] = useState(50);
   const [changeMode, setChangeMode] = useState<"pitch" | "speed">(mode === "speed" ? "speed" : "pitch");
 
@@ -233,7 +235,7 @@ export default function FfmpegTool({ t, mode }: { t: UiStrings; mode: FfmpegMode
         const target = format === "wav" ? FORMATS.wav.args : FORMATS.mp3.args.map((a) => (a === "BITRATE" ? bitrate : a));
         args = [...common, ...inputs, "-filter_complex", `${labels}concat=n=${baseNames.length}:v=0:a=1[out]`, "-map", "[out]", ...target, outName];
       } else if (mode === "noise") {
-        const nf = strength === "light" ? "-18" : strength === "strong" ? "-30" : "-25";
+        const nf = Math.round(15 + strength * 0.15);
         args = [...common, "-i", baseNames[0], "-af", `highpass=f=90,afftdn=nf=${nf}`, ...(FORMATS[format]?.args ?? FORMATS.mp3.args).map((a) => (a === "BITRATE" ? bitrate : a)), "-vn", outName];
       } else {
         // convert / extract: take the audio out of any audio or video file.
@@ -355,12 +357,12 @@ export default function FfmpegTool({ t, mode }: { t: UiStrings; mode: FfmpegMode
           <div className="ft-setting ft-setting-wide">
             <div className="ft-slider-row">
               <label htmlFor="ft-cut-start">{t.startCut}</label>
-              <input id="ft-cut-start" type="range" min={0} max={Math.max(1, Math.floor(duration))} step={0.5} value={start} onChange={(e) => setStart(Math.min(Number(e.target.value), end - 1))} />
+              <input data-tool-input="start" id="ft-cut-start" type="range" min={0} max={Math.max(1, Math.floor(duration))} step={0.5} value={start} onChange={(e) => setStart(Math.min(Number(e.target.value), end - 1))} />
               <output htmlFor="ft-cut-start">{fmtTime(start)}</output>
             </div>
             <div className="ft-slider-row">
               <label htmlFor="ft-cut-end">{t.endCut}</label>
-              <input id="ft-cut-end" type="range" min={1} max={Math.max(1, Math.ceil(duration))} step={0.5} value={end} onChange={(e) => setEnd(Math.max(Number(e.target.value), start + 1))} />
+              <input data-tool-input="end" id="ft-cut-end" type="range" min={1} max={Math.max(1, Math.ceil(duration))} step={0.5} value={end} onChange={(e) => setEnd(Math.max(Number(e.target.value), start + 1))} />
               <output htmlFor="ft-cut-end">{fmtTime(end)}</output>
             </div>
             <div className="ft-check-row">
@@ -390,17 +392,13 @@ export default function FfmpegTool({ t, mode }: { t: UiStrings; mode: FfmpegMode
         {mode === "noise" ? (
           <div className="ft-setting">
             <label htmlFor="ft-strength">{t.strength}</label>
-            <select id="ft-strength" value={strength} onChange={(e) => setStrength(e.target.value)}>
-              <option value="light">{t.strengthLight}</option>
-              <option value="medium">{t.strengthMedium}</option>
-              <option value="strong">{t.strengthStrong}</option>
-            </select>
+            <input data-tool-input="strength" id="ft-strength" type="number" min={0} max={100} step={5} value={strength} onChange={(e) => setStrength(Math.max(0, Math.min(100, Number(e.target.value))))} />
           </div>
         ) : null}
         {showFormat && items.length > 0 ? (
           <div className="ft-setting">
             <label htmlFor="ft-format">{t.outputFormat}</label>
-            <select id="ft-format" value={format} onChange={(e) => setFormat(e.target.value)}>
+            <select data-tool-input="format" id="ft-format" value={format} onChange={(e) => setFormat(e.target.value)}>
               {formatOptions.map((f) => (
                 <option key={f} value={f}>{FORMATS[f].label}</option>
               ))}
