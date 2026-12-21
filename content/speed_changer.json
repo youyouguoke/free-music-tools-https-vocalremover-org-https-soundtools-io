@@ -1,8 +1,8 @@
 {
   "title": "Audio Speed Changer — Speed Up or Slow Down Online | Music Tools",
-  "description": "Change audio speed from 0.25x to 4x without changing pitch. Free online speed changer that runs in your browser — no upload, no sign-up.",
+  "description": "Change audio speed from 0.5x to 2x without changing pitch. A free audio tempo changer that runs in your browser — no upload, no sign-up.",
   "h1": "Audio Speed Changer",
-  "heroText": "Slow a fast solo down to half speed or run a long recording at double speed, and the pitch stays exactly where it was. The free audio speed changer works from 0.25x to 4x, processes the file on your own device, and never uploads it anywhere. Pick a file, set the speed, download the result. Need the pitch changed instead of the speed? The [pitch changer](/pitch-changer/) handles that in the same place.",
+  "heroText": "Pick a file, set a speed between 0.5x and 2x, and download it — the pitch stays exactly where it was, and the file never leaves your device. To change the key instead of the tempo, use the [pitch changer](/pitch-changer/).",
   "ctas": [
     {
       "label": "Change audio speed",
@@ -17,55 +17,93 @@
   ],
   "sections": [
     {
-      "id": "tool",
-      "title": "Change the speed",
-      "body": "Load any audio or video file and choose a speed between 0.25x and 4x. Processing happens on your device, so nothing leaves it. When the result is a section of a longer file rather than the whole track, cut it first with the [MP3 cutter](/mp3-cutter/) and speed up just the part you need."
+      "id": "speed-vs-pitch",
+      "title": "Speed and pitch: the difference, said once",
+      "body": "Changing audio speed stretches or squeezes time and leaves every note where it was, so a drum loop slowed to 0.5x still sits in the same key — that is what this audio tempo changer does. Changing pitch moves every note up or down in semitones and leaves the tempo alone. They are separate jobs. If the job is \"slow down audio without changing pitch\", you are already in the right place; if it is \"same speed, lower key\", the [pitch changer](/pitch-changer/) is the tool, and this page will not repeat itself on the subject."
     },
     {
-      "id": "how-it-works",
-      "title": "How it works",
-      "body": "The speed changer resamples the timing of the recording and keeps the musical pitch untouched, so a drum practice track slowed to 0.5x stays in the same key and a podcast sped to 1.5x keeps every voice sounding normal.",
-      "steps": [
+      "id": "slow-down",
+      "title": "When to use 0.5x and 0.75x: dictation, transcription, slow practice",
+      "body": "Slowing a recording down without changing its pitch is the classic way to work through material you cannot yet keep up with.",
+      "items": [
         {
-          "title": "Open your file",
-          "body": "Drop in an mp3, wav, m4a, flac, ogg file or a video. The audio track is what gets processed."
+          "title": "Dictation and interviews",
+          "body": "At 0.75x a fast speaker becomes easy to type after, and voices still sound natural — no chipmunk effect, because pitch does not move."
         },
         {
-          "title": "Set the speed",
-          "body": "Choose anywhere from 0.25x to 4x. Below 1x slows the track down; above 1x speeds it up. Pitch does not move."
+          "title": "Transcribing music by ear",
+          "body": "0.5x gives your fingers time to find each note of a fast solo while the key stays original, so what you learn at half speed plays correctly at full speed."
         },
         {
-          "title": "Download",
-          "body": "Export the result in mp3, wav, m4r or the original format. If you need a different format afterwards, the free [audio converter](/audio-converter/) handles it."
+          "title": "Slow practice",
+          "body": "Practise a drum fill or a tongue-twister passage at 0.75x, then move back to 1x once it is clean — the muscle memory transfers because the pitch never changed."
         }
       ]
     },
     {
-      "id": "limitations",
-      "title": "What to expect",
-      "body": "Processing runs on your device, so very large files depend on the memory your browser has available. Extreme settings such as 0.25x on dense mixes can expose artefacts that a milder setting would not, so try a moderate value first. Changing speed and changing pitch at the same time is two passes: change the speed here, then set the semitones with the pitch changer."
+      "id": "speed-up",
+      "title": "When to use 1.25x, 1.5x and 2x: quick review and short-video pacing",
+      "body": "Speeding audio up is about saving time or fitting a length — the same change-audio-speed control runs in the other direction.",
+      "items": [
+        {
+          "title": "Reviewing your own recordings",
+          "body": "1.5x gets a 40-minute practice session or lecture reviewed in under half an hour; speech stays intelligible, and every word is still there."
+        },
+        {
+          "title": "Short-video pacing",
+          "body": "1.25x tightens a demo or talking-head clip so the first ten seconds hold attention, without the pitch jump a naive speed-up would cause."
+        },
+        {
+          "title": "Fitting a fixed slot",
+          "body": "2x halves a long file outright — useful for a rough check, and combined with the target-duration example below for anything that must land on an exact length."
+        }
+      ]
+    },
+    {
+      "id": "target-duration",
+      "title": "Work backwards from a target duration",
+      "body": "You do not have to guess a ratio. Divide the current length by the length you need, set that as the speed, and the result lands where you aimed. A checked example: a demo is 4:00 long (240 seconds) and the video bed allows 3:00 (180 seconds), so 240 ÷ 180 ≈ 1.33; the slider moves in 0.05 steps, so set 1.35x and 240 ÷ 1.35 ≈ 178 seconds — about 2:58, inside the slot.",
+      "steps": [
+        {
+          "title": "Measure the file",
+          "body": "Load the file and read its length from the player: here 4:00, or 240 seconds."
+        },
+        {
+          "title": "Divide by the target",
+          "body": "240 ÷ 180 (the target 3:00) ≈ 1.33. That number is the speed multiplier."
+        },
+        {
+          "title": "Snap to the slider",
+          "body": "Set 1.35x (the nearest 0.05 step above) and export. The result runs about 2:58 — checked: 240 ÷ 1.35 ≈ 178 s."
+        }
+      ]
+    },
+    {
+      "id": "export",
+      "title": "How to export: format and quality",
+      "body": "The speed changer exports MP3 or WAV directly. WAV is lossless — choose it when the file will be edited further or handed to a video editor. For MP3, 192 kbps is the honest default for music at full quality, and 128 kbps is fine for voice; 320 kbps only matters if the source itself was high-bitrate. Very extreme settings such as 0.5x on a dense full mix can expose artefacts, so listen to the processed result before you export the whole thing. Need a format this page does not export? The free [audio converter](/audio-converter/) takes the result from there."
     }
   ],
   "faq": [
     {
+      "question": "Does changing speed damage audio quality?",
+      "answer": "Not audibly at normal settings. The tool resamples the timing rather than simply playing the file faster, so between 0.5x and 2x the pitch and the timbre stay put and only the duration moves. Artifacts only appear at the extremes — a dense full mix stretched to 0.5x can smear percussive attacks — so if you need a big change, listen to the loudest section first before exporting."
+    },
+    {
+      "question": "Can I change the speed of audio without touching the video?",
+      "answer": "Not in one pass here, and that is by design. This tool changes audio speed and deliberately drops the video track, because stretching picture and sound by different rules would desync them. If you need the video to stay as it is while the audio runs faster or slower, export the changed audio here and swap it onto the clip in your video editor — or, if both should move together, do the speed change inside the editor instead."
+    },
+    {
       "question": "Does speeding audio up change the pitch?",
-      "answer": "No. Between 0.25x and 4x the tempo moves and the pitch stays where it was. A vocal sped to 2x sounds like the same singer talking faster, not a cartoon. If you want the key to change too, run the result through the pitch changer afterwards."
+      "answer": "No. Between 0.5x and 2x the tempo moves and the pitch stays where it was: a vocal sped to 1.5x sounds like the same singer talking faster, not a cartoon. If you want the key to change too, run the result through the pitch changer afterwards."
     },
     {
-      "question": "Can I speed up just part of a song?",
-      "answer": "Yes. Cut the section you need first with the MP3 cutter, then open that clip in the speed changer. This is the usual way to slow down a single guitar solo or drum fill for practice."
-    },
-    {
-      "question": "Can I use a sped-up clip as a ringtone?",
-      "answer": "Yes. Export as m4r and it is ready for an iPhone. Cut a chorus, adjust its speed, and you have a ringtone in a couple of minutes."
+      "question": "What speeds can I choose?",
+      "answer": "Any multiple of 0.05 from 0.5x to 2x. That covers slowing a lesson to half speed for transcription and doubling an interview to get through it faster, and for an exact target length the division example above gives you the number to enter."
     },
     {
       "question": "Is my file uploaded?",
       "answer": "No. The whole conversion runs in your browser on your own device. The file never leaves your computer, which also means there is no waiting in a queue."
-    },
-    {
-      "question": "What speeds can I choose?",
-      "answer": "Any factor from 0.25x to 4x. That covers slowing a lesson to quarter speed for transcription and doubling an interview to get through it faster."
     }
   ],
   "schema": {
@@ -78,6 +116,6 @@
       "price": "0",
       "priceCurrency": "USD"
     },
-    "description": "Change audio speed between 0.25x and 4x without changing pitch. Runs in the browser, files are never uploaded."
+    "description": "Free online audio tempo changer: change audio speed between 0.5x and 2x without changing pitch. Runs in the browser, files are never uploaded."
   }
 }
