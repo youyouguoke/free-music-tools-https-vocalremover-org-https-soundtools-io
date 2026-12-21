@@ -278,7 +278,7 @@ export default function FfmpegTool({ t, mode }: { t: UiStrings; mode: FfmpegMode
   const showFormat = mode !== "pitch" ? true : true; // pitch keeps mp3/wav too
 
   return (
-    <div className="ft-root" data-capability={TOOL_IDS[mode]} data-operation="tool-spec" data-state={state}>
+    <div className="ft-root" data-capability={TOOL_IDS[mode]} data-operation="tool-spec" data-state={state === "done" ? "success" : state}>
       <div
         className={`ft-dropzone${dragOver ? " ft-dropzone-over" : ""}`}
         onClick={() => input.current?.click()}
@@ -367,12 +367,13 @@ export default function FfmpegTool({ t, mode }: { t: UiStrings; mode: FfmpegMode
       <div className="capability-actions">
         <button
           type="button"
-          className={ready ? "ss-primary ft-run" : "ss-secondary ft-run"}
+          className={ready ? "primary ss-primary ft-run" : "ss-secondary ft-run"}
+          data-jtbd-action={TOOL_IDS[mode]}
           aria-disabled={!ready || state === "working"}
           aria-busy={state === "working"}
           onClick={() => {
             if (!ready) input.current?.click();
-            else run();
+            else void run();
           }}
         >
           {state === "working" ? `${actionLabel}` : actionLabel}

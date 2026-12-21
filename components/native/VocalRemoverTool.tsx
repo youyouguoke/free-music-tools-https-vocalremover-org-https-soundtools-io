@@ -320,7 +320,7 @@ export default function VocalRemoverTool({ t, example }: {
       className="vr-tool ss-tool"
       data-capability="vocal-remover"
       data-operation="tool-spec"
-      data-state={state === "done" ? "result" : state}
+      data-state={state === "done" ? "success" : state}
       aria-label={t.vocalRemover}
       ref={dropRef as React.RefObject<HTMLElement | null>}
     >
@@ -363,7 +363,7 @@ export default function VocalRemoverTool({ t, example }: {
       <div className="vr-part capability-actions vr-actions">
         <button
           type="button"
-          className={ready && !busy ? "ss-primary" : "ss-secondary"}
+          className={ready && !busy ? "primary ss-primary" : "ss-secondary"}
           aria-disabled={ready && !busy ? undefined : "true"}
           onClick={() => { if (ready && !busy) void run(); else if (!file) inputRef.current?.click(); }}
           data-jtbd-action="separate"
