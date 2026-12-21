@@ -5,8 +5,8 @@
   "heroText": "Shift a song into a different key, or change how fast it plays — each without touching the other. This free pitch changer runs entirely on your device: your file is never uploaded, and you export the result in the format you choose.",
   "ctas": [
     {
-      "label": "Open a file to change pitch",
-      "href": "/pitch-changer/",
+      "label": "Choose a song first",
+      "href": "#tool",
       "primary": true
     }
   ],

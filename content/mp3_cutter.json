@@ -5,8 +5,8 @@
   "heroText": "Cut the exact part of a song or video you want and save it as MP3, WAV, M4R or the original format. This free MP3 cutter runs entirely on your device: your file is never uploaded, so nothing leaves your computer while you work. You can add a smooth fade in and fade out, which is what a phone ringtone needs.",
   "ctas": [
     {
-      "label": "Open a file to cut",
-      "href": "/mp3-cutter/",
+      "label": "Choose a file",
+      "href": "#tool",
       "primary": true
     }
   ],

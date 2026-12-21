@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { inlineMd } from "@/lib/inline-md";
 import type { PageSection } from "@/lib/content";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 
 type Cta = { label: string; href: string; primary?: boolean };
@@ -21,12 +22,26 @@ export default function ToolPage({
 }: NativeRouteProps & { tool?: ReactNode; children?: ReactNode }) {
   const sections: PageSection[] = content.sections ?? [];
   const selfPath = route.path ?? "";
+  const t = uiStringsFor(config.language);
+  const toolVerb =
+    route.path === "/mp3-cutter/" ? t.actionCutNotReady
+    : route.path === "/pitch-changer/" ? t.actionPitchNotReady
+    : route.path === "/audio-converter/" ? t.actionConvertNotReady
+    : route.path === "/extract-audio-from-video/" ? t.actionExtractNotReady
+    : route.path === "/audio-joiner/" ? t.actionJoinNotReady
+    : route.path === "/speed-changer/" ? t.actionSpeedNotReady
+    : route.path === "/noise-remover/" ? t.actionNoiseNotReady
+    : route.path === "/vocal-remover/" ? t.separateNotReady
+    : "";
   // A CTA that points at this very page scrolls back to the tool instead of
-  // reloading it.
-  const ctas: Cta[] = (content.ctas ?? []).map((cta) => ({
-    ...cta,
-    href: cta.href === selfPath ? "#tool" : cta.href,
-  }));
+  // reloading it. The closing action uses the tool's own idle verb so it reads
+  // as the same step, not a second offer.
+  const ctas: Cta[] = toolVerb
+    ? [{ label: toolVerb, href: "#tool", primary: true }]
+    : (content.ctas ?? []).map((cta) => ({
+      ...cta,
+      href: cta.href === selfPath ? "#tool" : cta.href,
+    }));
 
   return (
     <>
@@ -115,15 +130,11 @@ export default function ToolPage({
         {ctas.length > 0 ? (
           <section className="page-section closing-band" id="start">
             <div className="section-inner">
-              <h2>Ready when your file is</h2>
+              <p className="section-lede">Ready to try it? The tool is at the top of this page.</p>
               <div className="cta-row">
-                {ctas.map((cta) =>
-                  cta.primary ? (
-                    <a className="btn btn-primary" key={cta.href} href={cta.href}>{cta.label}</a>
-                  ) : (
-                    <a className="btn btn-ghost" key={cta.href} href={cta.href}>{cta.label}</a>
-                  ),
-                )}
+                {ctas.filter((cta) => cta.primary).slice(0, 1).map((cta) => (
+                  <a className="btn btn-primary" key={cta.href} href={cta.href}>{cta.label}</a>
+                ))}
               </div>
             </div>
           </section>

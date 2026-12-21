@@ -336,7 +336,7 @@ export default function VocalRemoverTool({ t, example }: {
           onDrop={onDrop}>
           {state === "idle" ? (
             <>
-              <label className="ss-file ss-secondary vr-choose">
+              <label className={ready ? "ss-file ss-secondary vr-choose" : "ss-file ss-primary vr-choose"}>
                 {t.openAudioFile}
                 <input ref={inputRef} type="file" accept="audio/*,.mp3,.wav,.flac,.ogg,.m4a,.aac" onChange={onPick} data-tool-input="fp" />
               </label>
@@ -363,7 +363,7 @@ export default function VocalRemoverTool({ t, example }: {
       <div className="vr-part capability-actions vr-actions">
         <button
           type="button"
-          className="ss-primary"
+          className={ready && !busy ? "ss-primary" : "ss-secondary"}
           aria-disabled={ready && !busy ? undefined : "true"}
           onClick={() => { if (ready && !busy) void run(); else if (!file) inputRef.current?.click(); }}
           data-jtbd-action="separate"
@@ -421,7 +421,7 @@ export default function VocalRemoverTool({ t, example }: {
                       onChange={(e) => { const a = audioRefs.current.get(key); if (a) a.volume = Number(e.target.value); }} />
                   </span>
                   <a className="vr-download ss-secondary" href={track.url} download={`${(fileInfo?.name ?? "song").replace(/\.[^.]+$/, "")} — ${label}.wav`}>
-                    {t.download}
+                    {`${t.download} ${label}`}
                   </a>
                   <audio ref={(el) => { if (el) audioRefs.current.set(key, el); else audioRefs.current.delete(key); }}
                     src={track.url} preload="none"
@@ -439,7 +439,7 @@ export default function VocalRemoverTool({ t, example }: {
 
       {/* The licensed example pair, beside the tool (T1/T3) — stays put after
           "Use this example in the tool", so its source credit always reads */}
-      {example ? (
+      {example && !file ? (
         <div className="vr-example">
           <p className="vr-example-head">{t.exampleHeading}</p>
           <p className="vr-example-body">{t.exampleBody}</p>

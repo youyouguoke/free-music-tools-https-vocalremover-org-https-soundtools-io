@@ -5,8 +5,8 @@
   "heroText": "Open a song below and this vocal remover splits it into a karaoke-ready instrumental and an isolated vocals track. The separation runs on your own device, the file is never uploaded, and both tracks download in full for free.",
   "ctas": [
     {
-      "label": "Open a song to remove vocals",
-      "href": "/vocal-remover/",
+      "label": "Open a song first",
+      "href": "#tool",
       "primary": true
     }
   ],

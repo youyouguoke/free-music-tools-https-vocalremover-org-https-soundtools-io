@@ -330,7 +330,7 @@ export default function FfmpegTool({ t, mode }: { t: UiStrings; mode: FfmpegMode
             ) : null}
           </ul>
         )}
-        <label className="ss-file ss-secondary">
+        <label className={ready ? "ss-file ss-secondary" : "ss-file ss-primary"}>
           {t.chooseFile}
           <input
             ref={input}
@@ -362,6 +362,21 @@ export default function FfmpegTool({ t, mode }: { t: UiStrings; mode: FfmpegMode
             />
           </label>
         ) : null}
+      </div>
+
+      <div className="capability-actions">
+        <button
+          type="button"
+          className={ready ? "ss-primary ft-run" : "ss-secondary ft-run"}
+          aria-disabled={!ready || state === "working"}
+          aria-busy={state === "working"}
+          onClick={() => {
+            if (!ready) input.current?.click();
+            else run();
+          }}
+        >
+          {state === "working" ? `${actionLabel}` : actionLabel}
+        </button>
       </div>
 
       <div className="ft-settings">
@@ -436,21 +451,6 @@ export default function FfmpegTool({ t, mode }: { t: UiStrings; mode: FfmpegMode
             </select>
           </div>
         ) : null}
-      </div>
-
-      <div className="capability-actions">
-        <button
-          type="button"
-          className="primary"
-          aria-disabled={!ready || state === "working"}
-          aria-busy={state === "working"}
-          onClick={() => {
-            if (!ready) input.current?.click();
-            else run();
-          }}
-        >
-          {state === "working" ? `${actionLabel}` : actionLabel}
-        </button>
       </div>
 
       <p className="ft-hint" aria-live="polite">
