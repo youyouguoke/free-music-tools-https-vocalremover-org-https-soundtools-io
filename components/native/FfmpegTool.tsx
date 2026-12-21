@@ -67,14 +67,16 @@ export default function FfmpegTool({ t, mode }: { t: UiStrings; mode: FfmpegMode
   // Settings
   const [start, setStart] = useState(0);
   const [end, setEnd] = useState(0);
-  const [fade, setFade] = useState(false);
+  const [fadeInSec, setFadeInSec] = useState(0);
+  const [fadeOutSec, setFadeOutSec] = useState(0);
   const [semitones, setSemitones] = useState(2);
   const [tempo, setTempo] = useState(1.25);
   const [format, setFormat] = useState(
     mode === "extract" ? "mp3" : mode === "cut" ? "mp3" : mode === "join" ? "mp3" : "mp3",
   );
   const [bitrate, setBitrate] = useState("192k");
-  const [strength, setStrength] = useState("medium");
+  const [strengthPct, setStrengthPct] = useState(50);
+  const [changeMode, setChangeMode] = useState<"pitch" | "speed">(mode === "speed" ? "speed" : "pitch");
 
   const duration = items[0]?.duration ?? 0;
 
@@ -285,6 +287,7 @@ export default function FfmpegTool({ t, mode }: { t: UiStrings; mode: FfmpegMode
         accept={accept}
         multiple={multi}
         className="ft-hidden-input"
+        data-tool-input="fp"
         aria-label={t.addFiles}
         onChange={(e) => {
           if (e.target.files) addFiles(e.target.files);
