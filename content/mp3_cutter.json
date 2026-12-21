@@ -61,7 +61,7 @@
     {
       "id": "make-a-ringtone",
       "title": "Make a ringtone from any song",
-      "body": "The most common job here is a ringtone: pick the chorus or the hook, cut 30 seconds, add short fades and export as M4R. Transfer the file to your iPhone and set it in Settings under Sounds & Haptics. Android phones accept MP3 directly, so export MP3 and drop it into the Ringtones folder. If you want the ringtone in a different key or a slightly faster tempo, change it with the [pitch changer](/pitch-changer/) first and cut afterwards."
+      "body": "The most common job here is a ringtone: pick the chorus or the hook, cut 30 seconds, add short fades and export as M4R. The full walkthrough is [how to make a ringtone from a song](/how-to-make-a-ringtone/). Transfer the file to your iPhone and set it in Settings under Sounds & Haptics. Android phones accept MP3 directly, so export MP3 and drop it into the Ringtones folder. If you want the ringtone in a different key or a slightly faster tempo, change it with the [pitch changer](/pitch-changer/) first and cut afterwards."
     }
   ],
   "faq": [

@@ -9,7 +9,7 @@ import { AudioConverterPage } from "./ToolPages";
 import { AudioJoinerPage } from "./ToolPages";
 import ContactPage from "./ContactPage";
 import CookiesPage from "./CookiesPage";
-import { ExtractAudioPage } from "./ToolPages";
+import { ExtractAudioPage, HowToMakeARingtonePage } from "./ToolPages";
 import { Mp3CutterPage } from "./ToolPages";
 import { NoiseRemoverPage } from "./ToolPages";
 import { PitchChangerPage } from "./ToolPages";
@@ -37,6 +37,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
   "/extract-audio-from-video/": ExtractAudioPage,
+  "/how-to-make-a-ringtone/": HowToMakeARingtonePage,
   "/mp3-cutter/": Mp3CutterPage,
   "/noise-remover/": NoiseRemoverPage,
   "/pitch-changer/": PitchChangerPage,

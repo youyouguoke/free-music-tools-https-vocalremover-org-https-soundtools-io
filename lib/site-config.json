@@ -445,6 +445,17 @@
       "copyContractRef": "copy:45b0fc1cb5d6f7c008d14471e42983d18a4c01da9a20de77badaeef9eef35903",
       "verdict": "not_applicable",
       "lastModified": "2026-12-20"
+    },
+    {
+      "path": "/how-to-make-a-ringtone/",
+      "contentKey": "how-to-make-a-ringtone",
+      "role": "tool_variant",
+      "title": "How to Make a Ringtone from a Song",
+      "description": "Learn how to make a ringtone by cutting about 30 seconds from a song in the MP3 cutter and downloading the clip. The file stays on your device.",
+      "index": true,
+      "navLabel": "Ringtone",
+      "lastModified": "2026-12-21",
+      "canonical": "/how-to-make-a-ringtone/"
     }
   ],
   "nav": [
@@ -1464,14 +1475,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in",
-      "payment_platform"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1970,6 +1973,10 @@
         {
           "label": "Noise Remover",
           "href": "/noise-remover/"
+        },
+        {
+          "label": "Ringtone",
+          "href": "/how-to-make-a-ringtone/"
         }
       ]
     },
@@ -2008,5 +2015,20 @@
       ]
     }
   ],
-  "footerNote": "Music Tools is an independent site, not affiliated with vocalremover.org, LALAL.AI, 123apps or any label. Free tools run in your browser and upload nothing; cloud separations are the paid fast lane. Results are for files you have the right to process."
+  "footerNote": "Music Tools is an independent site, not affiliated with vocalremover.org, LALAL.AI, 123apps or any label. Free tools run in your browser and upload nothing; cloud separations are the paid fast lane. Results are for files you have the right to process.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
+    ]
+  },
+  "analyticsTags": {
+    "clarity": "zwaidij8fv",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "freemusictools.net"
+    }
+  }
 }

@@ -1,0 +1,95 @@
+{
+  "title": "How to Make a Ringtone from a Song",
+  "description": "Learn how to make a ringtone by cutting about 30 seconds from a song in the MP3 cutter and downloading the clip. The file stays on your device.",
+  "h1": "How to Make a Ringtone from a Song",
+  "heroText": "Open a song you already have in the MP3 cutter on this page, then follow the steps under the tool.",
+  "ctas": [
+    {
+      "label": "Cut the ringtone",
+      "href": "/how-to-make-a-ringtone/#tool",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "The MP3 cutter",
+      "body": "The MP3 cutter is embedded on this page so you can cut the ringtone without leaving the guide. The file control stays on screen, including in a narrow phone layout and on a desktop, so choosing the song is visible before any of the steps. This is the same [MP3 cutter](/mp3-cutter/) from [Music Tools](/), placed here rather than only linked from the guide. You will not load a demo, and there is not a second cutter to find. Open the song from your device. The sections under the tool then walk through marking a range, how long a ringtone passage should be, downloading the clip, starting from a video, and correcting a clip that is not the one you wanted."
+    },
+    {
+      "id": "open-your-song",
+      "title": "Open a song you already have",
+      "body": "Cut a ringtone from a song you already have. Open it in that cutter, which selects a time range and can fade in and fade out. The file stays on your device and is not sent to a server.",
+      "items": [
+        {
+          "title": "A file from your device",
+          "body": "Start with audio you can already choose in the file control. This page does not host a catalog, hand you a sample, or fetch a song from an address. If the track lives only inside a streaming app and not as a file you can open, the cutter cannot see it. Use a file you already have and are allowed to cut, then open that file here. The result is a passage taken from that file, not a new recording and not a track the site supplies."
+        },
+        {
+          "title": "Choose the passage",
+          "body": "After the file is open, choose where the clip starts and where it ends. Those two points are the range the cutter keeps. Listen to that span in the cutter before you treat it as the ringtone. You are judging the passage itself, not the rest of the song that will be left out. A chorus entrance, a short hook, or one line that stands alone is usually the part worth marking; a quiet intro or a long fade at the end of the full track rarely is."
+        }
+      ]
+    },
+    {
+      "id": "how-long",
+      "title": "How long the clip should be",
+      "body": "Pick a section of about 20–40 seconds, with about 30 seconds as the target. That figure is selection guidance, not a limit the cutter enforces.",
+      "items": [
+        {
+          "title": "What you are aiming at",
+          "body": "A ringtone has to identify the song and then stop. The full track is the wrong unit for that job, and a tiny slice often fails to say which song it is. Aim at a chorus entrance, a hook, or one phrase that can stand alone. If the phrase you want sits a little shorter or a little longer than the target, keep the phrase. Chasing a round number by cutting off a word makes a worse ringtone than missing the target. The cutter cuts the range you set; it does not grade the length."
+        },
+        {
+          "title": "Where to put the marks",
+          "body": "Put the start where the idea is already clear: a downbeat, a breath before the line, or the bar the riff begins. Put the end where that idea has landed, not halfway through a syllable if a nearby bar line sounds cleaner. Play across the join between what you are keeping and what you are dropping. If the entrance feels as if it falls out of the song mid-thought, slide the start until the clip makes sense on its own. The same listening pass tells you whether the end should come a bar sooner or a bar later."
+        }
+      ]
+    },
+    {
+      "id": "download",
+      "title": "Download the cut",
+      "body": "Download the cut from the MP3 cutter when the range is the passage you want. What you save is that clip. This page ends at the file and does not explain how to set a tone on a phone. If you need the clip as mp3, wav, m4a, flac or ogg, take the download to the [audio converter](/audio-converter/). Those are the formats that converter documents. Convert after the cut, so you are changing the format of a passage you have already chosen.",
+      "items": [
+        {
+          "title": "Keep the source",
+          "body": "Leave the original song in place until the clip is saved. The download is a separate file, so the song you opened is still there if you later want a different passage from it. You are not replacing the song. You are taking one short piece out of it and keeping that piece on your device."
+        }
+      ]
+    },
+    {
+      "id": "from-a-video",
+      "title": "If the source is a video",
+      "body": "If the source is a video, extract the audio with [Extract audio from video](/extract-audio-from-video/) first, then cut that audio. The cutter does not open video.",
+      "items": [
+        {
+          "title": "Extract before you mark anything",
+          "body": "A video file is picture plus sound, and the range controls read sound only. Extraction turns the soundtrack into an audio file you can download from that page. Open that audio in the file control on this page. Only then is there a passage to mark. Skipping extraction leaves the video where a song file should be, and the cutter still will not take it."
+        },
+        {
+          "title": "Then cut as you would a song",
+          "body": "From the extracted file onward, the ringtone job matches any other song on this page. You are no longer dealing with the video. Mark the passage in the cutter and download the clip from the cutter. The extract page does not finish the ringtone for you, and it does not select the ringing passage."
+        }
+      ]
+    },
+    {
+      "id": "fix-the-clip",
+      "title": "If the clip is wrong",
+      "body": "If the clip is wrong, reselect the time range. Use fade in or fade out when the edges are abrupt.",
+      "items": [
+        {
+          "title": "The wrong moment in the song",
+          "body": "Sometimes the file plays and it is simply the wrong moment. The hook arrives late, the line you wanted never starts, or you kept a verse when you meant the chorus. Move the start, move the end, and listen to the new span in the cutter. The earlier download can sit unused while you decide whether the new span is the one you meant."
+        },
+        {
+          "title": "A harsh entrance or exit",
+          "body": "Sometimes the passage is right and only the entrance or the exit is harsh: a word cut in half, a hit sliced off, or a click as the clip begins or ends. Soften that side. A fade eases the edge you can hear; it will not swap in a better hook. If the notes in the middle are the problem, change the span instead of smoothing an edge that was never the issue."
+        },
+        {
+          "title": "Cut the ringtone",
+          "body": "[Cut the ringtone](/how-to-make-a-ringtone/#tool)"
+        }
+      ]
+    }
+  ]
+}

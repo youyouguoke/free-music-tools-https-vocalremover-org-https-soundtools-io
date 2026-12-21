@@ -35,3 +35,9 @@ export const ExtractAudioPage = ffmpegPage("extract");
 export const AudioJoinerPage = ffmpegPage("join");
 export const SpeedChangerPage = ffmpegPage("speed");
 export const NoiseRemoverPage = ffmpegPage("noise");
+
+/** Guide page: the existing cutter sits in the "tool" section, not a second tool. */
+export function HowToMakeARingtonePage(props: NativeRouteProps) {
+  const t = uiStringsFor(props.config.language);
+  return <ToolPage {...props} tool={<FfmpegTool t={t} mode="cut" />} />;
+}

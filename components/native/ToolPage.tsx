@@ -6,17 +6,11 @@ import type { NativeRouteProps } from "./registry";
 
 type Cta = { label: string; href: string; primary?: boolean };
 
-type Section = {
-  id: string;
-  title: string;
-  body: string;
-  steps?: { title: string; body: string }[];
-  table?: { caption?: string; columns: string[]; rows: { cells: string[]; status?: string; recordKey?: string; observedAt?: string }[] }[];
-};
-
 /**
- * Shared shell for the eight tool pages: the tool first under one headline
+ * Shared shell for the tool pages: the tool first under one headline
  * line, then the page's approved sections in content order, FAQ last.
+ * children replace the default tool when a page embeds the same tool lower
+ * down (the ringtone guide's #tool section).
  */
 export default function ToolPage({
   content,
@@ -40,8 +34,8 @@ export default function ToolPage({
       <main id="main">
         <section className="tool-stage" id="tool" aria-labelledby="page-title">
           <h1 id="page-title" className="stage-title">{content.h1}</h1>
-          {tool ?? children}
-          <p className="stage-intro">{inlineMd(content.heroText)}</p>
+          {children ?? tool}
+          {content.heroText ? <p className="stage-intro">{inlineMd(content.heroText)}</p> : null}
         </section>
 
         {sections.map((section) => (
@@ -102,19 +96,21 @@ export default function ToolPage({
           </section>
         ))}
 
-        <section className="page-section" id="faq">
-          <div className="section-inner">
-            <h2>Frequently asked questions</h2>
-            <div className="faq-list">
-              {(content.faq ?? []).map((item: { question: string; answer: string }) => (
-                <details key={item.question}>
-                  <summary>{item.question}</summary>
-                  <p>{inlineMd(item.answer)}</p>
-                </details>
-              ))}
+        {(content.faq ?? []).length > 0 ? (
+          <section className="page-section" id="faq">
+            <div className="section-inner">
+              <h2>Frequently asked questions</h2>
+              <div className="faq-list">
+                {(content.faq ?? []).map((item: { question: string; answer: string }) => (
+                  <details key={item.question}>
+                    <summary>{item.question}</summary>
+                    <p>{inlineMd(item.answer)}</p>
+                  </details>
+                ))}
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        ) : null}
 
         {ctas.length > 0 ? (
           <section className="page-section closing-band" id="start">
