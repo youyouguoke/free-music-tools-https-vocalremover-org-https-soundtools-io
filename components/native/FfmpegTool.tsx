@@ -16,6 +16,9 @@ import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 
 export type FfmpegMode = "cut" | "pitch" | "convert" | "extract" | "join" | "speed" | "noise";
 
+/** Pitch and speed are one product tool; the page opens on either half. */
+type ActiveMode = "pitch" | "speed" | Exclude<FfmpegMode, "pitch" | "speed">;
+
 type ToolState = "idle" | "ready" | "working" | "done" | "error";
 
 const TOOL_IDS: Record<FfmpegMode, string> = {
@@ -57,6 +60,7 @@ export default function FfmpegTool({ t, mode }: { t: UiStrings; mode: FfmpegMode
   const multi = mode === "join";
   const accept = mode === "extract" ? VIDEO_ACCEPT : AUDIO_ACCEPT;
   const input = useRef<HTMLInputElement | null>(null);
+  const secondInput = useRef<HTMLInputElement | null>(null);
   const [state, setState] = useState<ToolState>("idle");
   const [dragOver, setDragOver] = useState(false);
   const [items, setItems] = useState<Array<{ file: File; url: string; duration: number }>>([]);
@@ -66,15 +70,14 @@ export default function FfmpegTool({ t, mode }: { t: UiStrings; mode: FfmpegMode
   const [result, setResult] = useState<{ url: string; blob: Blob; name: string } | null>(null);
   // Settings
   const [start, setStart] = useState(0);
-  const [end, setEnd] = useState(0);
+  const [end, setEnd] = useState(30);
   const [fade, setFade] = useState(false);
+  const [activeMode, setActiveMode] = useState<ActiveMode>(mode === "speed" ? "speed" : mode === "pitch" ? "pitch" : mode);
   const [semitones, setSemitones] = useState(2);
   const [tempo, setTempo] = useState(1.25);
-  const [format, setFormat] = useState(
-    mode === "extract" ? "mp3" : mode === "cut" ? "mp3" : mode === "join" ? "mp3" : "mp3",
-  );
+  const [format, setFormat] = useState(mode === "cut" ? "same" : "mp3");
   const [bitrate, setBitrate] = useState("192k");
-  const [strength, setStrength] = useState("medium");
+  const [strength, setStrength] = useState(50);
 
   const duration = items[0]?.duration ?? 0;
 
@@ -106,7 +109,7 @@ export default function FfmpegTool({ t, mode }: { t: UiStrings; mode: FfmpegMode
         );
       });
       setStart(0);
-      setEnd(0);
+      setEnd(30);
     },
     [multi],
   );
@@ -126,18 +129,13 @@ export default function FfmpegTool({ t, mode }: { t: UiStrings; mode: FfmpegMode
           if (copy[index]) copy[index] = { ...copy[index], duration: el.duration || 0 };
           return copy;
         });
-        setEnd((e) => (e > 0 ? e : Math.min(el.duration || 0, el.duration || 0)));
+        setEnd((e) => (e > 0 ? e : Math.min(el.duration || 30, 30)));
       };
     });
     return () => {
       cancelled = true;
     };
   }, [items]);
-
-  // Default cut window: the whole file once its duration is known.
-  useEffect(() => {
-    if (mode === "cut" && duration > 0 && end === 0) setEnd(duration);
-  }, [mode, duration, end]);
 
   const removeItem = (index: number) => {
     setItems((prev) => {
@@ -185,13 +183,15 @@ export default function FfmpegTool({ t, mode }: { t: UiStrings; mode: FfmpegMode
           ? `afade=t=in:st=0:d=0.8,afade=t=out:st=${Math.max(0, end - 0.8).toFixed(2)}:d=0.8`
           : "";
 
-      if (mode === "cut") {
+      const effect = mode === "pitch" || mode === "speed" ? activeMode : mode;
+      if (effect === "cut") {
+        const cutEnd = end > start ? end : start + 2;
         const losslessCopy =
           !fade &&
           format === "mp3" &&
           /\.mp3$/i.test(items[0].file.name);
         if (losslessCopy) {
-          args = [...common, "-ss", start.toFixed(2), "-to", end.toFixed(2), "-i", baseNames[0], "-c", "copy", outName];
+          args = [...common, "-ss", start.toFixed(2), "-to", cutEnd.toFixed(2), "-i", baseNames[0], "-c", "copy", outName];
         } else {
           const fa = fade ? ["-af", fadeFilter] : [];
           args = [
@@ -199,7 +199,7 @@ export default function FfmpegTool({ t, mode }: { t: UiStrings; mode: FfmpegMode
             "-ss",
             start.toFixed(2),
             "-to",
-            end.toFixed(2),
+            cutEnd.toFixed(2),
             "-i",
             baseNames[0],
             ...(format === "m4r" ? FORMATS.m4r.args : FORMATS[format]?.args ?? FORMATS.mp3.args).map((a) => (a === "BITRATE" ? bitrate : a)),
@@ -208,12 +208,12 @@ export default function FfmpegTool({ t, mode }: { t: UiStrings; mode: FfmpegMode
             outName,
           ];
         }
-      } else if (mode === "pitch" || mode === "speed") {
-        const factor = mode === "pitch" ? Math.pow(2, semitones / 12) : tempo;
+      } else if (effect === "pitch" || effect === "speed") {
+        const factor = effect === "pitch" ? Math.pow(2, semitones / 12) : tempo;
         const filter =
-          mode === "pitch"
+          effect === "pitch"
             ? `asetrate=44100*${factor.toFixed(6)},aresample=44100,atempo=${(1 / factor).toFixed(6)}`
-            : `atempo=${factor.toFixed(4)}`;
+            : `atempo=${Math.max(0.5, Math.min(2, factor)).toFixed(4)}`;
         args = [
           ...common,
           "-i",
@@ -230,8 +230,8 @@ export default function FfmpegTool({ t, mode }: { t: UiStrings; mode: FfmpegMode
         const labels = baseNames.map((_, n) => `[${n}:a]`).join("");
         const target = format === "wav" ? FORMATS.wav.args : FORMATS.mp3.args.map((a) => (a === "BITRATE" ? bitrate : a));
         args = [...common, ...inputs, "-filter_complex", `${labels}concat=n=${baseNames.length}:v=0:a=1[out]`, "-map", "[out]", ...target, outName];
-      } else if (mode === "noise") {
-        const nf = strength === "light" ? "-18" : strength === "strong" ? "-30" : "-25";
+      } else if (effect === "noise") {
+        const nf = String(-12 - Math.max(0, Math.min(100, strength)) * 0.24);
         args = [...common, "-i", baseNames[0], "-af", `highpass=f=90,afftdn=nf=${nf}`, ...(FORMATS[format]?.args ?? FORMATS.mp3.args).map((a) => (a === "BITRATE" ? bitrate : a)), "-vn", outName];
       } else {
         // convert / extract: take the audio out of any audio or video file.
@@ -255,7 +255,7 @@ export default function FfmpegTool({ t, mode }: { t: UiStrings; mode: FfmpegMode
         type: outExt === "wav" ? "audio/wav" : outExt === "mp3" ? "audio/mpeg" : "audio/mp4",
       });
       const stem = items[0].file.name.replace(/\.[^.]+$/, "").replace(/[^\w\-]+/g, "-").slice(0, 40) || "audio";
-      const name = `${stem}${mode === "cut" ? "-cut" : mode === "pitch" ? `-${semitones}semitones` : mode === "speed" ? `-${tempo}x` : mode === "join" ? "-merged" : mode === "noise" ? "-clean" : ""}.${outExt}`;
+      const name = `${stem}${effect === "cut" ? "-cut" : effect === "pitch" ? `-${semitones}semitones` : effect === "speed" ? `-${tempo}x` : effect === "join" ? "-merged" : effect === "noise" ? "-clean" : ""}.${outExt}`;
       if (result) URL.revokeObjectURL(result.url);
       setResult({ url: URL.createObjectURL(blob), blob, name });
       setProgress(1);
@@ -269,7 +269,7 @@ export default function FfmpegTool({ t, mode }: { t: UiStrings; mode: FfmpegMode
   };
 
   const formatOptions = useMemo(() => {
-    if (mode === "cut") return ["mp3", "wav", "m4r"];
+    if (mode === "cut") return ["same", "mp3", "wav", "m4r"];
     if (mode === "convert") return ["mp3", "wav", "m4a", "flac", "ogg"];
     if (mode === "extract") return ["mp3", "wav", "m4a"];
     return ["mp3", "wav"];
@@ -279,23 +279,8 @@ export default function FfmpegTool({ t, mode }: { t: UiStrings; mode: FfmpegMode
 
   return (
     <div className="ft-root" data-capability={TOOL_IDS[mode]} data-operation="tool-spec" data-state={state}>
-      <input
-        ref={input}
-        type="file"
-        accept={accept}
-        multiple={multi}
-        className="ft-hidden-input"
-        aria-label={t.addFiles}
-        onChange={(e) => {
-          if (e.target.files) addFiles(e.target.files);
-          e.target.value = "";
-        }}
-      />
       <div
         className={`ft-dropzone${dragOver ? " ft-dropzone-over" : ""}`}
-        role="button"
-        tabIndex={0}
-        aria-label={t.addFiles}
         onClick={() => input.current?.click()}
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") input.current?.click();
@@ -337,7 +322,7 @@ export default function FfmpegTool({ t, mode }: { t: UiStrings; mode: FfmpegMode
               </li>
             ))}
             {multi ? (
-              <li>
+              <li className="ft-more-files">
                 <button type="button" className="ft-add-another" onClick={(e) => { e.stopPropagation(); input.current?.click(); }}>
                   + {t.addAnother}
                 </button>
@@ -345,19 +330,51 @@ export default function FfmpegTool({ t, mode }: { t: UiStrings; mode: FfmpegMode
             ) : null}
           </ul>
         )}
+        <label className="ss-file ss-secondary">
+          {t.chooseFile}
+          <input
+            ref={input}
+            type="file"
+            accept={accept}
+            data-tool-input="fp"
+            aria-label={t.addFiles}
+            onClick={(e) => e.stopPropagation()}
+            onChange={(e) => {
+              if (e.target.files) addFiles(e.target.files);
+              e.target.value = "";
+            }}
+          />
+        </label>
+        {multi ? (
+          <label className="ss-file ss-secondary">
+            {t.chooseSecond}
+            <input
+              ref={secondInput}
+              type="file"
+              accept={accept}
+              data-tool-input="fp2"
+              aria-label={t.chooseSecond}
+              onClick={(e) => e.stopPropagation()}
+              onChange={(e) => {
+                if (e.target.files) addFiles(e.target.files);
+                e.target.value = "";
+              }}
+            />
+          </label>
+        ) : null}
       </div>
 
-      <div className="ft-settings" data-visible={items.length > 0 ? "yes" : "no"}>
-        {mode === "cut" && duration > 0 ? (
+      <div className="ft-settings">
+        {mode === "cut" ? (
           <div className="ft-setting ft-setting-wide">
             <div className="ft-slider-row">
               <label htmlFor="ft-cut-start">{t.startCut}</label>
-              <input id="ft-cut-start" type="range" min={0} max={Math.max(1, Math.floor(duration))} step={0.5} value={start} onChange={(e) => setStart(Math.min(Number(e.target.value), end - 1))} />
+              <input id="ft-cut-start" type="number" min={0} step={0.1} value={start} data-tool-input="start" onChange={(e) => setStart(Math.max(0, Number(e.target.value) || 0))} />
               <output htmlFor="ft-cut-start">{fmtTime(start)}</output>
             </div>
             <div className="ft-slider-row">
               <label htmlFor="ft-cut-end">{t.endCut}</label>
-              <input id="ft-cut-end" type="range" min={1} max={Math.max(1, Math.ceil(duration))} step={0.5} value={end} onChange={(e) => setEnd(Math.max(Number(e.target.value), start + 1))} />
+              <input id="ft-cut-end" type="number" min={0} step={0.1} value={end} data-tool-input="end" onChange={(e) => setEnd(Math.max(0, Number(e.target.value) || 0))} />
               <output htmlFor="ft-cut-end">{fmtTime(end)}</output>
             </div>
             <div className="ft-check-row">
@@ -366,20 +383,29 @@ export default function FfmpegTool({ t, mode }: { t: UiStrings; mode: FfmpegMode
             {format === "m4r" ? <p className="ft-note">{t.ringtoneNote}</p> : null}
           </div>
         ) : null}
-        {mode === "pitch" ? (
+        {mode === "pitch" || mode === "speed" ? (
+          <div className="ft-setting">
+            <label htmlFor="ft-mode">{t.modeLabel}</label>
+            <select id="ft-mode" value={activeMode} data-tool-input="mode" onChange={(e) => setActiveMode(e.target.value === "speed" ? "speed" : "pitch")}>
+              <option value="pitch">{t.modePitch}</option>
+              <option value="speed">{t.modeSpeed}</option>
+            </select>
+          </div>
+        ) : null}
+        {mode === "pitch" || mode === "speed" ? (
           <div className="ft-setting">
             <div className="ft-slider-row">
               <label htmlFor="ft-semitones">{t.semitones}</label>
-              <input id="ft-semitones" type="range" min={-12} max={12} step={1} value={semitones} onChange={(e) => setSemitones(Number(e.target.value))} />
+              <input id="ft-semitones" type="number" min={-12} max={12} step={1} value={semitones} data-tool-input="semitones" onChange={(e) => setSemitones(Number(e.target.value) || 0)} />
               <output htmlFor="ft-semitones">{semitones > 0 ? `+${semitones}` : semitones}</output>
             </div>
           </div>
         ) : null}
-        {mode === "speed" ? (
+        {mode === "pitch" || mode === "speed" ? (
           <div className="ft-setting">
             <div className="ft-slider-row">
               <label htmlFor="ft-tempo">{t.tempo}</label>
-              <input id="ft-tempo" type="range" min={0.5} max={2} step={0.05} value={tempo} onChange={(e) => setTempo(Number(e.target.value))} />
+              <input id="ft-tempo" type="number" min={0.5} max={2} step={0.05} value={tempo} data-tool-input="speed" onChange={(e) => setTempo(Number(e.target.value) || 1)} />
               <output htmlFor="ft-tempo">{tempo.toFixed(2)}×</output>
             </div>
           </div>
@@ -387,24 +413,20 @@ export default function FfmpegTool({ t, mode }: { t: UiStrings; mode: FfmpegMode
         {mode === "noise" ? (
           <div className="ft-setting">
             <label htmlFor="ft-strength">{t.strength}</label>
-            <select id="ft-strength" value={strength} onChange={(e) => setStrength(e.target.value)}>
-              <option value="light">{t.strengthLight}</option>
-              <option value="medium">{t.strengthMedium}</option>
-              <option value="strong">{t.strengthStrong}</option>
-            </select>
+            <input id="ft-strength" type="number" min={0} max={100} step={1} value={strength} data-tool-input="strength" onChange={(e) => setStrength(Number(e.target.value) || 0)} />
           </div>
         ) : null}
-        {showFormat && items.length > 0 ? (
+        {showFormat ? (
           <div className="ft-setting">
             <label htmlFor="ft-format">{t.outputFormat}</label>
-            <select id="ft-format" value={format} onChange={(e) => setFormat(e.target.value)}>
+            <select id="ft-format" value={format} data-tool-input="format" onChange={(e) => setFormat(e.target.value)}>
               {formatOptions.map((f) => (
-                <option key={f} value={f}>{FORMATS[f].label}</option>
+                <option key={f} value={f}>{f === "same" ? t.sameAsSource : FORMATS[f].label}</option>
               ))}
             </select>
           </div>
         ) : null}
-        {format === "mp3" && items.length > 0 ? (
+        {format === "mp3" ? (
           <div className="ft-setting">
             <label htmlFor="ft-bitrate">{t.mp3Quality}</label>
             <select id="ft-bitrate" value={bitrate} onChange={(e) => setBitrate(e.target.value)}>
