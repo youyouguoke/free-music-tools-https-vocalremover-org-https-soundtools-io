@@ -37,9 +37,9 @@ export function SiteHeader({
             <img className="brand-logo" src={config.brandLogo} alt="" width={26} height={26} />
           ) : (
           <svg width="26" height="26" viewBox="0 0 48 48" aria-hidden="true">
-            <rect x="4" y="18" width="8" height="12" rx="4" fill="#45d8c8" />
-            <rect x="18" y="6" width="8" height="36" rx="4" fill="#f24fa0" />
-            <rect x="32" y="14" width="8" height="20" rx="4" fill="#45d8c8" />
+            <rect x="4" y="18" width="8" height="12" rx="4" fill="#35C4A0" />
+            <rect x="18" y="6" width="8" height="36" rx="4" fill="#F5A83C" />
+            <rect x="32" y="14" width="8" height="20" rx="4" fill="#35C4A0" />
           </svg>
           )}
           {config.brandName ?? "Vocal Remover"}
@@ -90,9 +90,9 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
           <div className="footer-brand">
             <a className="brand" href="/" style={{ marginBottom: 12 }}>
               <svg width="24" height="24" viewBox="0 0 48 48" aria-hidden="true">
-                <rect x="4" y="18" width="8" height="12" rx="4" fill="#45d8c8" />
-                <rect x="18" y="6" width="8" height="36" rx="4" fill="#f24fa0" />
-                <rect x="32" y="14" width="8" height="20" rx="4" fill="#45d8c8" />
+                <rect x="4" y="18" width="8" height="12" rx="4" fill="#35C4A0" />
+                <rect x="18" y="6" width="8" height="36" rx="4" fill="#F5A83C" />
+                <rect x="32" y="14" width="8" height="20" rx="4" fill="#35C4A0" />
               </svg>
               {config.brandName ?? "Vocal Remover"}
             </a>

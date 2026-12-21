@@ -3,27 +3,27 @@
 
 /* Vocal Remover — the site's own stylesheet.
    Palette and type from the approved design: a deep plum-black studio ground,
-   the magenta accent (#f24fa0) for the one primary action, teal (#45d8c8) for
+   the magenta accent (#F5A83C) for the one primary action, teal (#35C4A0) for
    the instrumental track. Panel layering is fill steps only — no hairline
    rules between header, sections or footer. */
 
 :root {
-  --background: #17121a;
-  --surface: #221b28;
-  --surface-alt: #2a2230;
-  --text: #f4edf4;
-  --text-muted: #b9abC6;
-  --line: #4a3f52;
+  --background: #171B20;
+  --surface: #20262D;
+  --surface-alt: #2A313A;
+  --text: #F3F5F7;
+  --text-muted: #9AA6B2;
+  --line: #46505B;
 
-  --accent: #f24fa0;
-  --accent-deep: #b32e74;
-  --on-accent: #2b0a1c;
-  --accent-soft: rgba(242, 79, 160, 0.16);
-  --accent-line: rgba(242, 79, 160, 0.45);
+  --accent: #F5A83C;
+  --accent-deep: #C9822E;
+  --on-accent: #201505;
+  --accent-soft: rgba(245,168,60, 0.16);
+  --accent-line: rgba(245,168,60, 0.45);
 
-  --secondary: #45d8c8;
-  --secondary-soft: rgba(69, 216, 200, 0.14);
-  --secondary-line: rgba(69, 216, 200, 0.4);
+  --secondary: #35C4A0;
+  --secondary-soft: rgba(53,196,160, 0.14);
+  --secondary-line: rgba(53,196,160, 0.4);
 
   --ok: #5fd68a;
   --warn: #e8c35a;
@@ -32,7 +32,7 @@
   --warn-soft: rgba(232, 195, 90, 0.15);
   --bad-soft: rgba(242, 105, 95, 0.15);
 
-  --radius: 16px;
+  --radius: 12px;
   --radius-control: 10px;
   --dur: 160ms;
 }
@@ -218,7 +218,7 @@ body {
   font-size: 17px;
 }
 .ss-primary:hover { background: var(--accent-deep); }
-.ss-primary:active { background: #96255e; }
+.ss-primary:active { background: #A8731F; }
 .ss-primary[aria-disabled="true"] {
   background: var(--accent);
   opacity: 0.45;
@@ -441,7 +441,7 @@ body {
 }
 .billing-btn:hover { color: var(--text); border-color: var(--accent-line); }
 .billing-btn[aria-pressed="true"] {
-  color: var(--on-accent, #17121a);
+  color: var(--on-accent, #171B20);
   background: var(--accent);
   border-color: var(--accent);
 }
@@ -563,7 +563,7 @@ body {
 }
 .btn-primary { background: var(--accent); color: var(--on-accent); font-size: 17px; }
 .btn-primary:hover { background: var(--accent-deep); }
-.btn-primary:active { background: #96255e; }
+.btn-primary:active { background: #A8731F; }
 .btn-secondary {
   background: var(--surface-alt);
   color: var(--text);
@@ -673,3 +673,219 @@ body {
   .brand .brand-name { display: none; }
 }
 
+
+/* ── FfmpegTool (mp3-cutter, pitch-changer, audio-converter, extract,
+   joiner, speed-changer, noise-remover) — same system as the vocal remover:
+   panels layered by fill steps only, no hairline dividers. ── */
+
+.ft-root {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 28px;
+  display: grid;
+  gap: 18px;
+}
+@media (max-width: 640px) { .ft-root { padding: 18px; } }
+
+.ft-hidden-input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+
+.ft-dropzone {
+  border: 2px dashed var(--line);
+  border-radius: 12px;
+  background: var(--surface-alt);
+  padding: 34px 20px;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color var(--dur), background var(--dur);
+}
+.ft-dropzone:hover, .ft-dropzone-over {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.ft-dropzone:focus-visible { outline: 2px solid var(--secondary); outline-offset: 2px; }
+.ft-upload-icon { color: var(--accent); }
+.ft-drop-word { font-weight: 700; font-size: 17px; color: var(--text); }
+.ft-drop-hint { color: var(--text-muted); font-size: 14.5px; }
+
+.ft-file-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  display: grid;
+  gap: 8px;
+  text-align: left;
+}
+.ft-file {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border-radius: var(--radius-control);
+  padding: 10px 14px;
+  min-height: 44px;
+}
+.ft-file-name { font-weight: 700; color: var(--text); overflow-wrap: anywhere; }
+.ft-file-meta { color: var(--text-muted); font-size: 14px; white-space: nowrap; }
+.ft-file-remove {
+  margin-left: auto;
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--text-muted);
+  border-radius: 999px;
+  width: 32px;
+  height: 32px;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.ft-file-remove:hover { border-color: var(--accent); color: var(--accent); }
+.ft-add-another {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--accent);
+  font: inherit;
+  font-weight: 700;
+  border-radius: var(--radius-control);
+  padding: 10px 18px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.ft-add-another:hover { border-color: var(--accent); }
+
+.ft-settings {
+  display: grid;
+  gap: 16px;
+}
+.ft-settings[data-visible="no"] { display: none; }
+.ft-setting { display: grid; gap: 8px; }
+.ft-setting-wide { grid-column: 1 / -1; }
+@media (min-width: 700px) {
+  .ft-settings { grid-template-columns: 1fr 1fr; }
+}
+.ft-setting label { font-weight: 700; font-size: 15px; color: var(--text); }
+
+.ft-slider-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+}
+.ft-slider-row label { font-size: 14.5px; }
+.ft-slider-row output { font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 700; min-width: 52px; text-align: right; }
+.ft-slider-row input[type="range"] {
+  accent-color: var(--accent);
+  width: 100%;
+  min-height: 24px;
+}
+.ft-check-row label { display: inline-flex; align-items: center; gap: 8px; font-weight: 400; }
+.ft-check-row input[type="checkbox"] { accent-color: var(--accent); width: 18px; height: 18px; }
+.ft-note { margin: 0; color: var(--warn); font-size: 14px; }
+
+.ft-setting select {
+  appearance: none;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface-alt)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239AA6B2' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")
+    no-repeat right 14px center;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  padding: 12px 40px 12px 14px;
+  min-height: 48px;
+  cursor: pointer;
+}
+.ft-setting select:hover { border-color: var(--accent); }
+.ft-setting select:focus-visible { outline: 2px solid var(--secondary); outline-offset: 1px; }
+
+.capability-actions { display: flex; }
+.capability-actions .primary { flex: 1 1 auto; }
+
+.ft-hint {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  color: var(--text-muted);
+  font-size: 14.5px;
+}
+.ft-hint:empty { display: none; }
+.ft-stage { font-weight: 700; color: var(--text); }
+.ft-progress {
+  display: block;
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--background);
+  overflow: hidden;
+}
+.ft-progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 240ms linear;
+}
+.ft-error { color: var(--warn); font-weight: 700; }
+.ft-error-detail { color: var(--text-muted); font-size: 12.5px; overflow-wrap: anywhere; }
+.ft-retry {
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  border-radius: var(--radius-control);
+  padding: 8px 18px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.ft-retry:hover { border-color: var(--accent); color: var(--accent); }
+
+.ft-result {
+  background: var(--surface-alt);
+  border-radius: var(--radius);
+  padding: 18px;
+  display: grid;
+  gap: 12px;
+  animation: ft-in 280ms ease-out;
+}
+@keyframes ft-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .ft-result { animation: none; } }
+.ft-result-title { margin: 0; font-weight: 700; font-size: 16px; }
+.ft-player { width: 100%; }
+.ft-result-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.ft-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+  font-size: 16px;
+  border-radius: var(--radius-control);
+  padding: 12px 22px;
+  min-height: 48px;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.ft-download:hover { background: var(--accent-deep); }
+.ft-start-over {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 14.5px;
+  min-height: 44px;
+  padding: 8px 6px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.ft-start-over:hover { color: var(--text); }
