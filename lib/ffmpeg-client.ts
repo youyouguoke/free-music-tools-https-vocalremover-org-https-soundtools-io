@@ -102,18 +102,29 @@ export function loadFfmpeg(): Promise<FFmpeg> {
         `${LOCAL}ffmpeg-core.js`,
         PINS.coreJs,
       ).catch(() => scriptBlobUrl(`${CDN_CORE}ffmpeg-core.js`, PINS.coreJs));
-      const classWorkerURL = await scriptBlobUrl(
-        `${LOCAL}814.ffmpeg.js`,
-        PINS.worker,
-      ).catch(() => scriptBlobUrl(`${CDN_WORKER}814.ffmpeg.js`, PINS.worker));
       const wasmURL = await wasmBlobUrl(LOCAL, CDN_CORE);
+      // The worker script must be a real same-origin URL, not a blob: a module
+      // worker created from a blob URL cannot import() the blob core script
+      // (the class script's bundler fallback then throws "Cannot find module
+      // 'blob:…'"). Verify its sha256 by fetching it, then pass the path.
+      const workerPath = `${LOCAL}814.ffmpeg.js`;
+      const workerBytes = await fetchBytes(workerPath).catch(
+        async () => await fetchBytes(`${CDN_WORKER}814.ffmpeg.js`),
+      );
+      if ((await sha256Hex(workerBytes.buffer as ArrayBuffer)) !== PINS.worker) {
+        throw new Error("sha256 mismatch (worker)");
+      }
       const classUrl = await scriptBlobUrl(
         `${LOCAL}ffmpeg.js`,
         PINS.classJs,
       ).catch(() => scriptBlobUrl(`${CDN_WORKER}ffmpeg.js`, PINS.classJs));
       const FFmpegCtor = await scriptToWindow(classUrl);
       const ffmpeg = new FFmpegCtor();
-      await ffmpeg.load({ coreURL, wasmURL, classWorkerURL });
+      // Do not pass classWorkerURL: the class script then builds a module
+      // worker, where importScripts() does not exist, and its bundler stub
+      // throws "Cannot find module 'blob:…'". Its default classic worker
+      // loads the blob core script with importScripts() successfully.
+      await ffmpeg.load({ coreURL, wasmURL });
       return ffmpeg;
     })();
     cached.catch(() => {
