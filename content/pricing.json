@@ -1,197 +1,169 @@
 {
-  "title": "Vocal Remover Pricing Plans — Free Tool & Paid Upgrades",
-  "description": "Free full downloads in your browser, or a paid plan for AI-enhanced quality, 500 MB files and batch jobs. Monthly or yearly, cancel anytime.",
-  "h1": "Vocal Remover pricing plans",
-  "heroText": "Singers, cover artists and remix creators who split songs every week can stay free forever — the browser tool costs nothing and always will. The paid plans buy sharper separation and bigger jobs.",
-  "ctas": [
-    {
-      "label": "Open the free tool",
-      "href": "/",
-      "primary": true
-    },
-    {
-      "label": "Paid plans — coming soon",
-      "href": "#plans",
-      "primary": false
-    }
-  ],
+  "title": "Pricing — Music Tools Premium",
+  "description": "Music Tools Premium plans: cloud AI vocal separation from $7 a month, or a one-time pack that never expires. The browser tools stay free.",
+  "h1": "Music Tools Premium pricing",
+  "heroText": "Every browser tool on Music Tools is free, with no sign-up and no usage count. Premium adds the one thing a browser cannot do: vocal separation with a stronger cloud model that leaves far less bleed between the vocal and the music. Pick a plan only if you need that cleaner result.",
   "sections": [
     {
       "id": "plans",
-      "title": "The plans",
-      "body": "Every plan runs the separation on your own device. The difference is the engine behind it and how much work one job can carry.",
+      "title": "Plans",
+      "body": "Choose a monthly or yearly subscription, or pay once for a pack of cloud separations. Checkout is handled by Stripe.",
       "items": [
         {
-          "title": "Free — $0",
-          "body": "The full center-channel separation, with complete unwatermarked downloads in your browser. No account needed."
+          "title": "Free",
+          "body": "$0. Every tool runs in your browser — vocal remover, cutter, pitch and speed changer, converter, joiner, noise remover. No sign-up, no upload, full downloads."
         },
         {
-          "title": "Pro — $7.50 a month",
-          "body": "Everything free, plus an AI-enhanced separation mode for mixes the center-channel trick struggles with. Files up to 500 MB and five files in one job."
+          "title": "Pro",
+          "body": "$7/month or $70/year. Cleaner AI vocal separation in the cloud, 30 cloud separations a month, no ads anywhere on the site. Your browser tools stay free and local."
         },
         {
-          "title": "Pro yearly — $6.25 a month",
-          "body": "The same Pro plan, billed $75 once a year. Save 17% against paying monthly."
+          "title": "Studio",
+          "body": "$15/month or $150/year. Everything in Pro with 100 cloud separations a month. For heavy users making backing tracks all week."
         },
         {
-          "title": "Studio — $15 a month",
-          "body": "For working sets: the AI-enhanced mode, files up to 2000 MB and twenty files per job."
-        },
-        {
-          "title": "Studio yearly — $12.50 a month",
-          "body": "The same Studio plan, billed $150 once a year. Save 17% against paying monthly."
+          "title": "10 Cloud Songs",
+          "body": "$9 once. Ten cloud AI separations as a one-time purchase. No subscription, and they never expire."
         }
-      ]
-    },
-    {
-      "id": "comparison",
-      "title": "What separates the plans",
-      "body": "One look at the differences:",
+      ],
       "table": {
-        "caption": "Plan limits at a glance",
+        "caption": "Cloud separation plans",
         "columns": [
-          "Free",
-          "Pro",
-          "Studio"
+          "Plan",
+          "Price today",
+          "Cloud separations",
+          "Billing"
         ],
         "rows": [
           {
             "cells": [
-              "Separation mode",
-              "Center-channel",
-              "Center-channel + AI-enhanced"
+              "Free",
+              "$0",
+              "None — browser separation only",
+              ""
             ],
-            "status": "working",
-            "recordKey": "mode-row",
-            "observedAt": "2026-12-20",
-            "sourceUrl": "https://site.example/pricing/"
+            "status": "working"
           },
           {
             "cells": [
-              "Max file size",
-              "—",
-              "500 MB"
+              "Pro",
+              "$7",
+              "30 a month",
+              "Monthly"
             ],
-            "status": "working",
-            "recordKey": "filesize-row",
-            "observedAt": "2026-12-20",
-            "sourceUrl": "https://site.example/pricing/"
+            "status": "working"
           },
           {
             "cells": [
-              "Files per job",
-              "—",
-              "5"
+              "Pro yearly",
+              "$70 ($5.83/mo, save 17%)",
+              "30 a month",
+              "Billed yearly"
             ],
-            "status": "working",
-            "recordKey": "filesper-row",
-            "observedAt": "2026-12-20",
-            "sourceUrl": "https://site.example/pricing/"
+            "status": "working"
           },
           {
             "cells": [
-              "Account",
-              "Not needed",
-              "Needed for billing"
+              "Studio",
+              "$15",
+              "100 a month",
+              "Monthly"
             ],
-            "status": "working",
-            "recordKey": "account-row",
-            "observedAt": "2026-12-20",
-            "sourceUrl": "https://site.example/pricing/"
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Studio yearly",
+              "$150 ($12.50/mo, save 17%)",
+              "100 a month",
+              "Billed yearly"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "10 Cloud Songs",
+              "$9",
+              "10 total, never expire",
+              "One-time"
+            ],
+            "status": "working"
           }
-        ],
-        "lastCheckedAt": "2026-12-20"
+        ]
       }
     },
     {
-      "id": "trust",
-      "title": "How payment works",
-      "body": "Checkout runs on Stripe's hosted payment page; your card details go to Stripe and never touch this site."
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "The tiers differ in three ways: how many cloud separations you get, how you pay, and whether ads appear. Not sure you need the cloud model yet? Try the free [vocal remover](/vocal-remover/) first, and every other tool is one click from the [home page](/)."
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Answers to the questions buyers ask before and after checkout."
     }
   ],
   "faq": [
     {
-      "question": "Can I cancel a plan?",
-      "answer": "Yes, anytime. Cancelling stops the next charge and keeps your plan active to the end of the period you already paid for. You keep using it until that date, and nothing you made is deleted."
+      "question": "What exactly is free?",
+      "answer": "All six browser tools, with complete downloadable results, no sign-up and no usage count. Only cloud AI separations are paid, and there is no free cloud trial."
     },
     {
-      "question": "How do refunds work?",
-      "answer": "Cancelling handles most cases. If a charge was taken in error or twice, message us through the [contact form](/contact/) with your receipt date and we will refund it to your original payment method. The full terms are on our [refund policy](/refund/)."
+      "question": "Can I cancel my subscription?",
+      "answer": "Yes, anytime. Cancelling stops the next charge and keeps your plan active until the end of the period you already paid for. Details are on the [refunds and cancellation page](/refund/)."
     },
     {
-      "question": "Monthly or yearly?",
-      "answer": "The entitlements are identical; a yearly plan simply bills once and costs less per month than paying monthly. Choose yearly when you expect to keep the plan past a couple of months."
+      "question": "What happens when I use up my monthly separations?",
+      "answer": "The tool tells you plainly that this month's allowance is used. It resets at the start of your next billing cycle, or you can switch to a larger plan."
     },
     {
-      "question": "How do I pay?",
-      "answer": "Card payments run through Stripe's hosted checkout, so your card details go to Stripe, not to this site. The charge appears from our payment provider on your card statement."
+      "question": "Do the 10 Cloud Songs ever expire?",
+      "answer": "No. The pack is a one-time purchase with no subscription attached, and the ten separations stay on your account until you use them."
+    },
+    {
+      "question": "What is the refund policy?",
+      "answer": "Refunds are handled case by case as set out on the [refunds and cancellation page](/refund/), which is also linked in the footer."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
+    "@type": "Product",
+    "name": "Music Tools Premium",
+    "description": "Cloud AI vocal separation plans for Music Tools",
+    "brand": {
+      "@type": "Brand",
+      "name": "Music Tools"
+    },
+    "offers": [
       {
-        "@type": "Product",
-        "name": "Vocal Remover plans",
-        "description": "Separation plans for the Vocal Remover browser tool.",
-        "brand": {
-          "@type": "Brand",
-          "name": "Vocal Remover"
-        },
-        "url": "https://site.example/pricing/",
-        "offers": [
-          {
-            "@type": "Offer",
-            "name": "Free",
-            "price": "0",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Pro",
-            "price": "7.50",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Pro yearly",
-            "price": "75",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Studio",
-            "price": "15",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Studio yearly",
-            "price": "150",
-            "priceCurrency": "USD"
-          }
-        ]
+        "@type": "Offer",
+        "name": "Pro",
+        "price": "7.00",
+        "priceCurrency": "USD"
       },
       {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Can I cancel a plan?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes, anytime. Cancelling stops the next charge and keeps your plan active to the end of the period you already paid for."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do refunds work?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "If a charge was taken in error or twice, contact us with your receipt date and we will refund it to your original payment method."
-            }
-          }
-        ]
+        "@type": "Offer",
+        "name": "Pro yearly",
+        "price": "70.00",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "Studio",
+        "price": "15.00",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "Studio yearly",
+        "price": "150.00",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "10 Cloud Songs",
+        "price": "9.00",
+        "priceCurrency": "USD"
       }
     ]
   }

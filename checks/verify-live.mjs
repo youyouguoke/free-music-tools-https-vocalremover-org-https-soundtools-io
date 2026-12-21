@@ -8,7 +8,7 @@ import path from "node:path";
 const URL_BASE = process.env.SHIPSITE_URL;
 const BROWSER = process.env.SHIPSITE_BROWSER || "chromium";
 const FIX = process.env.SHIPSITE_FIXTURES ? JSON.parse(fs.readFileSync(process.env.SHIPSITE_FIXTURES, "utf8")) : null;
-const REAL = FIX && FIX.assignments.find((a) => a.tool === "browser-vocal-remover");
+const REAL = FIX && FIX.assignments.find((a) => a.tool === "vocal-remover");
 const REAL_PATH = (() => {
   if (!REAL) return null;
   const f = FIX.fixtures[REAL.fixture].file;
@@ -49,16 +49,16 @@ async function checkOverflow(page, route) {
 async function runToolJob(page, inputFile, label, fullLength) {
   const t0 = Date.now();
   await page.goto(`${URL_BASE}/`, { waitUntil: "load" });
-  await page.waitForSelector('[data-capability="browser-vocal-remover"]');
+  await page.waitForSelector('[data-capability="vocal-remover"]');
   const input = page.locator('[data-tool-input="song"]').first();
   await input.setInputFiles(inputFile);
-  await page.waitForSelector('[data-capability="browser-vocal-remover"][data-state="ready"]', { timeout: 30000 });
+  await page.waitForSelector('[data-capability="vocal-remover"][data-state="ready"]', { timeout: 30000 });
   ok(`${label}: file info shown`, await page.locator(".vr-fname").first().isVisible(), await page.locator(".vr-fname").first().textContent());
   const primary = page.locator(".capability-actions button.ss-primary");
   const ptxt = (await primary.textContent()).trim();
   ok(`${label}: primary says the action when ready`, !/add|choose|open a file/i.test(ptxt), ptxt);
   await primary.click();
-  await page.waitForSelector('[data-capability="browser-vocal-remover"][data-state="result"]', { timeout: 480000 });
+  await page.waitForSelector('[data-capability="vocal-remover"][data-state="result"]', { timeout: 480000 });
   const secs = Math.round((Date.now() - t0) / 1000);
   const tracks = await page.locator(".vr-tracks .vr-track[data-key], .vr-tracks > .vr-track").count();
   ok(`${label}: two tracks`, tracks === 2, `count ${tracks}`);
@@ -110,14 +110,14 @@ if (BROWSER === "chromium") {
     try {
       const secs = await runToolJob(page, REAL_PATH, "real song", true);
       await grabDownloads(page, "real song");
-      realInput = { tool: "browser-vocal-remover", fixtures: [REAL.fixture], ok: true, finished: true, seconds: secs, detail: "two WAV tracks from full 3:44 song, playable + downloadable" };
+      realInput = { tool: "vocal-remover", fixtures: [REAL.fixture], ok: true, finished: true, seconds: secs, detail: "two WAV tracks from full 3:44 song, playable + downloadable" };
     } catch (e) {
-      realInput = { tool: "browser-vocal-remover", fixtures: REAL ? [REAL.fixture] : [], ok: false, finished: false, detail: String(e).slice(0, 180) };
+      realInput = { tool: "vocal-remover", fixtures: REAL ? [REAL.fixture] : [], ok: false, finished: false, detail: String(e).slice(0, 180) };
     }
     await page.goto(`${URL_BASE}/`, { waitUntil: "load" });
   }
   // idle controls: primary not-ready answers by opening the picker, example pair
-  const cap = page.locator('[data-capability="browser-vocal-remover"]');
+  const cap = page.locator('[data-capability="vocal-remover"]');
   ok("idle: primary aria-disabled", (await cap.getAttribute("data-state")) === "idle");
   const primaryIdle = page.locator(".capability-actions button.ss-primary");
   ok("idle: primary names what is missing", /choose|add|open/i.test((await primaryIdle.textContent())), await primaryIdle.textContent());
@@ -135,7 +135,7 @@ if (BROWSER === "chromium") {
   } else ok("example pair visible", false, "no example players");
   // first screen: tool + primary action inside the fold at 1440x900
   const fold = await page.evaluate(() => {
-    const cap = document.querySelector('[data-capability="browser-vocal-remover"]');
+    const cap = document.querySelector('[data-capability="vocal-remover"]');
     const btn = document.querySelector(".capability-actions button.ss-primary");
     const r = cap.getBoundingClientRect(), b = btn.getBoundingClientRect();
     return { capTop: Math.round(r.top), btnBottom: Math.round(b.bottom), innerH: window.innerHeight };
@@ -208,9 +208,9 @@ if (BROWSER === "chromium") {
     try {
       const secs = await runToolJob(page, REAL_PATH, "webkit real song", false);
       await grabDownloads(page, "webkit real");
-      realInput = { tool: "browser-vocal-remover", fixtures: [REAL.fixture], ok: true, finished: true, seconds: secs, detail: "webkit: two WAV tracks from the full song, playable + downloadable" };
+      realInput = { tool: "vocal-remover", fixtures: [REAL.fixture], ok: true, finished: true, seconds: secs, detail: "webkit: two WAV tracks from the full song, playable + downloadable" };
     } catch (e) {
-      realInput = { tool: "browser-vocal-remover", fixtures: [REAL.fixture], ok: false, finished: false, detail: String(e).slice(0, 180) };
+      realInput = { tool: "vocal-remover", fixtures: [REAL.fixture], ok: false, finished: false, detail: String(e).slice(0, 180) };
     }
   }
   await page.goto(`${URL_BASE}/contact/`, { waitUntil: "load" });
