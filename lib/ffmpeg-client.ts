@@ -47,13 +47,24 @@ async function fetchBytes(url: string): Promise<Uint8Array> {
   return new Uint8Array(await res.arrayBuffer());
 }
 
-async function scriptBlobUrl(url: string, pin: string): Promise<string> {
+// When the file is on this origin and matches its pin, hand the engine its
+// real URL: a same-origin classic worker and importScripts both work there,
+// while blob: URLs make the worker's dynamic import fail with
+// "Cannot find module 'blob:…'". The blob path stays as the fallback for the
+// CDN build, where a cross-origin worker has to be wrapped.
+async function scriptUrl(url: string, pin: string): Promise<string> {
   const bytes = await fetchBytes(url);
   if ((await sha256Hex(bytes.buffer as ArrayBuffer)) !== pin) {
     throw new Error("sha256 mismatch");
   }
+  const abs = new URL(url, location.href);
+  // The UMD class resolves a relative classWorkerURL against its own baked-in
+  // file:// base, so same-origin files must be handed over absolute.
+  if (abs.origin === location.origin) return abs.href;
   return URL.createObjectURL(new Blob([bytes as Uint8Array<ArrayBuffer>], { type: "application/javascript" }));
 }
+
+const scriptBlobUrl = scriptUrl;
 
 async function wasmBlobUrl(base: string, cdnBase: string): Promise<string> {
   const loadParts = async (b: string) => {
