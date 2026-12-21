@@ -1,44 +1,43 @@
 {
-  "title": "Terms of Use — Vocal Remover",
-  "description": "The rules for using Vocal Remover: your files, your rights to the underlying songs, our liability boundary and how plans end.",
-  "h1": "Terms of Use",
-  "heroText": "Use the tool on songs you have the right to process, take the results as they come, and everything else is simple. The details below are the whole agreement.",
+  "title": "Terms of Service — Music Tools",
+  "description": "The rules for using Music Tools: use it on files you have the right to process, paid plans and their allowances, and the limits of the site's liability.",
+  "h1": "Terms of Service",
+  "heroText": "These terms cover your use of Music Tools. By using the site you agree to them.",
   "ctas": [],
   "sections": [
     {
       "id": "acceptable-use",
-      "title": "Using this site",
-      "body": "Process only audio files you own or have permission to use, and don't try to overload or break the service. What this site does to a file happens on your own device; what you do with the result is your responsibility."
+      "title": "Using the tools",
+      "body": "Use the tools on files you have the right to process. The site does not check what you open, and you are responsible for respecting the copyright of songs and recordings you work with."
     },
     {
-      "id": "no-guarantee",
-      "title": "No guarantee of results",
-      "body": "The separation quality depends on the mix of the song you give it, and it is provided as is, without a promise of a clean result or fitness for a particular purpose. Preview before you rely on a track."
+      "id": "paid-plans",
+      "title": "Paid plans",
+      "body": "Cloud vocal separation is sold on plans described on the [pricing page](/pricing/), with their monthly allowances. Cancelling and refunds follow the [refunds page](/refund/). Free tool use carries no charge and no account."
+    },
+    {
+      "id": "no-warranty",
+      "title": "No warranty",
+      "body": "The site is provided as is. Results depend on your device and your files; always keep a copy of any original you cannot afford to lose, and check a converted or separated result before relying on it."
     },
     {
       "id": "liability",
-      "title": "Liability",
-      "body": "To the extent the law allows, Vocal Remover is not liable for indirect or consequential losses arising from use of the site or its results."
+      "title": "Limitation of liability",
+      "body": "The site's owner is not liable for lost files, lost profits or other damages arising from use of the site, to the fullest extent the law allows."
     },
     {
-      "id": "ending",
-      "title": "Subscriptions and ending",
-      "body": "Paid plans can be cancelled anytime and stay active to the end of the paid period. We may suspend access for misuse under the rules above. Questions go through the [contact form](/contact/)."
-    },
-    {
-      "id": "independence",
-      "title": "Independence",
-      "body": "Vocal Remover is an independent site and is not affiliated with, endorsed by, or sponsored by any artist, label or brand named anywhere on it. Our data practices are described in the [Privacy Policy](/privacy/)."
+      "id": "changes",
+      "title": "Changes to these terms",
+      "body": "These terms may change as the tools change. The version on this page is the one that applies."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Terms of Use",
+    "headline": "Terms of Service",
     "publisher": {
       "@type": "Organization",
-      "name": "Vocal Remover"
-    },
-    "url": "https://site.example/terms/"
+      "name": "Music Tools"
+    }
   }
 }

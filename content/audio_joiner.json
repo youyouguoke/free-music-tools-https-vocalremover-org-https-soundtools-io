@@ -1,0 +1,135 @@
+{
+  "title": "Audio Joiner — Merge Audio Files Online Free | Music Tools",
+  "description": "Merge two or more audio files into one track in your browser. Pick the order, choose MP3, WAV, M4A, FLAC or OGG, and download. Free, nothing uploaded.",
+  "h1": "Audio Joiner",
+  "heroText": "This page glues audio files together. Open two or more tracks, arrange them in the order you want, and download one continuous file. It works with MP3, WAV, M4A, FLAC and OGG, mixes their formats freely, and runs entirely in your browser — the files are never uploaded, and no account is needed.",
+  "ctas": [
+    {
+      "label": "Join my audio files",
+      "href": "/audio-joiner/",
+      "primary": true
+    },
+    {
+      "label": "See all free audio tools",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Merge your audio files",
+      "body": "The joiner is on this page. Add your files, drag them into the order you want, choose the output format, and join. The finished file downloads from your browser when it is done."
+    },
+    {
+      "id": "how-it-works",
+      "title": "How joining works",
+      "body": "Joining is one pass through the browser's media tools: each file is decoded, the decoded audio is laid end to end in your chosen order, and the result is written out as a single new file. The tracks are simply placed one after another — no crossfade, no gap, no overlap is added between them. If the sources have different sample rates, they are converted to one rate so the result plays everywhere without clicks.",
+      "steps": [
+        {
+          "title": "Add your files",
+          "body": "Open two or more audio files. They can be different formats and different settings: a WAV next to an MP3 next to an M4A joins fine, because each one is decoded before it is placed."
+        },
+        {
+          "title": "Put them in order",
+          "body": "Rearrange the list until it plays the way you want. The joiner keeps the order you set, exactly, when it writes the output — nothing is sorted or renamed behind your back."
+        },
+        {
+          "title": "Choose the output format",
+          "body": "MP3 for anything you will share, WAV or FLAC when the joined file goes back into an editor, M4A for Apple devices, OGG for web players. One format for the whole result."
+        },
+        {
+          "title": "Join and download",
+          "body": "The join runs on your device, so a half-hour result still takes seconds to a minute on a normal laptop, and the file downloads directly from the page. Each source is decoded first, so a WAV next to an MP3 next to an M4A joins cleanly."
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "title": "What the joiner does not do",
+      "body": "Straightforward limits worth knowing before you start.",
+      "items": [
+        {
+          "title": "It places tracks end to end",
+          "body": "There is no crossfade or blend between tracks. For gapless DJ-style transitions, join the files here first, then shape the transitions in an editor."
+        },
+        {
+          "title": "Video files are audio only here",
+          "body": "A video file's picture is dropped if you open it. To keep the sound from a video, extract it on the extract-audio page first, then add it to the join list."
+        },
+        {
+          "title": "Very many very long files",
+          "body": "The whole result is held in memory while it is written. A handful of normal songs or episodes is comfortable; hundreds of hours of audio at once may exhaust a small machine's memory."
+        },
+        {
+          "title": "One output format per join",
+          "body": "The result is a single file in one format. If you need the same join as both MP3 and WAV, run it twice with a different format chosen."
+        }
+      ]
+    },
+    {
+      "id": "use-cases",
+      "title": "What people join",
+      "body": "Different visitors, same one-click job.",
+      "items": [
+        {
+          "title": "Chapters into one episode",
+          "body": "Recorded a podcast in three takes? Join them in order and the episode is one file, ready to publish."
+        },
+        {
+          "title": "A medley or set list",
+          "body": "Dancers and fitness teachers line up tracks in rehearsal order and get one file for the class, no fumbling between songs."
+        },
+        {
+          "title": "Voice memos in sequence",
+          "body": "Phone recordings arrive as many short files. Joining them restores the original order of a meeting or an interview."
+        },
+        {
+          "title": "Sample libraries",
+          "body": "Producers who change the pitch of takes first can pitch each sample, then join a chain of them into one scratch track."
+        }
+      ]
+    },
+    {
+      "id": "tips",
+      "title": "Getting a clean result",
+      "body": "Three small habits that save a redo.",
+      "items": [
+        {
+          "title": "Trim before you join",
+          "body": "Cut silence or mistakes off each file with the MP3 cutter first. Joined silence is still silence."
+        },
+        {
+          "title": "Clean noisy sources first",
+          "body": "A hiss or hum that annoys you in one file will annoy you in the joined one. Run them through the noise remover before joining."
+        },
+        {
+          "title": "Match the loudness roughly",
+          "body": "The joiner does not level tracks. If one file is much quieter, lift it before joining so the result does not jump in volume."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I join files in different formats, like WAV plus MP3?",
+      "answer": "Yes. Each file is decoded before it is placed, so mixed formats and mixed settings join cleanly. They are converted to one sample rate for the output, which avoids clicks where the tracks meet. You pick one output format for the finished file."
+    },
+    {
+      "question": "Does joining lose quality?",
+      "answer": "The tracks are decoded and written back once. Choosing WAV or FLAC as the output keeps the decoded sound without further loss. Choosing MP3 compresses the result once, at the bitrate you pick — about what any single MP3 save costs, not a loss per track joined."
+    },
+    {
+      "question": "Can I overlap tracks or add crossfades?",
+      "answer": "Not here. This joiner lays the files strictly one after another, which is what merging means for most jobs: episodes, chapters, set lists. Crossfades and overlays are mixing, a different task this tool leaves to an editor."
+    },
+    {
+      "question": "Is there a limit on how many files I can join?",
+      "answer": "No fixed count. The practical limit is your device's memory, because the result is built locally. A dozen songs or several hours of speech is a normal, comfortable job on an ordinary laptop."
+    },
+    {
+      "question": "Do my files get uploaded anywhere?",
+      "answer": "No. Joining happens inside your browser on your own device, which is why it needs no sign-up and stays free. Vocal separation, like every tool on this site, also runs entirely in your browser and never uploads your file anywhere."
+    }
+  ]
+}

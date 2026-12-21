@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-20T10:06:37.415Z",
+  "assets": {
+    "/images/how-it-works-desk.png": {
+      "path": "/images/how-it-works-desk.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A person wearing headphones works at a laptop in a dim room, an audio editing timeline on screen and a MIDI keyboard beside them.",
+      "subjectTags": [
+        "laptop",
+        "headphones",
+        "audio editing",
+        "night",
+        "desk",
+        "music production"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-20T10:06:37.415Z",
+      "sourceEtag": "e4dd501061641b29531f71b12cbd536c"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-20T10:06:37.415Z"
+  }
+}

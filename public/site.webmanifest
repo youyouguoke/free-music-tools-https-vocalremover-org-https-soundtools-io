@@ -1,11 +1,11 @@
 {
-  "name": "Vocal Remover",
-  "short_name": "Vocal Remover",
-  "description": "Remove vocals from any song right in your browser. Free, no sign-up, no upload — download the instrumental and vocals tracks instantly.",
+  "name": "Music Tools",
+  "short_name": "Music Tools",
+  "description": "Free online audio tools that run in your browser: vocal remover, MP3 cutter, pitch changer, audio converter and more. No install, no sign-up, your files stay on your device.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#17121a",
-  "theme_color": "#17121a",
+  "background_color": "#171b20",
+  "theme_color": "#171b20",
   "icons": [
     {
       "src": "/favicon.svg",

@@ -1,160 +1,183 @@
 {
-  "title": "Vocal Remover — Remove Vocals from a Song Online Free",
-  "description": "Split a song into instrumental and vocals in your browser. Free, no sign-up, nothing uploads. Download both tracks as WAV files.",
-  "h1": "Vocal Remover",
-  "heroText": "This vocal remover splits a stereo song file into two downloads: an instrumental version to sing or play over, and a vocals-only track for remixes. The audio separation runs entirely in your browser, so no signup is required and your file never leaves your device — see our [privacy policy](/privacy/). Downloads are complete and unwatermarked on the free plan; a paid plan adds sharper AI-enhanced separation, bigger files and batch jobs.",
+  "title": "Music Tools — Free Online Audio Tools",
+  "description": "A free collection of music tools that run in your browser: vocal remover, cutter, pitch and speed changer, converter, joiner and noise remover. No sign-up.",
+  "h1": "Music Tools Collection — Free Online Audio Tools",
+  "heroText": "Music Tools is a free collection of online music tools for one job at a time: strip the vocals from a song, cut a ringtone, change the key or the speed, convert a format, merge tracks or clean background noise. Every tool runs in your browser and every download is complete. You open a file, get a result in seconds and never install software or create an account.",
   "ctas": [
     {
-      "label": "Separate a song now",
-      "href": "/",
+      "label": "Remove vocals from a song",
+      "href": "/vocal-remover/",
       "primary": true
-    },
-    {
-      "label": "See what the paid plan adds",
-      "href": "/pricing/",
-      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "how-it-works-brief",
-      "title": "How the vocal isolation works",
-      "body": "The tool removes vocals with center-channel cancellation: in almost every mix, the lead voice sits in the middle of the left and right channels, while instruments are spread to the sides. Subtract what both channels share and the voice goes with it.",
+      "id": "tool-grid",
+      "title": "Nine tools, one collection",
+      "body": "Pick the job you came to do. Each tool is free, works on its own and hands you a finished file.",
+      "items": [
+        {
+          "title": "Vocal remover",
+          "body": "Splits a song into an [instrumental track](/vocal-remover/) and a vocals track, right on your device. Use it to make a karaoke version or an acapella."
+        },
+        {
+          "title": "MP3 cutter",
+          "body": "[Cut a song](/mp3-cutter/) to a selected time range with optional fade in and fade out, and export it as a ringtone or a clip."
+        },
+        {
+          "title": "Pitch changer",
+          "body": "[Shift a song's key](/pitch-changer/) by whole semitones without changing the tempo, or slow it down for practice without changing the pitch."
+        },
+        {
+          "title": "Audio converter",
+          "body": "[Convert](/audio-converter/) between mp3, wav, m4a, flac and ogg at a bitrate or sample rate you choose."
+        },
+        {
+          "title": "Extract audio from video",
+          "body": "[Pull the audio track](/extract-audio-from-video/) out of a video file and save it as mp3 or another format."
+        },
+        {
+          "title": "Audio joiner",
+          "body": "[Merge several files](/audio-joiner/) in the order you arrange them into one continuous track."
+        },
+        {
+          "title": "Speed changer",
+          "body": "[Speed a recording up or slow it down](/speed-changer/) anywhere between 0.25x and 4x, pitch untouched."
+        },
+        {
+          "title": "Noise remover",
+          "body": "[Reduce steady hiss, hum or wind](/noise-remover/) in a recording with an adjustable strength setting, then download the cleaned audio."
+        }
+      ],
+      "table": {
+        "caption": "What each tool takes in and hands back",
+        "columns": [
+          "Tool",
+          "Input",
+          "Result"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Vocal remover",
+              "A song file on your device",
+              "Instrumental and vocals tracks, downloaded"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "MP3 cutter",
+              "Audio or video file",
+              "A cut clip as mp3, wav, m4r or the source format"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Pitch changer",
+              "Audio file",
+              "A file shifted in key, tempo preserved"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Speed changer",
+              "Audio file",
+              "A file at 0.25x to 4x speed, pitch preserved"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Audio converter",
+              "Audio or video file",
+              "mp3, wav, m4a, flac or ogg at your chosen settings"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Audio joiner",
+              "Two or more files",
+              "One merged audio file"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Noise remover",
+              "Audio file with steady noise",
+              "The same recording with hiss, hum or wind reduced"
+            ],
+            "status": "working"
+          }
+        ]
+      }
+    },
+    {
+      "id": "how-it-works",
+      "title": "How the tools work",
+      "body": "All the processing is browser audio processing: when you open a file, your browser does the work on your own device.",
       "steps": [
         {
-          "title": "Open a song",
-          "body": "Pick an audio file from your device. It is read locally and shown as a waveform; it never uploads. A stereo file is what makes the technique work."
+          "title": "Open a file",
+          "body": "Pick a song or recording from your device. Nothing is sent anywhere: the file never leaves your computer, which is why there is no upload bar and no wait for a server queue."
         },
         {
-          "title": "Let your browser do the work",
-          "body": "Processing happens on your device using your browser's built-in sound engine ([official browser sound documentation](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API)), so the wait depends on your machine, not a queue."
+          "title": "Your browser processes it",
+          "body": "The cutting, converting, joining and noise work runs on a media engine that loads inside your browser tab. The vocal separation uses center-channel cancellation, a method that removes what is mixed into the center of the stereo field — usually the lead vocal."
         },
         {
-          "title": "Preview both tracks",
-          "body": "Play the instrumental version and the vocals track on their own before you download either."
-        },
-        {
-          "title": "Download WAV files",
-          "body": "Save the accompaniment track, the vocals, or both as WAV files, straight from the page. No account, no watermark."
+          "title": "Listen and download",
+          "body": "Preview the result in the page, then download it. The downloads are the complete file, not a preview, and there is no watermark and no sign-up step in the way."
         }
       ]
     },
     {
-      "id": "start",
-      "title": "Split a song now",
-      "body": "Drop a song in above and remove vocals from it — your karaoke version and backing track come out together."
-    }
-  ],
-  "faq": [
-    {
-      "question": "Will every song separate cleanly?",
-      "answer": "Mostly yes, with limits you can hear. Center-channel cancellation shines when the voice sits in the middle of a stereo mix. Songs where the singer is drenched in reverb, hard-panned, or recorded in mono leave more voice in the accompaniment track. Try a verse first — previewing tells you in seconds whether the result is clean enough for your use."
-    },
-    {
-      "question": "Do I need an account to download?",
-      "answer": "No. Every separation downloads in full on the free plan — no signup required, no watermark, no cap on how many songs you process. An account exists only so a paid subscription can bill you; the free tool never asks for one."
-    },
-    {
-      "question": "Can I use the downloaded tracks in my projects?",
-      "answer": "The files are yours to drop into a cover, a remix, a practice session or a video. What this site does not give you is permission to the underlying song: its copyright still belongs to whoever owns it, and publishing your result may need a license. The details live in our [Terms of Use](/terms/)."
-    },
-    {
-      "question": "Can it make a karaoke version or an acapella?",
-      "answer": "Both come out of the same job. The instrumental version works as a karaoke version for singing along, and the vocals track is what people mean when they search an acapella extractor. If you want to split song into stems further — drums, bass, the rest — this vocal isolation tool separates voice from everything else in one pass today."
-    },
-    {
-      "question": "Where do I report a result that sounds wrong?",
-      "answer": "Through the form on our [contact page](/contact/). Tell us the song, roughly where in it the voice bleeds through, and what you expected. The separation runs on your device, so we can usually explain the mix quirk behind it and say whether another song will fare better."
-    },
-    {
-      "question": "What does the paid plan add over free?",
-      "answer": "Sharper separation, not more of the same. Paid plans add an AI-enhanced mode for mixes the center-channel trick struggles with, files up to 500 MB and 2000 MB, and five or twenty files per job for batch work. See [the pricing plans](/pricing/) for which plan carries which cap."
+      "id": "limitations",
+      "title": "What to expect",
+      "body": "Browser audio processing is fast and private, and it has honest limits.",
+      "items": [
+        {
+          "title": "Vocal separation",
+          "body": "Center-channel cancellation removes most of the lead vocal from typical stereo mixes, but some vocal bleeds into the instrumental and some instruments sit in the vocal track. Heavily mixed modern productions separate less cleanly."
+        },
+        {
+          "title": "File size",
+          "body": "Because the work happens on your device, very large files depend on your computer's memory rather than a server limit. A long video takes longer than a short song."
+        },
+        {
+          "title": "Cleaner separation",
+          "body": "For mixes where the free result is not clean enough, paid plans add a stronger cloud model that separates vocals with far less bleed. That lane is sold on the [pricing page](/pricing/); no cloud separation is free."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "SoftwareApplication",
-        "name": "Vocal Remover",
-        "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Any modern web browser",
-        "description": "Browser-based vocal remover that splits a stereo song into downloadable instrumental and vocals tracks without uploading the file.",
-        "url": "https://site.example/",
-        "offers": [
-          {
-            "@type": "Offer",
-            "name": "Free",
-            "price": "0",
-            "priceCurrency": "USD",
-            "description": "Full center-channel separation and downloads in the browser"
-          },
-          {
-            "@type": "Offer",
-            "name": "Pro",
-            "price": "7.50",
-            "priceCurrency": "USD",
-            "description": "AI-enhanced separation, 500 MB files, 5 files per job, billed monthly"
-          },
-          {
-            "@type": "Offer",
-            "name": "Pro yearly",
-            "price": "75",
-            "priceCurrency": "USD",
-            "description": "AI-enhanced separation, 500 MB files, 5 files per job, billed yearly"
-          },
-          {
-            "@type": "Offer",
-            "name": "Studio",
-            "price": "15",
-            "priceCurrency": "USD",
-            "description": "AI-enhanced separation, 2000 MB files, 20 files per job, billed monthly"
-          },
-          {
-            "@type": "Offer",
-            "name": "Studio yearly",
-            "price": "150",
-            "priceCurrency": "USD",
-            "description": "AI-enhanced separation, 2000 MB files, 20 files per job, billed yearly"
-          }
-        ]
+        "@type": "WebSite",
+        "name": "Music Tools",
+        "url": "https://site.example/"
       },
       {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Will every song separate cleanly?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Mostly yes, with limits you can hear. Center-channel cancellation shines when the voice sits in the middle of a stereo mix. Songs where the singer is drenched in reverb, hard-panned, or recorded in mono leave more voice in the accompaniment track."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do I need an account to download?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Every separation downloads in full on the free plan — no signup required, no watermark, no cap on how many songs you process."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I use the downloaded tracks in my projects?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The files are yours to drop into a cover, a remix, a practice session or a video. This site does not give you permission to the underlying song; publishing your result may need a license."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can it make a karaoke version or an acapella?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Both come out of the same job. The instrumental version works as a karaoke version, and the vocals track is the acapella."
-            }
-          }
-        ]
+        "@type": "Organization",
+        "name": "Music Tools",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Music Tools",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any (browser-based)",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
       }
     ]
   }
