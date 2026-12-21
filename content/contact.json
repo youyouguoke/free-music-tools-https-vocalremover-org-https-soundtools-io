@@ -1,53 +1,57 @@
 {
-  "title": "Contact Vocal Remover",
-  "description": "Questions about a separation result, billing, a missing feature or your data — write the owner of Vocal Remover directly through the form.",
-  "h1": "Contact Vocal Remover",
-  "heroText": "Vocal Remover is an independent site run by its owner, and messages through the form below land with the person who built the separation engine. There is no ticket queue and no call centre — just tell us what happened and what you expected.",
+  "title": "Contact Music Tools — Report a Problem or Ask a Question",
+  "description": "Write to Music Tools through the message form. Tell us what you were doing, the file you used and the result you expected, and we will reply by email.",
+  "h1": "Contact Music Tools",
+  "heroText": "Use the message form below to reach the site's owner. Messages go to the owner directly, and a reply comes to the address you give in the form.",
   "ctas": [
     {
-      "label": "See the pricing plans first",
-      "href": "/pricing/",
-      "primary": false
+      "label": "Send a message",
+      "href": "/contact/",
+      "primary": true
     }
   ],
   "sections": [
     {
       "id": "what-to-write",
       "title": "What to write about",
-      "body": "Four kinds of messages are most useful, and each comes with what to include so it can be acted on:",
+      "body": "Most messages fall into one of these kinds. Include the details listed so the message can be acted on without a second round of questions.",
       "items": [
         {
-          "title": "A result that sounds wrong",
-          "body": "Name the song, say roughly where in it the voice bleeds through, and what you expected. Processing stays on your device, so a description of the mix is exactly what we need."
+          "title": "A result that looks wrong",
+          "body": "Say which tool you used, what you opened, and what you expected instead. For a bad conversion or cut, name the file type and the settings you chose."
         },
         {
-          "title": "A billing question",
-          "body": "Name the plan and roughly when the charge landed. The caps and prices live on the [pricing plans](/pricing/) page, so check there first."
+          "title": "A missing format or feature",
+          "body": "Name the format, bit rate or job you needed. Requests decide what gets built next."
         },
         {
-          "title": "A missing feature",
-          "body": "Describe the job you wanted done, not the button you looked for. Requests from people who use the tool every week shape what gets built next."
+          "title": "A paid plan or billing question",
+          "body": "Say which plan you bought and what happened at checkout. Cancellation and refunds are described on the [refunds page](/refund/)."
         },
         {
-          "title": "A privacy request",
-          "body": "Say what you want deleted and the email address it is tied to. What counts as account data is listed in our [privacy policy](/privacy/)."
+          "title": "A privacy or deletion request",
+          "body": "Say what you want deleted and the email the purchase was made with. See the [privacy policy](/privacy/) for what the site stores."
         }
       ]
     },
     {
-      "id": "cannot-help",
-      "title": "What we cannot help with",
-      "body": "We cannot clear rights to a song or speak for any record label, and we cannot troubleshoot other sites' tools. Everything else about this site is fair game."
+      "id": "what-we-cannot-help",
+      "title": "What the site cannot help with",
+      "body": "The site processes files on your device and does not keep copies, so deleted or lost source files cannot be recovered. Copyright disputes over songs you do not own are between you and the rights holder, and no legal advice is given."
+    },
+    {
+      "id": "response-time",
+      "title": "When to expect an answer",
+      "body": "Messages are read by one person, so replies usually take a few days. Billing problems come first."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Contact Vocal Remover",
+    "headline": "Contact Music Tools",
     "publisher": {
       "@type": "Organization",
-      "name": "Vocal Remover"
-    },
-    "url": "https://site.example/contact/"
+      "name": "Music Tools"
+    }
   }
 }
