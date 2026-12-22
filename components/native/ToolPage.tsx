@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { inlineMd } from "@/lib/inline-md";
+import { inlineMd, inlineMdBlocks } from "@/lib/inline-md";
 import type { PageSection } from "@/lib/content";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -64,7 +64,7 @@ export default function ToolPage({
                     {section.steps.map((step) => (
                       <li key={step.title}>
                         <h3>{step.title}</h3>
-                        <p>{inlineMd(step.body)}</p>
+                        {inlineMdBlocks(step.body)}
                       </li>
                     ))}
                   </ol>

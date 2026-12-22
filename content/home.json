@@ -241,15 +241,15 @@
       "steps": [
         {
           "title": "Open a file",
-          "body": "Pick a song or recording from your device. Nothing is sent anywhere: the file never leaves your computer, which is why there is no upload bar and no wait for a server queue."
+          "body": "**The file never leaves your computer.** Pick a song or recording from your device; nothing is sent anywhere, which is why there is no upload bar and no wait for a server queue."
         },
         {
           "title": "Your browser processes it",
-          "body": "The cutting, converting, joining and noise work runs on a media engine that loads inside your browser tab. The vocal separation uses center-channel cancellation, a method that removes what is mixed into the center of the stereo field — usually the lead vocal."
+          "body": "**Your browser does the work.** The cutting, converting, joining and noise work runs on a media engine that loads inside your browser tab, and the vocal separation uses center-channel cancellation — a method that removes what is mixed into the center of the stereo field, usually the lead vocal."
         },
         {
           "title": "Listen and download",
-          "body": "Preview the result in the page, then download it. The downloads are the complete file, not a preview, and there is no watermark and no sign-up step in the way."
+          "body": "**Preview, then download the complete file.** The downloads are the finished file, not a preview, and there is no watermark and no sign-up step in the way."
         }
       ]
     },

@@ -169,6 +169,18 @@ function sanitizeProse(value: string): string {
     .trim();
 }
 
+// Step bodies may carry "\n- " bullet blocks (item 8 of the post-launch batch):
+// keep those lines so the renderer can emit them as a scannable list instead of
+// one flat paragraph. sanitizeProse alone would flatten them.
+function sanitizeBlocks(value: string): string {
+  return stripEvidenceMarkers(String(value ?? ""))
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .map((line) => sanitizeProse(line))
+    .join("\n");
+}
+
 export function sanitizePageContent(page: PageContent): PageContent {
   return {
     ...page,
@@ -185,7 +197,7 @@ export function sanitizePageContent(page: PageContent): PageContent {
       title: sanitizeHeading(section.title) || "Overview",
       body: sanitizeProse(section.body),
       items: section.items?.map((item) => ({ ...item, title: sanitizeHeading(item.title), body: sanitizeProse(item.body) })),
-      steps: section.steps?.map((step) => ({ ...step, title: sanitizeHeading(step.title), body: sanitizeProse(step.body) })),
+      steps: section.steps?.map((step) => ({ ...step, title: sanitizeHeading(step.title), body: sanitizeBlocks(step.body) })),
       table: section.table
         ? { ...section.table, caption: section.table.caption ? sanitizeHeading(section.table.caption) : section.table.caption }
         : section.table,

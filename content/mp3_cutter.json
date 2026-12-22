@@ -23,7 +23,7 @@
       "steps": [
         {
           "title": "Open your file",
-          "body": "Pick an MP3, WAV, M4A, FLAC or a video file from your device. The waveform appears so you can see the whole track at a glance. Nothing is uploaded at this point or later — the file stays in your browser's memory. If your song is inside a video, the same tool cuts it and you can keep only the audio."
+          "body": "Pick an MP3, WAV, M4A, FLAC or a video file from your device.\n- The waveform appears so you can see the whole track at a glance.\n- Nothing is uploaded at this point or later — the file stays in your browser's memory.\n- If your song is inside a video, the same tool cuts it and you can keep only the audio."
         },
         {
           "title": "Select the range",

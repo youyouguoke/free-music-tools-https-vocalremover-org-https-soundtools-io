@@ -28,3 +28,40 @@ export function inlineMd(text: string): ReactNode[] {
   if (last < text.length) out.push(text.slice(last));
   return out;
 }
+
+/**
+ * Block markdown for approved copy: paragraphs plus "- " bullet lines, so a
+ * long step description can be structured into a scannable list.
+ */
+export function inlineMdBlocks(text: string): ReactNode[] {
+  const parts: ReactNode[] = [];
+  let bullets: string[] | null = null;
+  let key = 0;
+  const flush = () => {
+    if (bullets && bullets.length > 0) {
+      parts.push(
+        <ul key={key++} className="point-list">
+          {bullets.map((b, i) => (
+            <li key={i}>{inlineMd(b)}</li>
+          ))}
+        </ul>,
+      );
+    }
+    bullets = null;
+  };
+  for (const raw of text.split("\n")) {
+    const line = raw.trim();
+    if (line.startsWith("- ")) {
+      if (bullets === null) {
+        flush();
+        bullets = [];
+      }
+      bullets.push(line.slice(2));
+    } else {
+      flush();
+      if (line) parts.push(<p key={key++}>{inlineMd(line)}</p>);
+    }
+  }
+  flush();
+  return parts;
+}
