@@ -634,6 +634,12 @@ body {
 
 .text-link { color: var(--secondary); font-weight: 600; }
 
+/* Narrow screens squeeze data tables to the viewport; keep header labels on one
+   line by giving each header column a floor (the table scrolls horizontally). */
+@media (max-width: 480px) {
+  .data-table thead th { min-inline-size: 7rem; }
+}
+
 /* pricing / contact / legal reading column */
 .reading-column { max-width: 76ch; margin: 0; width: 100%; min-width: 0; }
 .reading-column > * { min-width: 0; }

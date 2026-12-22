@@ -76,7 +76,7 @@ export default function ToolPage({
                     <ul className="point-list">
                       {section.items.map((item) => (
                         <li key={item.title.slice(0, 40)}>
-                          <strong>{item.title}</strong>
+                          <strong>{item.title}</strong>{" — "}
                           {item.body ? <span>{inlineMd(item.body)}</span> : null}
                         </li>
                       ))}

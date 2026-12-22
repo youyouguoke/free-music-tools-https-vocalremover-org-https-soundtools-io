@@ -35,7 +35,6 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                     <caption>{section.table.caption}</caption>
                     <thead>
                       <tr>
-                        <th scope="col" aria-label="Feature" />
                         {section.table.columns.map((cell) => (
                           <th key={cell} scope="col">{cell}</th>
                         ))}

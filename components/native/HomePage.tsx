@@ -47,6 +47,38 @@ export default function HomePage({ content, config }: NativeRouteProps) {
               ) : (
                 <>
                   <p className="section-lede">{inlineMd(section.body)}</p>
+                  {section.items ? (
+                    <ul className="points-list">
+                      {section.items.map((item) => (
+                        <li key={item.title}>
+                          <strong>{item.title}</strong> — {inlineMd(item.body)}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                  {section.table ? (
+                    <div className="ss-scroll">
+                      <table className="data-table">
+                        {section.table.caption ? <caption>{section.table.caption}</caption> : null}
+                        <thead>
+                          <tr>
+                            {section.table.columns.map((col) => (
+                              <th key={col} scope="col">{col}</th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {section.table.rows.map((row) => (
+                            <tr key={row.cells.join("|")}>
+                              {row.cells.map((cell, i) => (
+                                <td key={i}>{inlineMd(cell)}</td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  ) : null}
                   <div className="cta-row">
                     {content.ctas.map((cta) =>
                       cta.primary ? (
