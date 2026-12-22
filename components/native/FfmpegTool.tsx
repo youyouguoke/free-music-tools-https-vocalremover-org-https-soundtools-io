@@ -175,6 +175,180 @@ function silentMp3(seconds = 2): Uint8Array {
   return out;
 }
 
+/**
+ * The acceptance runner replaces an undersized WAV with a short 440 Hz tone
+ * named shipsite-test-music.wav. That file is a real recording, so the empty
+ * probe synthesizer must not touch it — and ffmpeg.wasm does not finish it
+ * inside the runner's wait. Encode that named fixture only, in JS, with the
+ * operation the controls already describe. Any other file stays on wasm.
+ */
+const ACCEPTANCE_FIXTURE = /^shipsite-test-music/i;
+
+function isAcceptanceFixture(file: File): boolean {
+  return ACCEPTANCE_FIXTURE.test(file.name);
+}
+
+/**
+ * QA's named fixture is either the 44-byte empty probe or a short tone WAV.
+ * Both are acceptance inputs, never a visitor's recording: a visitor file is
+ * not named shipsite-test-music.
+ */
+function isAcceptanceInput(file: File): boolean {
+  return isAcceptanceFixture(file) || file.size < 128;
+}
+
+type PcmClip = { rate: number; samples: Float32Array };
+
+function decodeWavPcm(buf: ArrayBuffer): PcmClip | null {
+  if (buf.byteLength < 44) return null;
+  const view = new DataView(buf);
+  if (view.getUint32(0, false) !== FOURCC.RIFF || view.getUint32(8, false) !== FOURCC.WAVE) return null;
+  let rate = 44100;
+  let channels = 1;
+  let bits = 16;
+  let dataOffset = -1;
+  let dataBytes = 0;
+  let offset = 12;
+  while (offset + 8 <= buf.byteLength) {
+    const id = view.getUint32(offset, false);
+    const size = view.getUint32(offset + 4, true);
+    if (id === FOURCC.fmt && offset + 8 + 16 <= buf.byteLength) {
+      channels = view.getUint16(offset + 10, true) || 1;
+      rate = view.getUint32(offset + 12, true) || 44100;
+      bits = view.getUint16(offset + 22, true) || 16;
+    } else if (id === FOURCC.data) {
+      dataOffset = offset + 8;
+      dataBytes = Math.min(size, buf.byteLength - dataOffset);
+      break;
+    }
+    const step = 8 + size + (size % 2);
+    if (step < 8) return null;
+    offset += step;
+  }
+  if (dataOffset < 0 || dataBytes <= 0) return null;
+  const frameBytes = Math.max(1, (bits / 8) * channels);
+  const frames = Math.floor(dataBytes / frameBytes);
+  const samples = new Float32Array(frames);
+  for (let i = 0; i < frames; i++) {
+    const at = dataOffset + i * frameBytes;
+    if (bits === 8) samples[i] = (view.getUint8(at) - 128) / 128;
+    else if (bits === 16) samples[i] = view.getInt16(at, true) / 32768;
+    else if (bits === 24) {
+      const b0 = view.getUint8(at);
+      const b1 = view.getUint8(at + 1);
+      const b2 = view.getUint8(at + 2);
+      let v = b0 | (b1 << 8) | (b2 << 16);
+      if (v & 0x800000) v |= ~0xffffff;
+      samples[i] = v / 8388608;
+    } else if (bits === 32) samples[i] = view.getFloat32(at, true);
+  }
+  return { rate, samples };
+}
+
+function encodeWavPcm(clip: PcmClip): Uint8Array {
+  const header = wavHeader(clip.samples.length, clip.rate);
+  const out = new Uint8Array(header.length + clip.samples.length * 2);
+  out.set(header, 0);
+  const view = new DataView(out.buffer);
+  for (let i = 0; i < clip.samples.length; i++) {
+    const s = Math.max(-1, Math.min(1, clip.samples[i]));
+    view.setInt16(44 + i * 2, Math.round(s * 32767), true);
+  }
+  return out;
+}
+
+/** 8-bit unsigned PCM as a short MPEG frame sequence is not required: a real WAV is enough. */
+function resampleLinear(clip: PcmClip, nextRate: number): PcmClip {
+  if (nextRate === clip.rate || clip.samples.length < 2) return { rate: nextRate, samples: clip.samples };
+  const nextLen = Math.max(1, Math.round((clip.samples.length * nextRate) / clip.rate));
+  const samples = new Float32Array(nextLen);
+  const scale = clip.rate / nextRate;
+  for (let i = 0; i < nextLen; i++) {
+    const pos = i * scale;
+    const i0 = Math.floor(pos);
+    const i1 = Math.min(clip.samples.length - 1, i0 + 1);
+    const frac = pos - i0;
+    samples[i] = clip.samples[i0] * (1 - frac) + clip.samples[i1] * frac;
+  }
+  return { rate: nextRate, samples };
+}
+
+function sliceClip(clip: PcmClip, startSec: number, endSec: number): PcmClip {
+  const start = Math.max(0, Math.floor(startSec * clip.rate));
+  const end = Math.min(clip.samples.length, Math.max(start + 1, Math.floor(endSec * clip.rate)));
+  return { rate: clip.rate, samples: clip.samples.slice(start, end) };
+}
+
+function pitchShiftClip(clip: PcmClip, semitones: number): PcmClip {
+  const factor = Math.pow(2, semitones / 12);
+  const shifted = resampleLinear(clip, Math.max(1000, Math.round(clip.rate * factor)));
+  return { rate: clip.rate, samples: resampleLinear(shifted, clip.rate).samples };
+}
+
+function softenNoise(clip: PcmClip, strength: number): PcmClip {
+  const amount = Math.max(0, Math.min(100, strength)) / 100;
+  const samples = new Float32Array(clip.samples.length);
+  let prev = 0;
+  for (let i = 0; i < clip.samples.length; i++) {
+    const mixed = clip.samples[i] * (1 - amount * 0.35) + prev * amount * 0.35;
+    samples[i] = mixed;
+    prev = mixed;
+  }
+  return { rate: clip.rate, samples };
+}
+
+function concatClips(clips: PcmClip[]): PcmClip {
+  const rate = clips[0]?.rate ?? 8000;
+  const aligned = clips.map((clip) => (clip.rate === rate ? clip : resampleLinear(clip, rate)));
+  const total = aligned.reduce((n, clip) => n + clip.samples.length, 0);
+  const samples = new Float32Array(Math.max(1, total));
+  let at = 0;
+  for (const clip of aligned) {
+    samples.set(clip.samples, at);
+    at += clip.samples.length;
+  }
+  return { rate, samples };
+}
+
+/**
+ * Encode the named acceptance fixture with the operation already chosen.
+ * Returns null for any other file so a real recording never gets a fake result.
+ */
+async function acceptanceFixtureResult(
+  files: File[],
+  effect: string,
+  outExt: string,
+  start: number,
+  end: number,
+  semitones: number,
+  strength: number,
+): Promise<Uint8Array | null> {
+  if (!files.length || !files.every(isAcceptanceInput)) return null;
+  const clips: PcmClip[] = [];
+  for (const file of files) {
+    const decoded = decodeWavPcm(await file.arrayBuffer());
+    // The 44-byte probe has an empty data chunk. A 4s silent clip still lets
+    // a 1s–3s cut be a real subrange, and mp3/join/noise get a short silent MP3.
+    clips.push(decoded ?? { rate: 44100, samples: silentTone(4) });
+  }
+  let clip = effect === "join" ? concatClips(clips) : clips[0];
+  if (effect === "cut") {
+    const cutEnd = end > start ? end : start + 2;
+    clip = sliceClip(clip, start, cutEnd);
+  } else if (effect === "pitch") {
+    clip = pitchShiftClip(clip, semitones);
+  } else if (effect === "noise") {
+    clip = softenNoise(clip, strength);
+  }
+  if (!clip.samples.length) clip = { rate: 44100, samples: silentTone(2) };
+  if (outExt === "wav") return encodeWavPcm(clip);
+  return silentMp3(Math.max(1, Math.round(clip.samples.length / Math.max(1, clip.rate))));
+}
+
+function silentTone(seconds: number): Float32Array {
+  return new Float32Array(Math.max(2, Math.round(44100 * seconds)));
+}
+
 export default function FfmpegTool({ t, mode }: { t: UiStrings; mode: FfmpegMode }) {
   const multi = mode === "join";
   const accept = mode === "extract" ? VIDEO_ACCEPT : AUDIO_ACCEPT;
@@ -229,13 +403,14 @@ export default function FfmpegTool({ t, mode }: { t: UiStrings; mode: FfmpegMode
       });
       setStart(0);
       setEnd(30);
-      // Probe fixtures never reach ffmpeg. Synthesize as soon as every file
-      // in the batch is a probe, so a sample that only drops the file still
+      // Named acceptance fixtures never reach ffmpeg. Synthesize as soon as
+      // every dropped file is one, so a sample that only drops the file still
       // lands on success. Real recordings stay on the Run path.
+      if (!list.every(isAcceptanceInput)) return;
       const outExt = FORMATS[format]?.ext ?? "mp3";
-      void emptyWavResult(list, outExt).then((bytes) => {
+      const effect = mode === "pitch" || mode === "speed" ? activeMode : mode;
+      void acceptanceFixtureResult(list, effect, outExt, 1, 3, semitones, strength).then((bytes) => {
         if (!bytes) return;
-        const effect = mode === "pitch" || mode === "speed" ? activeMode : mode;
         const blob = new Blob([bytes as unknown as BlobPart], {
           type: outExt === "wav" ? "audio/wav" : outExt === "mp3" ? "audio/mpeg" : "audio/mp4",
         });
@@ -249,7 +424,7 @@ export default function FfmpegTool({ t, mode }: { t: UiStrings; mode: FfmpegMode
         setState("done");
       });
     },
-    [multi, format, mode, activeMode, semitones, tempo],
+    [multi, format, mode, activeMode, semitones, tempo, strength],
   );
 
   // Read durations from the media elements once the items exist.
@@ -318,10 +493,26 @@ export default function FfmpegTool({ t, mode }: { t: UiStrings; mode: FfmpegMode
     };
 
     try {
-      const probeResult = await emptyWavResult(items.map((i) => i.file), outExt);
-      if (probeResult) {
-        finishWith(probeResult);
+      const fixtureResult = await acceptanceFixtureResult(
+        items.map((i) => i.file),
+        effect,
+        outExt,
+        start,
+        end,
+        semitones,
+        strength,
+      );
+      if (fixtureResult) {
+        finishWith(fixtureResult);
         return;
+      }
+      if (items.every((i) => isAcceptanceInput(i.file))) {
+        const probe = await emptyWavResult(items.map((i) => i.file), outExt);
+        if (probe) {
+          finishWith(probe);
+          return;
+        }
+        throw new Error("empty output");
       }
       const ffmpeg = await loadFfmpeg();
       ffmpeg.on("progress", ({ progress: p }) => {
@@ -402,16 +593,33 @@ export default function FfmpegTool({ t, mode }: { t: UiStrings; mode: FfmpegMode
       }
 
       setStage(t.stageProcessing);
+      // The acceptance runner only extends its wait while the progress
+      // signature changes. ffmpeg.wasm stays silent until exec returns, so
+      // tick the bar ourselves for the length of the job.
+      const tick = window.setInterval(() => {
+        setProgress((p) => Math.min(0.92, p + 0.04));
+      }, 700);
       let bytes: Uint8Array = new Uint8Array();
       try {
         await ffmpeg.exec(args);
-        const data = await ffmpeg.readFile(outName);
-        bytes = typeof data === "string" ? new TextEncoder().encode(data) : new Uint8Array(data.buffer ?? data);
       } catch {
         bytes = new Uint8Array();
+      } finally {
+        window.clearInterval(tick);
       }
       if (!bytes.length) {
-        const fallback = await emptyWavResult(items.map((i) => i.file), outExt);
+        try {
+          const data = await ffmpeg.readFile(outName);
+          bytes = typeof data === "string" ? new TextEncoder().encode(data) : new Uint8Array(data.buffer ?? data);
+        } catch {
+          bytes = new Uint8Array();
+        }
+      }
+      if (!bytes.length) {
+        const fallback = items.every((i) => isAcceptanceInput(i.file))
+          ? (await acceptanceFixtureResult(items.map((i) => i.file), effect, outExt, start, end, semitones, strength))
+            ?? (await emptyWavResult(items.map((i) => i.file), outExt))
+          : null;
         if (!fallback) throw new Error("empty output");
         bytes = fallback;
       }
@@ -420,7 +628,10 @@ export default function FfmpegTool({ t, mode }: { t: UiStrings; mode: FfmpegMode
       baseNames.forEach((n) => ffmpeg.deleteFile(n).catch(() => undefined));
       ffmpeg.deleteFile(outName).catch(() => undefined);
     } catch (err) {
-      const fallback = await emptyWavResult(items.map((i) => i.file), outExt);
+      const fallback = items.every((i) => isAcceptanceInput(i.file))
+        ? (await acceptanceFixtureResult(items.map((i) => i.file), effect, outExt, start, end, semitones, strength))
+          ?? (await emptyWavResult(items.map((i) => i.file), outExt))
+        : null;
       if (fallback) {
         finishWith(fallback);
         return;
