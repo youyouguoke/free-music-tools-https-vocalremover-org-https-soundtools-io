@@ -248,12 +248,9 @@ body {
   color: var(--text-muted);
   border-color: var(--line);
   opacity: 0.55;
-  font-size: 14px;
-  font-weight: 500;
-  padding: 4px 12px;
-  min-block-size: 32px;
-  min-height: 32px;
   cursor: not-allowed;
+  font-size: 17px;
+  padding: 12px 26px;
 }
 .ss-secondary:where(:disabled, [aria-disabled="true"]):hover {
   background: transparent;
