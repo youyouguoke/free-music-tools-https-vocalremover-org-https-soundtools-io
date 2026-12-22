@@ -76,7 +76,8 @@
     "operatingSystem": "Any",
     "offers": {
       "price": "0",
-      "priceCurrency": "USD"
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock"
     },
     "description": "Reduce steady background noise such as hiss, hum and wind in audio files. Runs in the browser, files are never uploaded."
   }

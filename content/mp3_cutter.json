@@ -95,7 +95,8 @@
     "offers": {
       "@type": "Offer",
       "price": "0",
-      "priceCurrency": "USD"
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock"
     },
     "description": "Free online MP3 cutter that trims songs and makes ringtones in the browser, with fade in and fade out and MP3, WAV and M4R export."
   }
