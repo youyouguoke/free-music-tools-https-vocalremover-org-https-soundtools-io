@@ -423,7 +423,7 @@ body {
 }
 .vr-example-tracks .vr-track { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "label play"; padding: 4px 8px; }
 .vr-example-tracks .vr-swatch, .vr-example-tracks .vr-tdur { display: none; }
-.vr-example-credit { margin: 0; color: var(--text-muted); font-size: 13.5px; }
+.vr-example-credit { margin: 10px 0 0; color: var(--text-muted); font-size: 13.5px; }
 @media (max-width: 640px) {
   .vr-example-tracks { grid-template-columns: 1fr; }
 }

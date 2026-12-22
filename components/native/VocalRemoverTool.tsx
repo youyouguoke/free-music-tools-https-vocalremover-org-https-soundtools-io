@@ -443,6 +443,7 @@ export default function VocalRemoverTool({ t, example }: {
         credit stay out of the tool's frame so the first screen keeps its
         explanation budget for the tool itself; unmounted once a file is loaded. */}
     {example && !file ? (
+        <>
         <div className="vr-example">
           <p className="vr-example-head">{t.exampleHeading}</p>
           <p className="vr-example-body">{t.exampleBody}</p>
@@ -481,9 +482,10 @@ export default function VocalRemoverTool({ t, example }: {
             })(); }}>
             {t.tryExample ?? "Use this example in the tool"}
           </button>
-          <p className="vr-example-credit" data-shipsite-example-credit>{formatMessage(t.exampleSource, { title: example.title, artist: example.artist, license: example.license })}{" "}
-            <a href={example.source} target="_blank" rel="noreferrer noopener">{t.exampleSourceLink}</a></p>
         </div>
+        <p className="vr-example-credit" data-shipsite-example-credit>{formatMessage(t.exampleSource, { title: example.title, artist: example.artist, license: example.license })}{" "}
+          <a href={example.source} target="_blank" rel="noreferrer noopener">{t.exampleSourceLink}</a></p>
+        </>
       ) : null}
     </>
   );
