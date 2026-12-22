@@ -38,6 +38,7 @@ const MEASUREMENT_SCRIPT_HOSTS = [
   "https://www.clarity.ms", "https://*.clarity.ms",
   "https://static.cloudflareinsights.com",
   "https://plausible.io",
+  "https://plausible.shipsolo.io",
 ];
 const MEASUREMENT_CONNECT_HOSTS = [
   ...MEASUREMENT_SCRIPT_HOSTS,
@@ -222,6 +223,12 @@ export default {
     if (!headers.has("Content-Type")) headers.set("Content-Type", "text/plain; charset=utf-8");
     const preview = env.SHIPSITE_ENVIRONMENT === "preview";
     headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://connect.stripe.com`);
+    // Production pages carry the owner's analytics tags. script-src and
+    // connect-src are named here so withMeasurementHosts can append the
+    // reporting hosts; preview pages leave both unset (everything allowed).
+    if (!preview && (headers.get("Content-Type") ?? "").toLowerCase().includes("text/html")) {
+      headers.set("Content-Security-Policy", `${headers.get("Content-Security-Policy")}; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; connect-src 'self' blob:`);
+    }
     headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
     headers.set("X-Content-Type-Options", "nosniff");
     if (preview) headers.set("X-Robots-Tag", "noindex, nofollow");
