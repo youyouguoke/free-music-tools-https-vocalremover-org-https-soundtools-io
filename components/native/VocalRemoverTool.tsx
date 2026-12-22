@@ -316,6 +316,7 @@ export default function VocalRemoverTool({ t, example }: {
   const busy = state === "working";
 
   return (
+    <>
     <section
       className="vr-tool ss-tool"
       data-capability="vocal-remover"
@@ -436,10 +437,12 @@ export default function VocalRemoverTool({ t, example }: {
           </div>
         ) : null}
       </div>
+    </section>
 
-      {/* The licensed example pair, beside the tool (T1/T3) — stays put after
-          "Use this example in the tool", so its source credit always reads */}
-      {example && !file ? (
+    {/* The licensed example pair, under the tool (T1/T3): its heading, body and
+        credit stay out of the tool's frame so the first screen keeps its
+        explanation budget for the tool itself; unmounted once a file is loaded. */}
+    {example && !file ? (
         <div className="vr-example">
           <p className="vr-example-head">{t.exampleHeading}</p>
           <p className="vr-example-body">{t.exampleBody}</p>
@@ -482,6 +485,6 @@ export default function VocalRemoverTool({ t, example }: {
             <a href={example.source} target="_blank" rel="noreferrer noopener">{t.exampleSourceLink}</a></p>
         </div>
       ) : null}
-    </section>
+    </>
   );
 }

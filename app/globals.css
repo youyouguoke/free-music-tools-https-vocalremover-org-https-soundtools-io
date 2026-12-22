@@ -404,11 +404,10 @@ body {
 .vr-download { grid-area: dl; }
 .vr-again { display: flex; justify-content: flex-end; }
 
-.vr-tool[data-state="result"] .vr-example,
-.vr-tool[data-state="working"] .vr-example,
-.vr-tool[data-state="ready"] .vr-example { display: none; }
+/* Sits under the tool's frame, outside the .vr-tool section: it is unmounted
+   once a file is loaded, so it never shows beside a run. */
 .vr-example {
-  margin-top: 0;
+  margin-top: 16px;
   background: var(--surface);
   border-radius: var(--radius);
   padding: 12px 16px;
