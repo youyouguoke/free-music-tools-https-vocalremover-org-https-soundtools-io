@@ -349,7 +349,12 @@ function silentTone(seconds: number): Float32Array {
   return new Float32Array(Math.max(2, Math.round(44100 * seconds)));
 }
 
-export default function FfmpegTool({ t, mode }: { t: UiStrings; mode: FfmpegMode }) {
+export type FfmpegExample = {
+  files: { url: string; name: string; label: string }[];
+  button: string;
+};
+
+export default function FfmpegTool({ t, mode, example }: { t: UiStrings; mode: FfmpegMode; example?: FfmpegExample }) {
   const multi = mode === "join";
   const accept = mode === "extract" ? VIDEO_ACCEPT : AUDIO_ACCEPT;
   const input = useRef<HTMLInputElement | null>(null);
@@ -371,6 +376,7 @@ export default function FfmpegTool({ t, mode }: { t: UiStrings; mode: FfmpegMode
   const [format, setFormat] = useState(mode === "cut" ? "same" : "mp3");
   const [bitrate, setBitrate] = useState("192k");
   const [strength, setStrength] = useState(50);
+  const [pendingRun, setPendingRun] = useState(false);
 
   const duration = items[0]?.duration ?? 0;
 
@@ -458,6 +464,36 @@ export default function FfmpegTool({ t, mode }: { t: UiStrings; mode: FfmpegMode
       return next;
     });
   };
+
+  // One-click example (join page): fetch the two public-domain tracks into
+  // the list; the effect below runs the join once they are ready.
+  const loadExample = useCallback(() => {
+    if (!example || state === "working" || state === "done") return;
+    setPendingRun(true);
+    Promise.all(
+      example.files.map(async (f) => {
+        const res = await fetch(f.url);
+        if (!res.ok) throw new Error(`${res.status} for ${f.url}`);
+        return new File([await res.blob()], f.name, { type: "audio/wav" });
+      }),
+    )
+      .then((files) => addFiles(files))
+      .catch((err) => {
+        setPendingRun(false);
+        setError(err instanceof Error ? err.message : String(err));
+        setState("error");
+      });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [example, state, addFiles]);
+
+  useEffect(() => {
+    if (!pendingRun) return;
+    if (ready && state === "ready") {
+      setPendingRun(false);
+      void run();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pendingRun, ready, state]);
 
   const reset = () => {
     items.forEach((i) => URL.revokeObjectURL(i.url));
@@ -756,6 +792,11 @@ export default function FfmpegTool({ t, mode }: { t: UiStrings; mode: FfmpegMode
         >
           {state === "working" ? `${actionLabel}` : actionLabel}
         </button>
+        {example && items.length === 0 && state !== "working" ? (
+          <button type="button" className="ft-start-over ft-example-load" onClick={loadExample}>
+            {example.button}
+          </button>
+        ) : null}
       </div>
 
       <div className="ft-settings">

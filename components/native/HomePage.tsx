@@ -47,6 +47,17 @@ export default function HomePage({ content, config }: NativeRouteProps) {
               ) : (
                 <>
                   <p className="section-lede">{inlineMd(section.body)}</p>
+                  {section.audios ? (
+                    <figure className="example-figure">
+                      {section.audios.map((audio) => (
+                        <div className="example-audio" key={audio.src}>
+                          <strong>{audio.label}</strong>
+                          <audio controls preload="none" src={audio.src} />
+                        </div>
+                      ))}
+                      {section.credit ? <figcaption>{inlineMd(section.credit)}</figcaption> : null}
+                    </figure>
+                  ) : null}
                   {section.items ? (
                     <ul className="points-list">
                       {section.items.map((item) => (

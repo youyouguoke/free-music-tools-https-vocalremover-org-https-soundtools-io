@@ -548,6 +548,18 @@ body {
 }
 .stage-intro { max-width: 68ch; color: var(--text-muted); margin: 22px 0 0; }
 
+.example-figure { margin: 6px 0 10px; display: grid; gap: 12px; }
+.example-audio {
+  background: #221b28;
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: grid;
+  gap: 8px;
+}
+.example-audio strong { font-size: 15px; }
+.example-audio audio { width: 100%; }
+.example-figure figcaption { color: var(--text-muted); font-size: 14px; }
+
 /* prose links are underlined, never colour-only */
 .stage-intro a, .page-lede a, .section-lede a, .points-list a,
 .legal-doc p a, .legal-list a, .reading-column p a, .prose a {

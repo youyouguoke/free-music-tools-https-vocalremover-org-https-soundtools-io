@@ -63,6 +63,9 @@ export type PageSection = {
   video?: PageVideo;
   table?: PageTable;
   steps?: { title: string; body: string; image?: PageImage }[];
+  /** Ready-made public-domain sample audio, rendered as players with a credit line. */
+  audios?: { label: string; src: string }[];
+  credit?: string;
 };
 
 export type PageContent = {

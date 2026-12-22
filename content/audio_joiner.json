@@ -22,6 +22,55 @@
       "body": "The joiner is on this page. Add your files, drag them into the order you want, choose the output format, and join. The finished file downloads from your browser when it is done."
     },
     {
+      "id": "short-answer",
+      "title": "The short answer: join two songs in three steps",
+      "body": "To join 2 MP3 songs online, load both files into the joiner at the top of this page, put them in the order you want, and press Join. That is the whole job: join MP3 songs online free, with no account, no watermark and nothing uploaded.",
+      "steps": [
+        {
+          "title": "Load your files",
+          "body": "Open the two songs, episodes or voice notes you want to merge. MP3, WAV, M4A, FLAC and OGG all work, mixed freely, so you can join MP3 audio online from any computer or phone without converting anything first."
+        },
+        {
+          "title": "Arrange them",
+          "body": "Drag the entries until they play in the order you want. The joined file follows that order exactly, with no gaps and no overlap."
+        },
+        {
+          "title": "Choose the format and join",
+          "body": "Pick MP3 (128–320 kbps) or WAV and press Join. You can join MP3 for free as often as you like, and the finished file downloads straight from the page."
+        }
+      ]
+    },
+    {
+      "id": "example",
+      "title": "Ready example: two public-domain tracks, load and join in one click",
+      "body": "The two tracks below are public-domain recordings of “Maple Leaf Rag” — the instrumental and the vocals stems of the same sample the vocal remover uses. Press “Load the example and join in one click” in the tool above and the joiner fills itself with both tracks and runs the join, so you can watch the whole flow end to end on files that are yours to use. Prefer to listen first? Play the sources and the joined result below: everything runs in your browser, so you join audio online, free, with MP3 or WAV out and nothing uploaded.",
+      "audios": [
+        { "label": "Track 1 — instrumental", "src": "/examples/instrumental.wav" },
+        { "label": "Track 2 — vocals", "src": "/examples/vocals.wav" },
+        { "label": "Joined result — both tracks end to end", "src": "/examples/joined.wav" }
+      ],
+      "credit": "“Maple Leaf Rag” — United States Air Force Band, Strolling Strings. Public domain recordings via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Maple_Leaf_Rag_-_United_States_Air_Force_Band.ogg)."
+    },
+    {
+      "id": "next-steps",
+      "title": "After joining: next steps",
+      "body": "The merged file is ready to use as it is — and the other free tools carry it further.",
+      "items": [
+        {
+          "title": "Trim it into a ringtone",
+          "body": "Mark the best few seconds of the joined file and cut them out with the [MP3 cutter](/mp3-cutter/), fade in and out included."
+        },
+        {
+          "title": "Start from a video instead",
+          "body": "If the first ingredient is a video, the [audio extractor](/extract-audio-from-video/) saves its sound as a file you can join here."
+        },
+        {
+          "title": "Clean it up",
+          "body": "Steady hiss, hum or wind comes out with the [noise remover](/noise-remover/) before you publish the merged track."
+        }
+      ]
+    },
+    {
       "id": "how-it-works",
       "title": "How joining works",
       "body": "Joining is one pass through the browser's media tools: each file is decoded, the decoded audio is laid end to end in your chosen order, and the result is written out as a single new file. The tracks are simply placed one after another — no crossfade, no gap, no overlap is added between them. If the sources have different sample rates, they are converted to one rate so the result plays everywhere without clicks.",
@@ -130,6 +179,14 @@
     {
       "question": "Do my files get uploaded anywhere?",
       "answer": "No. Joining happens inside your browser on your own device, which is why it needs no sign-up and stays free. Vocal separation, like every tool on this site, also runs entirely in your browser and never uploads your file anywhere."
+    },
+    {
+      "question": "Does joining modify my original files?",
+      "answer": "No. Each source file is read and decoded in memory and nothing is written back to it, so the songs on your device stay exactly as they were. The only new file is the joined one, which your browser saves to its downloads folder — named after the first track, for example maple-leaf-rag-instrumental-merged.mp3."
+    },
+    {
+      "question": "How long does joining take?",
+      "answer": "Usually seconds. Because the join runs on your device there is no upload and no queue — the only time spent is your browser decoding the tracks and writing the result, and the tool shows progress while it works. A half-hour result takes seconds to a minute on a normal laptop, and you can run the join again for free immediately if the result is not what you wanted."
     }
   ]
 }

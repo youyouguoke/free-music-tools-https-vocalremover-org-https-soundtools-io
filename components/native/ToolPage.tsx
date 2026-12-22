@@ -72,6 +72,17 @@ export default function ToolPage({
               ) : (
                 <>
                   <p className="section-lede">{inlineMd(section.body)}</p>
+                  {section.audios ? (
+                    <figure className="example-figure">
+                      {section.audios.map((audio) => (
+                        <div className="example-audio" key={audio.src}>
+                          <strong>{audio.label}</strong>
+                          <audio controls preload="none" src={audio.src} />
+                        </div>
+                      ))}
+                      {section.credit ? <figcaption>{inlineMd(section.credit)}</figcaption> : null}
+                    </figure>
+                  ) : null}
                   {"items" in section && section.items ? (
                     <ul className="point-list">
                       {section.items.map((item) => (

@@ -12,6 +12,124 @@
   ],
   "sections": [
     {
+      "id": "collection",
+      "title": "What this music tools collection is",
+      "body": "Music Tools is a free collection of browser-based audio tools for one file at a time: vocal separation, cutting, pitch and speed changes, format conversion, video-to-audio extraction, joining and noise removal. You open a file from your device, the tool does the work inside your browser tab, and you download the finished file — free audio tools with nothing to install and no account. As audio tools online they do not stop when your connection does: once the page has loaded, the processing itself never needs the network again."
+    },
+    {
+      "id": "tool-outputs",
+      "title": "What each tool gives you",
+      "body": "One job in, one finished file out. Each tool hands back a download.",
+      "items": [
+        {
+          "title": "Vocal separation",
+          "body": "An instrumental track and a vocals track, as two WAV downloads."
+        },
+        {
+          "title": "Cut",
+          "body": "Just the span you marked, as MP3, WAV or an M4R ringtone."
+        },
+        {
+          "title": "Pitch",
+          "body": "Your song in the new key, tempo untouched, as MP3 or WAV."
+        },
+        {
+          "title": "Speed",
+          "body": "The same recording at your chosen tempo, pitch untouched."
+        },
+        {
+          "title": "Convert",
+          "body": "One MP3, WAV, M4A, FLAC or OGG file at the bitrate you set."
+        },
+        {
+          "title": "Extract",
+          "body": "The sound of a video as its own audio file."
+        },
+        {
+          "title": "Join",
+          "body": "One continuous file: your tracks end to end, in your order."
+        },
+        {
+          "title": "Noise removal",
+          "body": "The recording with steady hiss, hum or wind reduced."
+        }
+      ]
+    },
+    {
+      "id": "verify-separation",
+      "title": "Verify a separation with a public-domain track",
+      "body": "The example loaded in the tool above is “Maple Leaf Rag”, performed by the United States Air Force Band, Strolling Strings — public domain, so the separated result is yours to use however you like. Play the three files below to check what separation produced: the original mix, the instrumental with the lead vocal removed, and the isolated vocals. Then open the example in the tool and compare its result against these players.",
+      "audios": [
+        { "label": "Original mix", "src": "/examples/original.wav" },
+        { "label": "Instrumental — lead vocal removed", "src": "/examples/instrumental.wav" },
+        { "label": "Isolated vocals", "src": "/examples/vocals.wav" }
+      ],
+      "credit": "“Maple Leaf Rag” — United States Air Force Band, Strolling Strings. Public domain recording via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Maple_Leaf_Rag_-_United_States_Air_Force_Band.ogg)."
+    },
+    {
+      "id": "privacy",
+      "title": "Your files never leave this device",
+      "body": "Every tool on this page does its work inside your browser tab on your own device. Your songs are never uploaded, never stored on a server and never seen by anyone but you — close the tab and nothing is left behind. That is why there is no upload bar, no queue and no sign-up step in the way."
+    },
+    {
+      "id": "cannot",
+      "title": "What these tools cannot do",
+      "body": "Honest limits, so you know before you start.",
+      "items": [
+        {
+          "title": "It cannot pull out one instrument",
+          "body": "Separation removes the center of a stereo mix, which is usually the lead vocal. Guitar-only or drums-only stems need models this collection does not run."
+        },
+        {
+          "title": "It cannot repair a bad recording",
+          "body": "Clipping, distortion or speech drowned by music is information the file no longer holds. The noise remover only reduces steady hiss, hum and wind."
+        },
+        {
+          "title": "It cannot mix",
+          "body": "The joiner places tracks end to end. Crossfades, volume rides and overlays need an editor."
+        },
+        {
+          "title": "It cannot promise studio-clean separation",
+          "body": "Dense, heavily processed modern mixes bleed. Hear the honest result on the public-domain example above."
+        }
+      ]
+    },
+    {
+      "id": "open-a-tool",
+      "title": "Open the tool for your task",
+      "body": "Each tool works on its own — pick the one that matches your job.",
+      "items": [
+        {
+          "title": "Cut or trim a song",
+          "body": "Open the [MP3 cutter](/mp3-cutter/)."
+        },
+        {
+          "title": "Change the key",
+          "body": "Open the [pitch changer](/pitch-changer/)."
+        },
+        {
+          "title": "Speed up or slow down",
+          "body": "Open the [speed changer](/speed-changer/)."
+        },
+        {
+          "title": "Convert a format",
+          "body": "Open the [audio converter](/audio-converter/)."
+        },
+        {
+          "title": "Take sound out of a video",
+          "body": "Open the [audio extractor](/extract-audio-from-video/)."
+        },
+        {
+          "title": "Merge tracks",
+          "body": "Open the [audio joiner](/audio-joiner/)."
+        },
+        {
+          "title": "Reduce hiss or hum",
+          "body": "Open the [noise remover](/noise-remover/)."
+        }
+      ]
+    },
+    {
       "id": "tool-grid",
       "title": "Nine tools, one collection",
       "body": "Pick the job you came to do. Each tool is free, works on its own and hands you a finished file.",
