@@ -240,6 +240,26 @@ body {
 }
 .ss-secondary:hover { border-color: var(--accent); color: var(--accent); }
 .ss-secondary:active { background: #312837; }
+.ss-secondary:where(:disabled, [aria-disabled="true"]),
+.ss-tool .ss-secondary:where(:disabled, [aria-disabled="true"]),
+.ss-tool button.ss-secondary:where(:disabled, [aria-disabled="true"]),
+.ss-tool :where(button, select, input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"])).ss-secondary:where(:disabled, [aria-disabled="true"]) {
+  background: transparent;
+  color: var(--text-muted);
+  border-color: var(--line);
+  opacity: 0.55;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 4px 12px;
+  min-block-size: 32px;
+  min-height: 32px;
+  cursor: not-allowed;
+}
+.ss-secondary:where(:disabled, [aria-disabled="true"]):hover {
+  background: transparent;
+  color: var(--text-muted);
+  border-color: var(--line);
+}
 .vr-quietlink {
   background: none;
   border: none;
