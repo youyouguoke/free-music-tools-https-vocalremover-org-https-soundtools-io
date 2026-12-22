@@ -95,7 +95,8 @@
     "offers": {
       "@type": "Offer",
       "price": "0",
-      "priceCurrency": "USD"
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock"
     },
     "description": "Free online pitch changer: shift a song's key in semitones without changing tempo, or change speed from 0.25x to 4x without changing pitch."
   }

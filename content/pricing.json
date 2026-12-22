@@ -139,31 +139,36 @@
         "@type": "Offer",
         "name": "Pro",
         "price": "7.00",
-        "priceCurrency": "USD"
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
       },
       {
         "@type": "Offer",
         "name": "Pro yearly",
         "price": "70.00",
-        "priceCurrency": "USD"
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
       },
       {
         "@type": "Offer",
         "name": "Studio",
         "price": "15.00",
-        "priceCurrency": "USD"
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
       },
       {
         "@type": "Offer",
         "name": "Studio yearly",
         "price": "150.00",
-        "priceCurrency": "USD"
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
       },
       {
         "@type": "Offer",
         "name": "10 Cloud Songs",
         "price": "9.00",
-        "priceCurrency": "USD"
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
       }
     ]
   }

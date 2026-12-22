@@ -182,7 +182,8 @@
         "offers": {
           "@type": "Offer",
           "price": "0",
-          "priceCurrency": "USD"
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
         },
         "description": "Browser-based audio converter for MP3, WAV, M4A, FLAC and OGG with bitrate and sample rate options and video audio extraction."
       },

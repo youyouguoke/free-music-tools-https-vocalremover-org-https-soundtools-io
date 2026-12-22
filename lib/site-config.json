@@ -2016,14 +2016,6 @@
     }
   ],
   "footerNote": "Music Tools is an independent site, not affiliated with vocalremover.org, LALAL.AI, 123apps or any label. Free tools run in your browser and upload nothing; cloud separations are the paid fast lane. Results are for files you have the right to process.",
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in",
-      "payment_platform"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-N061TD7X2P",
     "clarity": "zwaidij8fv",
@@ -2031,5 +2023,12 @@
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "freemusictools.net"
     }
+  },
+  "freeFirstLaunch": {
+    "reason": "accounts_missing",
+    "deferred": [
+      "google_sign_in",
+      "payment_platform"
+    ]
   }
 }

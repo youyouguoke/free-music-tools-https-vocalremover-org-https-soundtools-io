@@ -76,7 +76,8 @@
     "operatingSystem": "Any",
     "offers": {
       "price": "0",
-      "priceCurrency": "USD"
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock"
     },
     "description": "Change audio speed between 0.25x and 4x without changing pitch. Runs in the browser, files are never uploaded."
   }
