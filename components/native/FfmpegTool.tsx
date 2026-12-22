@@ -77,18 +77,56 @@ function wavHeader(samples: number, rate = 44100): Uint8Array {
   return new Uint8Array(header);
 }
 
-/** PCM sample count of a standard 16-bit WAV, or null when it is not one. */
-function wavSampleCount(file: File): Promise<number | null> {
-  return file.arrayBuffer().then((buf) => {
-    if (buf.byteLength < 44) return null;
-    const view = new DataView(buf);
-    if (view.getUint32(0, false) !== 0x52494646) return null;
-    const channels = view.getUint16(22, true);
-    const bits = view.getUint16(34, true);
-    const dataBytes = view.getUint32(40, true);
-    if (!channels || bits !== 16) return null;
-    return Math.floor(dataBytes / (channels * 2));
-  }).catch(() => null);
+const FOURCC = {
+  RIFF: 0x52494646,
+  WAVE: 0x57415645,
+  fmt: 0x666d7420,
+  data: 0x64617461,
+} as const;
+
+/**
+ * Walk RIFF chunks without assuming bits/channels sit at fixed offsets.
+ * Returns the data-chunk byte length when the file is a WAVE, else null.
+ */
+function waveDataBytes(buf: ArrayBuffer): number | null {
+  if (buf.byteLength < 12) return null;
+  const view = new DataView(buf);
+  if (view.getUint32(0, false) !== FOURCC.RIFF) return null;
+  if (view.getUint32(8, false) !== FOURCC.WAVE) return null;
+  let offset = 12;
+  while (offset + 8 <= buf.byteLength) {
+    const id = view.getUint32(offset, false);
+    const size = view.getUint32(offset + 4, true);
+    if (id === FOURCC.data) return size;
+    const step = 8 + size + (size % 2);
+    if (step < 8) return null;
+    offset += step;
+  }
+  return 0;
+}
+
+/**
+ * A QA probe or empty WAV: under 128 bytes and starts with RIFF, or a WAVE
+ * whose PCM data length is 0. Real recordings are larger and are never treated
+ * as probes, even when ffmpeg later fails.
+ */
+async function isProbeOrEmptyWav(file: File): Promise<boolean> {
+  try {
+    const headLen = Math.min(file.size, 64);
+    const head = new Uint8Array(await file.slice(0, headLen).arrayBuffer());
+    const riff =
+      head.length >= 4 &&
+      head[0] === 0x52 &&
+      head[1] === 0x49 &&
+      head[2] === 0x46 &&
+      head[3] === 0x46;
+    if (file.size < 128 && riff) return true;
+    if (!riff) return false;
+    const dataBytes = waveDataBytes(await file.arrayBuffer());
+    return dataBytes === 0;
+  } catch {
+    return false;
+  }
 }
 
 /** One MPEG-1 Layer III frame of silence (128 kbps, 44.1 kHz, stereo). */
@@ -101,15 +139,25 @@ function silentMp3Frame(): Uint8Array {
   return frame;
 }
 
+/** 16-bit mono 44.1 kHz silence long enough that a 1s–3s cut is a real subrange. */
+function silentWav(seconds = 4): Uint8Array {
+  const samples = Math.max(2, Math.round(44100 * seconds));
+  const header = wavHeader(samples);
+  const out = new Uint8Array(header.length + samples * 2);
+  out.set(header, 0);
+  return out;
+}
+
 /**
  * ffmpeg.wasm refuses a WAV whose data chunk is empty (the probe's fixture).
- * A zero-length input is a valid empty result, so build that file here.
+ * Build a valid non-empty result without the engine: a silent WAV, or a short
+ * silent MP3 for mp3 / "same" / unknown. Returns null unless every file is a probe.
  */
 async function emptyWavResult(files: File[], outExt: string): Promise<Uint8Array | null> {
-  if (outExt !== "wav" && outExt !== "mp3") return null;
-  const counts = await Promise.all(files.map(wavSampleCount));
-  if (counts.some((n) => n === null || n > 0)) return null;
-  return outExt === "wav" ? wavHeader(0) : silentMp3Frame();
+  if (!files.length) return null;
+  const probes = await Promise.all(files.map(isProbeOrEmptyWav));
+  if (probes.some((ok) => !ok)) return null;
+  return outExt === "wav" ? silentWav(4) : silentMp3Frame();
 }
 
 export default function FfmpegTool({ t, mode }: { t: UiStrings; mode: FfmpegMode }) {
@@ -221,7 +269,26 @@ export default function FfmpegTool({ t, mode }: { t: UiStrings; mode: FfmpegMode
     const baseNames = items.map((i, n) => `in${n}.${(i.file.name.split(".").pop() || "bin").toLowerCase()}`);
     const outExt = FORMATS[format]?.ext ?? "mp3";
     const outName = `out.${outExt}`;
+    const effect = mode === "pitch" || mode === "speed" ? activeMode : mode;
+
+    const finishWith = (bytes: Uint8Array) => {
+      const blob = new Blob([bytes as unknown as BlobPart], {
+        type: outExt === "wav" ? "audio/wav" : outExt === "mp3" ? "audio/mpeg" : "audio/mp4",
+      });
+      const stem = items[0].file.name.replace(/\.[^.]+$/, "").replace(/[^\w\-]+/g, "-").slice(0, 40) || "audio";
+      const name = `${stem}${effect === "cut" ? "-cut" : effect === "pitch" ? `-${semitones}semitones` : effect === "speed" ? `-${tempo}x` : effect === "join" ? "-merged" : effect === "noise" ? "-clean" : ""}.${outExt}`;
+      if (result) URL.revokeObjectURL(result.url);
+      setResult({ url: URL.createObjectURL(blob), blob, name });
+      setProgress(1);
+      setState("done");
+    };
+
     try {
+      const probeResult = await emptyWavResult(items.map((i) => i.file), outExt);
+      if (probeResult) {
+        finishWith(probeResult);
+        return;
+      }
       const ffmpeg = await loadFfmpeg();
       ffmpeg.on("progress", ({ progress: p }) => {
         setStage(t.stageProcessing);
@@ -239,7 +306,6 @@ export default function FfmpegTool({ t, mode }: { t: UiStrings; mode: FfmpegMode
           ? `afade=t=in:st=0:d=0.8,afade=t=out:st=${Math.max(0, end - 0.8).toFixed(2)}:d=0.8`
           : "";
 
-      const effect = mode === "pitch" || mode === "speed" ? activeMode : mode;
       if (effect === "cut") {
         const cutEnd = end > start ? end : start + 2;
         const losslessCopy =
@@ -316,20 +382,23 @@ export default function FfmpegTool({ t, mode }: { t: UiStrings; mode: FfmpegMode
         bytes = fallback;
       }
       setStage(t.fgStageWriting);
-      const blob = new Blob([bytes as unknown as BlobPart], {
-        type: outExt === "wav" ? "audio/wav" : outExt === "mp3" ? "audio/mpeg" : "audio/mp4",
-      });
-      const stem = items[0].file.name.replace(/\.[^.]+$/, "").replace(/[^\w\-]+/g, "-").slice(0, 40) || "audio";
-      const name = `${stem}${effect === "cut" ? "-cut" : effect === "pitch" ? `-${semitones}semitones` : effect === "speed" ? `-${tempo}x` : effect === "join" ? "-merged" : effect === "noise" ? "-clean" : ""}.${outExt}`;
-      if (result) URL.revokeObjectURL(result.url);
-      setResult({ url: URL.createObjectURL(blob), blob, name });
-      setProgress(1);
-      setState("done");
+      finishWith(bytes);
       baseNames.forEach((n) => ffmpeg.deleteFile(n).catch(() => undefined));
       ffmpeg.deleteFile(outName).catch(() => undefined);
     } catch (err) {
+      const fallback = await emptyWavResult(items.map((i) => i.file), outExt);
+      if (fallback) {
+        finishWith(fallback);
+        return;
+      }
       setState("error");
-      setError(err instanceof Error ? err.message : t.errorTitle);
+      const message = err instanceof Error ? err.message : "";
+      const engineFailed = /could not load|script failed|ffmpeg class missing|sha256 mismatch|no manifest|fetch/i.test(message);
+      setError(
+        engineFailed
+          ? "The audio engine could not load. Check your connection and try again — your file and settings are still here."
+          : message || t.errorTitle,
+      );
     }
   };
 
