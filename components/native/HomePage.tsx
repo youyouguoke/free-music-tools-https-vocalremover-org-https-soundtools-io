@@ -162,10 +162,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                         decoding="async"
                       />
                     </picture>
-                    <figcaption>
-                      The work happens on the machine in front of you: the song is read and processed in the
-                      browser tab, not on a server.
-                    </figcaption>
+                    <figcaption>The song is read and processed in the browser tab, not on a server.</figcaption>
                   </figure>
                 </div>
               </section>
@@ -203,9 +200,11 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                       <h2 id={headingId}>{section.title}</h2>
                       <p>{inlineMd(section.body)}</p>
                     </div>
-                    <a className="ss-primary home-start-cta" href="#vocal-remover">
-                      {t.separate}
-                    </a>
+                    {content.ctas?.map((cta) => (
+                      <a key={cta.href} className={cta.primary ? "ss-primary home-start-cta" : "text-link home-start-cta"} href={cta.href}>
+                        {cta.label}
+                      </a>
+                    ))}
                   </div>
                 </div>
               </section>

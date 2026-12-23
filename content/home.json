@@ -3,7 +3,9 @@
   "description": "Free music tools for the one song in front of you: split vocals, make a karaoke backing, change key or tempo, find the BPM and key. Browser-based, no sign-up, no upload.",
   "h1": "Free Music Tools Collection",
   "heroText": "Six free audio tools that run right here in your browser. Open the [vocal remover](#vocal-remover) to split a song into vocals and instrumental, or pick the task below — its tool is ready further down this page. Nothing to install, nothing to sign up for.",
-  "ctas": [],
+  "ctas": [
+    { "label": "Separate vocals", "href": "#vocal-remover", "primary": true }
+  ],
   "sections": [
     {
       "id": "tools",
@@ -86,36 +88,12 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "The same three steps on every tool page. No account appears at any point.",
-      "steps": [
-        {
-          "title": "Open a file",
-          "body": "Pick a song from your device, or press the sample button to try a tool on a public-domain clip."
-        },
-        {
-          "title": "The tool processes it",
-          "body": "The work happens inside your browser tab. Files are not uploaded to a server, so there is no upload wait."
-        },
-        {
-          "title": "Preview and download",
-          "body": "Listen to the result, then save it. Downloads carry no watermark and there is no export cap."
-        }
-      ]
+      "body": "The same three steps on every tool page: open a file from your device, let the tool process it inside your browser tab, then preview and download the result — no account, no watermark, no export cap."
     },
     {
       "id": "privacy",
       "title": "Your files stay yours",
-      "body": "Every tool here runs entirely in your browser: the file you open is read locally and never sent anywhere. The site adds no tracking cookies, and the ads that keep it free sit beside the task, never on top of it.",
-      "items": [
-        {
-          "title": "No sign-up",
-          "body": "No email, no password, no account of any kind."
-        },
-        {
-          "title": "No upload",
-          "body": "Audio is processed on your device, so nothing leaves it."
-        }
-      ]
+      "body": "Every tool here runs entirely in your browser: the file you open is read locally and never sent anywhere. What the site does and does not collect — cookies, ads, accounts — is set out in the [privacy policy](/privacy/)."
     },
     {
       "id": "start",
