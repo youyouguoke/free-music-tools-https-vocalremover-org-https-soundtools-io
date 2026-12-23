@@ -199,6 +199,32 @@ async function retainedStyle(request, response, env, ctx) {
 
 import { handleApi } from "./backend/api.mjs";
 
+// Routes the previous build published and this build retired, mapped to the
+// closest page the current build serves (an anchor when the same job moved
+// onto one of the home page's tool sections, else the home page itself).
+const RETIRED_ROUTES = {
+  "/vocal-remover": { pathname: "/", hash: "#vocal-remover" },
+  "/pitch-changer": { pathname: "/", hash: "#pitch-changer" },
+  "/speed-changer": { pathname: "/", hash: "#audio-speed-changer" },
+  "/audio-speed-changer": { pathname: "/", hash: "#audio-speed-changer" },
+  "/karaoke-maker": { pathname: "/", hash: "#karaoke-maker" },
+  "/bpm-finder": { pathname: "/", hash: "#bpm-finder" },
+  "/song-key-finder": { pathname: "/", hash: "#song-key-finder" },
+  "/mp3-cutter": { pathname: "/", hash: "" },
+  "/audio-converter": { pathname: "/", hash: "" },
+  "/audio-joiner": { pathname: "/", hash: "" },
+  "/extract-audio-from-video": { pathname: "/", hash: "" },
+  "/noise-remover": { pathname: "/", hash: "" },
+  "/how-to-make-a-ringtone": { pathname: "/", hash: "" },
+  "/pricing": { pathname: "/", hash: "" },
+  "/refund": { pathname: "/", hash: "" },
+};
+
+function retiredRouteTarget(pathname) {
+  const normalized = pathname.length > 1 && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
+  return Object.prototype.hasOwnProperty.call(RETIRED_ROUTES, normalized) ? RETIRED_ROUTES[normalized] : null;
+}
+
 export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
@@ -206,6 +232,20 @@ export default {
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
     const pathname = new URL(request.url).pathname;
+    // Routes the previous plan published that this plan retired: the pages no
+    // longer exist in the build, so each old address sends its visitor (and
+    // search engines) to the closest live page instead of a 404. GET and HEAD
+    // move with 301; any other method keeps its body with 308.
+    const retiredTarget = retiredRouteTarget(pathname);
+    if (retiredTarget) {
+      const url = new URL(request.url);
+      url.hash = retiredTarget.hash;
+      url.pathname = retiredTarget.pathname;
+      return new Response(null, {
+        status: httpsRedirectStatus(request.method),
+        headers: { Location: url.toString(), "Cache-Control": "public, max-age=86400" },
+      });
+    }
     if (pathname === "/api" || pathname.startsWith("/api/")) {
       return handleApi(request, env, ctx);
     }

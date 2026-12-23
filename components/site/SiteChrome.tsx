@@ -32,20 +32,20 @@ export function SiteHeader({
     <header className="site-header">
       <SiteEvents />
       <div className="ss-container site-header-inner">
-        <a className="brand" href="/" aria-label="Vocal Remover home">
+        <a className="brand" href="/" aria-label="Music Tools home">
           {config.brandLogo ? (
             <img className="brand-logo" src={config.brandLogo} alt="" width={26} height={26} />
           ) : (
           <svg width="26" height="26" viewBox="0 0 48 48" aria-hidden="true">
-            <rect x="4" y="18" width="8" height="12" rx="4" fill="#35C4A0" />
-            <rect x="18" y="6" width="8" height="36" rx="4" fill="#F5A83C" />
-            <rect x="32" y="14" width="8" height="20" rx="4" fill="#35C4A0" />
+            <rect x="4" y="18" width="8" height="12" rx="4" fill="var(--secondary)" />
+            <rect x="18" y="6" width="8" height="36" rx="4" fill="var(--accent)" />
+            <rect x="32" y="14" width="8" height="20" rx="4" fill="var(--secondary)" />
           </svg>
           )}
-          {config.brandName ?? "Vocal Remover"}
+          {config.brandName ?? "Music Tools"}
         </a>
         <nav className="site-nav" aria-label="Main">
-          {config.nav.filter((item) => item.href !== "/").map((item) => (
+          {config.nav.filter((item) => item.href !== pathname).map((item) => (
             <a key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined}>
               {item.label}
             </a>
@@ -90,11 +90,11 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
           <div className="footer-brand">
             <a className="brand" href="/" style={{ marginBottom: 12 }}>
               <svg width="24" height="24" viewBox="0 0 48 48" aria-hidden="true">
-                <rect x="4" y="18" width="8" height="12" rx="4" fill="#35C4A0" />
-                <rect x="18" y="6" width="8" height="36" rx="4" fill="#F5A83C" />
-                <rect x="32" y="14" width="8" height="20" rx="4" fill="#35C4A0" />
+                <rect x="4" y="18" width="8" height="12" rx="4" fill="var(--secondary)" />
+                <rect x="18" y="6" width="8" height="36" rx="4" fill="var(--accent)" />
+                <rect x="32" y="14" width="8" height="20" rx="4" fill="var(--secondary)" />
               </svg>
-              {config.brandName ?? "Vocal Remover"}
+              {config.brandName ?? "Music Tools"}
             </a>
             <p style={{ margin: "12px 0 0" }}>
               A collection of free music tools that run in your browser — the vocal remover is the first. No sign-up, nothing uploaded.

@@ -1,199 +1,247 @@
+// The tools collection — the plan's home page. The approved copy renders from
+// content/home.json in its section order; the six tools are live consoles on
+// this page (the vocal remover owns the first screen, the other five sit
+// under the task matrix). Chrome, styling and words this page writes itself
+// come from the site's design system and lib/ui-strings.
+
 import { inlineMd } from "@/lib/inline-md";
-import { uiStringsFor } from "@/lib/ui-strings";
+import { formatMessage, uiStringsFor } from "@/lib/ui-strings";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
-import VocalRemoverTool from "./VocalRemoverTool";
+import BpmFinderTool from "./BpmFinderTool";
+import KeyFinderTool from "./KeyFinderTool";
+import VocalRemoverTool, { KaraokeMakerTool } from "./SplitterTools";
+import { PitchChangerTool, SpeedChangerTool } from "./TempoTools";
+import type { ExamplePair } from "./ExampleStrip";
 import type { NativeRouteProps } from "./registry";
 
-/* Sections whose item lists read as cards, and the glyph each card opens with. */
-const CARD_SECTIONS: Record<string, "stop" | "go"> = { cannot: "stop", "open-a-tool": "go" };
+// The worked example under the remover: a public-domain recording of Maple
+// Leaf Rag, with the tool's own separation of it. Shown only while the tool
+// is idle — the result area never comes pre-filled.
+const EXAMPLE: ExamplePair = {
+  original: "/examples/original.wav",
+  instrumental: "/examples/instrumental.wav",
+  vocals: "/examples/vocals.wav",
+  title: "Maple Leaf Rag",
+  artist: "United States Air Force Band, Strolling Strings",
+  license: "public domain",
+  source:
+    "https://commons.wikimedia.org/wiki/File:Maple_Leaf_Rag_-_United_States_Air_Force_Band.ogg",
+};
 
-function FlowGlyph({ kind }: { kind: "stop" | "go" }) {
-  return kind === "stop" ? (
-    <svg viewBox="0 0 28 28" aria-hidden="true" focusable="false">
-      <circle cx="14" cy="14" r="13" fill="var(--bad-soft)" />
-      <path d="M9.5 9.5l9 9m0-9l-9 9" stroke="var(--bad)" strokeWidth="2.5" strokeLinecap="round" fill="none" />
-    </svg>
-  ) : (
-    <svg viewBox="0 0 28 28" aria-hidden="true" focusable="false">
-      <circle cx="14" cy="14" r="13" fill="var(--accent-soft)" />
-      <path d="M8 14h10m-4.5-5.5L19 14l-5.5 5.5" stroke="var(--accent)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-    </svg>
-  );
-}
+// Which console each task-matrix card opens, by the table's tool name.
+const CARD_TARGETS: Record<string, string> = {
+  "Vocal remover": "#vocal-remover",
+  "Karaoke maker": "#karaoke-maker",
+  "Pitch changer": "#pitch-changer",
+  "Song key finder": "#song-key-finder",
+  "BPM finder": "#bpm-finder",
+  "Audio speed changer": "#audio-speed-changer",
+};
 
-function PrivacyFlowFigure() {
-  return (
-    <figure className="flow-figure">
-      <svg viewBox="0 0 640 118" role="img" aria-label="Diagram: your file opens in your browser, the browser produces the result, you download it — no server sits between them">
-        <rect x="8" y="26" width="176" height="60" rx="10" fill="var(--surface-alt)" />
-        <text x="96" y="52" textAnchor="middle" fill="var(--text)" fontSize="16" fontWeight="700">Your file</text>
-        <text x="96" y="72" textAnchor="middle" fill="var(--text-muted)" fontSize="13">on your device</text>
-        <path d="M192 56h40m-9-8l9 8-9 8" stroke="var(--line)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-        <rect x="240" y="26" width="176" height="60" rx="10" fill="var(--accent-soft)" />
-        <text x="328" y="52" textAnchor="middle" fill="var(--text)" fontSize="16" fontWeight="700">Your browser</text>
-        <text x="328" y="72" textAnchor="middle" fill="var(--text-muted)" fontSize="13">does the work</text>
-        <path d="M424 56h40m-9-8l9 8-9 8" stroke="var(--line)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-        <rect x="472" y="26" width="160" height="60" rx="10" fill="var(--secondary-soft)" />
-        <text x="552" y="52" textAnchor="middle" fill="var(--text)" fontSize="16" fontWeight="700">Your download</text>
-        <text x="552" y="72" textAnchor="middle" fill="var(--text-muted)" fontSize="13">back to your device</text>
-        <text x="320" y="110" textAnchor="middle" fill="var(--text-muted)" fontSize="13.5">nothing is uploaded — no server touches the file</text>
-      </svg>
-      <figcaption>The whole run happens in the tab: file in, result out, device to device.</figcaption>
-    </figure>
-  );
-}
-
-function HowItWorksFlowFigure() {
-  return (
-    <figure className="flow-figure">
-      <svg viewBox="0 0 640 96" role="img" aria-label="Diagram: open a file, your browser processes it, you listen to the preview, you download the result">
-        {[
-          { x: 8, w: 140, label: "Open a file" },
-          { x: 172, w: 172, label: "Your browser works" },
-          { x: 368, w: 140, label: "Listen" },
-          { x: 532, w: 100, label: "Download" },
-        ].map((stop, i, stops) => (
-          <g key={stop.label}>
-            <rect x={stop.x} y="16" width={stop.w} height="52" rx="10" fill={i === 1 ? "var(--accent-soft)" : "var(--surface-alt)"} />
-            <text x={stop.x + stop.w / 2} y="47" textAnchor="middle" fill="var(--text)" fontSize="14.5" fontWeight="700">{stop.label}</text>
-            {i < stops.length - 1 ? (
-              <path
-                d={`M${stop.x + stop.w + 2} 42h${stops[i + 1].x - stop.x - stop.w - 14}m-8-7l8 7-8 7`}
-                stroke="var(--line)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" fill="none"
-              />
-            ) : null}
-          </g>
-        ))}
-        <text x="320" y="90" textAnchor="middle" fill="var(--text-muted)" fontSize="13.5">every step runs on this page — the file never leaves your device</text>
-      </svg>
-    </figure>
-  );
-}
+const DESK_ALT =
+  "A person wearing headphones works at a laptop in a dim room, an audio editing timeline on screen and a MIDI keyboard beside them.";
+const DESK_SIZES = "(min-width: 1060px) 440px, 92vw";
+const DESK_AVIF =
+  "/images/derived/how-it-works-desk.w480.avif 480w, /images/derived/how-it-works-desk.w960.avif 960w, /images/derived/how-it-works-desk.w1440.avif 1440w";
+const DESK_WEBP =
+  "/images/derived/how-it-works-desk.w480.webp 480w, /images/derived/how-it-works-desk.w960.webp 960w, /images/derived/how-it-works-desk.w1440.webp 1440w";
 
 export default function HomePage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
+  const faq: ReadonlyArray<{ question: string; answer: string }> = content.faq ?? [];
 
   return (
     <>
       <SiteHeader config={config} />
-      <main id="main">
-        <section className="tool-stage" id="remover" aria-labelledby="page-title">
-          <h1 id="page-title" className="stage-title">{content.h1}</h1>
-          <VocalRemoverTool
-            t={t}
-            example={{
-              original: "/examples/original.wav",
-              instrumental: "/examples/instrumental.wav",
-              vocals: "/examples/vocals.wav",
-              title: "Maple Leaf Rag",
-              artist: "United States Air Force Band, Strolling Strings",
-              license: "public domain",
-              source: "https://commons.wikimedia.org/wiki/File:Maple_Leaf_Rag_-_United_States_Air_Force_Band.ogg",
-            }}
-          />
-          <p className="stage-intro">{inlineMd(content.heroText)}</p>
+      <main id="main" className="page-main">
+        {/* The first screen: one compact line, the remover console, the intro
+            right under the tool — nothing else sits above the tool. */}
+        <section className="tool-stage" aria-labelledby="page-title">
+          <div className="ss-container">
+            <h1 id="page-title" className="stage-title">
+              {content.h1}
+            </h1>
+            <VocalRemoverTool t={t} example={EXAMPLE} />
+            <p className="stage-intro">{inlineMd(content.heroText)}</p>
+          </div>
         </section>
 
-        {content.sections.map((section) => (
-          <section className="page-section" id={section.id} key={section.id}>
-            <div className="section-inner">
-              <h2>{section.title}</h2>
-              {"steps" in section && section.steps ? (
-                <>
-                  <p className="section-lede">{inlineMd(section.body)}</p>
-                  <HowItWorksFlowFigure />
-                  <ol className="step-grid">
-                    {section.steps.map((step) => (
-                      <li key={step.title}>
-                        <h3>{step.title}</h3>
-                        <p>{inlineMd(step.body)}</p>
-                      </li>
-                    ))}
-                  </ol>
-                </>
-              ) : (
-                <>
-                  <p className="section-lede">{inlineMd(section.body)}</p>
-                  {section.id === "privacy" ? <PrivacyFlowFigure /> : null}
-                  {section.audios ? (
-                    <figure className="example-figure">
-                      {section.audios.map((audio) => (
-                        <div className="example-audio" key={audio.src}>
-                          <strong>{audio.label}</strong>
-                          <audio controls preload="none" src={audio.src} />
-                        </div>
-                      ))}
-                      {section.credit ? <figcaption>{inlineMd(section.credit)}</figcaption> : null}
-                    </figure>
+        {content.sections.map((section) => {
+          const table = "table" in section ? section.table : undefined;
+          const items = "items" in section ? section.items : undefined;
+          const steps = "steps" in section ? section.steps : undefined;
+          const headingId = `${section.id}-title`;
+
+          if (section.id === "tools") {
+            return (
+              <section className="page-section" id="tools" key={section.id} aria-labelledby={headingId}>
+                <div className="ss-container">
+                  <div className="tools-head">
+                    <h2 id={headingId}>{section.title}</h2>
+                    <p className="section-lede">{inlineMd(section.body)}</p>
+                    {table ? <p className="tool-matrix-caption">{table.caption}</p> : null}
+                  </div>
+                  {table ? (
+                    <div className="tool-matrix">
+                      {table.rows.map((row) => {
+                        const [name, gives, price, runs] = row.cells;
+                        return (
+                          <a className="tool-card" key={name} href={CARD_TARGETS[name] ?? "#tools"}>
+                            <span className="tool-card-ticks" aria-hidden="true">
+                              {Array.from({ length: 6 }, (_, i) => (
+                                <span key={i} className={i < 2 ? "lit" : undefined} />
+                              ))}
+                            </span>
+                            <h3 className="tool-card-name">{name}</h3>
+                            <span className="tool-card-gives">{gives}</span>
+                            <span className="tool-card-meta">
+                              {price} · {runs}
+                            </span>
+                            <span className="tool-card-open">{formatMessage(t.openTool, { tool: name })}</span>
+                          </a>
+                        );
+                      })}
+                    </div>
                   ) : null}
-                  {section.items ? (
-                    <ul className={section.id in CARD_SECTIONS ? "flow-grid" : "points-list"}>
-                      {section.items.map((item) => (
+                  {items ? (
+                    <ul className="tool-paths">
+                      {items.map((item) => (
                         <li key={item.title}>
-                          {section.id in CARD_SECTIONS ? <FlowGlyph kind={CARD_SECTIONS[section.id]} /> : null}
-                          <h3>{item.title}</h3>
-                          <p>{inlineMd(item.body)}</p>
+                          <strong>{item.title}</strong> — {inlineMd(item.body)}
                         </li>
                       ))}
                     </ul>
                   ) : null}
-                  {section.table ? (
-                    <div className="ss-scroll">
-                      <table className="data-table">
-                        {section.table.caption ? <caption>{section.table.caption}</caption> : null}
-                        <thead>
-                          <tr>
-                            {section.table.columns.map((col) => (
-                              <th key={col} scope="col">{col}</th>
-                            ))}
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {section.table.rows.map((row) => (
-                            <tr key={row.cells.join("|")}>
-                              {row.cells.map((cell, i) => (
-                                <td key={i}>{inlineMd(cell)}</td>
-                              ))}
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
+                  {/* The rest of the collection runs live on this page, under the matrix. */}
+                  <div className="tool-bench">
+                    <KaraokeMakerTool t={t} />
+                    <div className="tool-bench-pair">
+                      <PitchChangerTool t={t} />
+                      <SpeedChangerTool t={t} />
                     </div>
-                  ) : null}
-                  <div className="cta-row">
-                    {content.ctas.map((cta) =>
-                      cta.primary ? (
-                        <a className="btn btn-primary" key={cta.href} href={cta.href}>{cta.label}</a>
-                      ) : (
-                        <a className="btn btn-ghost" key={cta.href} href={cta.href}>{cta.label}</a>
-                      ),
-                    )}
+                    <div className="tool-bench-pair">
+                      <BpmFinderTool t={t} />
+                      <KeyFinderTool t={t} />
+                    </div>
                   </div>
-                </>
-              )}
-            </div>
-          </section>
-        ))}
+                </div>
+              </section>
+            );
+          }
 
-        <section className="page-section" id="faq">
-          <div className="section-inner">
-            <h2>Frequently asked questions</h2>
-            <div className="faq-list">
-              {(content.faq ?? []).map((item) => (
-                <details key={item.question}>
-                  <summary>{item.question}</summary>
-                  <p>{inlineMd(item.answer)}</p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
+          if (section.id === "how-it-works") {
+            return (
+              <section className="page-section" id="how-it-works" key={section.id} aria-labelledby={headingId}>
+                <div className="ss-container how-grid">
+                  <div>
+                    <h2 id={headingId}>{section.title}</h2>
+                    <p className="section-lede">{inlineMd(section.body)}</p>
+                    {steps ? (
+                      <ol className="how-steps">
+                        {steps.map((step) => (
+                          <li key={step.title}>
+                            <h3>{step.title}</h3>
+                            <p>{inlineMd(step.body)}</p>
+                          </li>
+                        ))}
+                      </ol>
+                    ) : null}
+                  </div>
+                  <figure className="how-figure">
+                    <picture>
+                      <source type="image/avif" srcSet={DESK_AVIF} sizes={DESK_SIZES} />
+                      <source type="image/webp" srcSet={DESK_WEBP} sizes={DESK_SIZES} />
+                      <img
+                        src="/images/how-it-works-desk.png"
+                        srcSet={DESK_WEBP}
+                        sizes={DESK_SIZES}
+                        alt={DESK_ALT}
+                        width={1880}
+                        height={1253}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
+                    <figcaption>
+                      The work happens on the machine in front of you: the song is read and processed in the
+                      browser tab, not on a server.
+                    </figcaption>
+                  </figure>
+                </div>
+              </section>
+            );
+          }
 
-        <section className="page-section closing-band" id="start">
-          <div className="section-inner">
-            <p className="section-lede">Open a song and hear the vocals and the backing on their own.</p>
-            <div className="cta-row">
-              <a className="btn btn-primary" href="#remover">{t.separateNotReady}</a>
+          if (section.id === "privacy") {
+            return (
+              <section className="page-section" id="privacy" key={section.id} aria-labelledby={headingId}>
+                <div className="ss-container">
+                  <div className="section-inner">
+                    <h2 id={headingId}>{section.title}</h2>
+                    <p className="section-lede">{inlineMd(section.body)}</p>
+                    {items ? (
+                      <ul className="points-list">
+                        {items.map((item) => (
+                          <li key={item.title}>
+                            <strong>{item.title}</strong> {inlineMd(item.body)}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
+                  </div>
+                </div>
+              </section>
+            );
+          }
+
+          if (section.id === "start") {
+            return (
+              <section className="page-section home-start" id="start" key={section.id} aria-labelledby={headingId}>
+                <div className="ss-container">
+                  <div className="home-start-inner">
+                    <div>
+                      <h2 id={headingId}>{section.title}</h2>
+                      <p>{inlineMd(section.body)}</p>
+                    </div>
+                    <a className="ss-primary home-start-cta" href="#vocal-remover">
+                      {t.separate}
+                    </a>
+                  </div>
+                </div>
+              </section>
+            );
+          }
+
+          // Any future section renders as quiet prose, after the drawn ones.
+          return (
+            <section className="page-section" id={section.id} key={section.id} aria-labelledby={headingId}>
+              <div className="ss-container">
+                <div className="section-inner">
+                  <h2 id={headingId}>{section.title}</h2>
+                  <p className="section-lede">{inlineMd(section.body)}</p>
+                </div>
+              </div>
+            </section>
+          );
+        })}
+
+        <section className="page-section" id="faq" aria-labelledby="faq-title">
+          <div className="ss-container">
+            <div className="section-inner">
+              <h2 id="faq-title">{t.faqTitle}</h2>
+              <div className="faq-list">
+                {faq.map((item) => (
+                  <details key={item.question}>
+                    <summary>{item.question}</summary>
+                    <p>{inlineMd(item.answer)}</p>
+                  </details>
+                ))}
+              </div>
+              <p className="home-end">
+                <a className="text-link" href="#vocal-remover">
+                  {t.endAction}
+                </a>
+              </p>
             </div>
           </div>
         </section>

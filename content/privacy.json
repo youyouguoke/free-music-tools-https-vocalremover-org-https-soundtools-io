@@ -1,29 +1,40 @@
 {
-  "title": "Privacy – Music Tools",
-  "description": "How Music Tools handles your data: audio files are processed in your browser and never uploaded, no account is required, and no analytics profile of you is built.",
-  "h1": "Privacy",
-  "heroText": "Music Tools is built so that your audio stays with you.",
+  "title": "Privacy Policy — Music Tools",
+  "description": "Privacy Policy for Music Tools: data practices, commitments, and how to reach the operator.",
+  "h1": "Privacy Policy",
+  "heroText": "This page states the privacy policy for Music Tools. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "files",
-      "title": "Your files",
-      "body": "Every tool on this site processes the file you pick inside your browser. Your audio is never uploaded to a server, never stored, and disappears when you close the tab."
+      "id": "data-categories",
+      "title": "Data Categories",
+      "body": "This site processes the following categories of data: What a visitor gives the tool (files, text, settings) (source: the visitor; purpose: to do the job the visitor asked for; retention: only for the request; not kept after it unless the visitor saves it; processor: the visitor's own browser; legal basis: contract). No personal data beyond what is listed here is collected. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "data",
-      "title": "Everything else",
-      "body": "The site asks for no account and collects no name or email. If you write through the form on the contact page, your message is kept only long enough to answer it. Questions about privacy go through that same form."
+      "id": "processors",
+      "title": "Processors",
+      "body": "Who processes this data: the visitor's own browser handles What a visitor gives the tool (files, text, settings). No other party receives it."
+    },
+    {
+      "id": "retention",
+      "title": "Retention",
+      "body": "How long each kind of data is kept: What a visitor gives the tool (files, text, settings): only for the request; not kept after it unless the visitor saves it. When that period ends, the data is deleted."
+    },
+    {
+      "id": "rights-contact",
+      "title": "Rights/Contact",
+      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Privacy",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Music Tools",
-      "url": "https://freemusictools.net/"
-    }
+    "name": "Privacy Policy",
+    "dateModified": "2026-12-23"
   }
 }

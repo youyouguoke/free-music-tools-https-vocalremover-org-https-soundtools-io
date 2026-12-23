@@ -1,15 +1,9 @@
 {
   "title": "Music Tools Collection – Free Online Audio Tools",
-  "description": "Free music tools for the one song in front of you: split vocals, change key or tempo, cut clips, find BPM. Browser-based, no sign-up, no upload.",
+  "description": "Free music tools for the one song in front of you: split vocals, make a karaoke backing, change key or tempo, find the BPM and key. Browser-based, no sign-up, no upload.",
   "h1": "Free Music Tools Collection",
-  "heroText": "Eight free audio tools that run right here in your browser. Open the [vocal remover](/vocal-remover/) to split a song into vocals and instrumental, or pick the task below and the tool is ready on its own page. Nothing to install, nothing to sign up for.",
-  "ctas": [
-    {
-      "label": "Split a song now",
-      "href": "/vocal-remover/",
-      "primary": true
-    }
-  ],
+  "heroText": "Six free audio tools that run right here in your browser. Open the [vocal remover](#vocal-remover) to split a song into vocals and instrumental, or pick the task below — its tool is ready further down this page. Nothing to install, nothing to sign up for.",
+  "ctas": [],
   "sections": [
     {
       "id": "tools",
@@ -18,15 +12,15 @@
       "items": [
         {
           "title": "Split vocals first",
-          "body": "Most visitors start with the [vocal remover](/vocal-remover/): drop in a song, get a clean pair of tracks, download both."
+          "body": "Most visitors start with the [vocal remover](#vocal-remover): drop in a song, get a clean pair of tracks, download both."
         },
         {
           "title": "Then move the tempo",
-          "body": "Dancers and fitness coaches take the [audio speed changer](/audio-speed-changer/) to match a track to their routine."
+          "body": "Dancers and fitness coaches take the [audio speed changer](#audio-speed-changer) to match a track to their routine."
         },
         {
           "title": "Or set the key",
-          "body": "Singers use the pitch changer to move a song into their range, after the song key finder tells them where they stand."
+          "body": "Singers use the [pitch changer](#pitch-changer) to move a song into their range, after the [song key finder](#song-key-finder) tells them where they stand."
         }
       ],
       "table": {
@@ -80,24 +74,8 @@
           },
           {
             "cells": [
-              "MP3 cutter",
-              "Cuts a chosen clip out of a longer file",
-              "Free",
-              "In your browser"
-            ]
-          },
-          {
-            "cells": [
               "Audio speed changer",
               "Speeds a track up or slows it down",
-              "Free",
-              "In your browser"
-            ]
-          },
-          {
-            "cells": [
-              "Audio invert",
-              "Flips the polarity of a track for phase work",
               "Free",
               "In your browser"
             ]

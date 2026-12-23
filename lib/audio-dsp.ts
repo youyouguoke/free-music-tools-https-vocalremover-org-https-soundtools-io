@@ -1,0 +1,487 @@
+// Shared digital-audio work for the home page's browser tools: decode the
+// visitor's file, write a WAV, time-stretch (WSOLA, keeps pitch), pitch-shift
+// (keeps tempo), count BPM from an onset envelope, and read a musical key
+// from a chromagram. Everything runs on the visitor's device; nothing here
+// talks to a server. Long jobs yield to the event loop and report progress,
+// so the tool can keep its bar moving and the page responsive.
+
+export type Progress = (percent: number) => void;
+
+const tick = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 0));
+
+/** A file this size and under is comfortable to decode in the tab (~10x in PCM). */
+export const MAX_SOURCE_BYTES = 160 * 1024 * 1024;
+/** Audio longer than this is an outlier job for an in-browser tool. */
+export const MAX_DURATION_SECONDS = 30 * 60;
+
+export async function decodeAudioFile(file: File): Promise<AudioBuffer> {
+  const AudioCtor =
+    window.AudioContext ??
+    (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+  if (!AudioCtor) throw new Error("no-audio-context");
+  const ctx = new AudioCtor();
+  try {
+    const data = await file.arrayBuffer();
+    return await ctx.decodeAudioData(data);
+  } finally {
+    void ctx.close();
+  }
+}
+
+/** 16-bit PCM WAV from float channels (clamped, interleaved). */
+export function encodeWav(channels: Float32Array[], sampleRate: number): Blob {
+  const numCh = channels.length;
+  const frames = channels[0]?.length ?? 0;
+  const blockAlign = numCh * 2;
+  const dataSize = frames * blockAlign;
+  const buffer = new ArrayBuffer(44 + dataSize);
+  const view = new DataView(buffer);
+  const writeStr = (offset: number, s: string) => {
+    for (let i = 0; i < s.length; i++) view.setUint8(offset + i, s.charCodeAt(i));
+  };
+  writeStr(0, "RIFF");
+  view.setUint32(4, 36 + dataSize, true);
+  writeStr(8, "WAVE");
+  writeStr(12, "fmt ");
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true); // PCM
+  view.setUint16(22, numCh, true);
+  view.setUint32(24, sampleRate, true);
+  view.setUint32(28, sampleRate * blockAlign, true);
+  view.setUint16(32, blockAlign, true);
+  view.setUint16(34, 16, true);
+  writeStr(36, "data");
+  view.setUint32(40, dataSize, true);
+  let offset = 44;
+  for (let i = 0; i < frames; i++) {
+    for (let c = 0; c < numCh; c++) {
+      const s = Math.max(-1, Math.min(1, channels[c][i]));
+      view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+      offset += 2;
+    }
+  }
+  return new Blob([buffer], { type: "audio/wav" });
+}
+
+/** Mono mixdown of float channels. */
+export function monoMix(channels: Float32Array[]): Float32Array {
+  const n = channels[0].length;
+  const out = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    let s = 0;
+    for (let c = 0; c < channels.length; c++) s += channels[c][i];
+    out[i] = s / channels.length;
+  }
+  return out;
+}
+
+/** Downsampled |peak| envelope for a waveform strip, normalised to 0..1. */
+export function peaksFrom(channels: Float32Array[], count = 112): number[] {
+  const n = channels[0].length;
+  const step = Math.max(1, Math.floor(n / count));
+  const peaks: number[] = [];
+  let max = 1e-6;
+  for (let b = 0; b < count; b++) {
+    const start = b * step;
+    let peak = 0;
+    for (let i = start; i < Math.min(n, start + step); i++) {
+      let s = 0;
+      for (let c = 0; c < channels.length; c++) s += channels[c][i];
+      s = Math.abs(s / channels.length);
+      if (s > peak) peak = s;
+    }
+    peaks.push(peak);
+    if (peak > max) max = peak;
+  }
+  return peaks.map((p) => p / max);
+}
+
+/**
+ * WSOLA time-stretch. `speed` is the playback speed ratio (1.25 = 25% faster):
+ * pitch is kept, duration divides by speed. Overlap-add with a Hann grain and
+ * a small correlation search that locks grains to the material's own peaks.
+ */
+export async function timeStretch(
+  channels: Float32Array[],
+  sampleRate: number,
+  speed: number,
+  onProgress?: Progress,
+): Promise<{ channels: Float32Array[]; sampleRate: number }> {
+  const s = Math.max(0.25, Math.min(4, speed));
+  const inLen = channels[0].length;
+  const outLen = Math.max(GRAIN, Math.ceil(inLen / s));
+  const out: Float32Array[] = channels.map(() => new Float32Array(outLen + GRAIN));
+  const mid = monoMix(channels);
+  const window = new Float32Array(GRAIN);
+  for (let i = 0; i < GRAIN; i++) window[i] = 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / GRAIN);
+  let aPos = 0;
+  const grains = Math.max(1, Math.floor((outLen - GRAIN) / HOP));
+  for (let g = 0; g < grains; g++) {
+    const p = g * HOP;
+    const base = Math.round(aPos);
+    let delta = 0;
+    if (g > 0) {
+      let bestScore = -Infinity;
+      for (let d = -SEARCH; d <= SEARCH; d += SEARCH_STEP) {
+        const start = base + d;
+        if (start < 0 || start + HOP >= inLen) continue;
+        let score = 0;
+        for (let i = 0; i < HOP; i++) score += mid[start + i] * out[0][p + i];
+        if (score > bestScore) {
+          bestScore = score;
+          delta = d;
+        }
+      }
+    }
+    const start = Math.max(0, Math.min(inLen - 1, base + delta));
+    for (let c = 0; c < channels.length; c++) {
+      const src = channels[c];
+      const dst = out[c];
+      for (let i = 0; i < GRAIN; i++) {
+        const idx = start + i;
+        dst[p + i] += (idx < inLen ? src[idx] : 0) * window[i];
+      }
+    }
+    aPos += HOP * s;
+    if ((g & 255) === 0) {
+      onProgress?.((p / outLen) * 90);
+      await tick();
+    }
+  }
+  onProgress?.(100);
+  return { channels: out.map((ch) => ch.subarray(0, outLen)) as Float32Array[], sampleRate };
+}
+
+const GRAIN = 4096;
+const HOP = 512;
+const SEARCH = 128;
+const SEARCH_STEP = 32;
+
+/** Linear resampling. `factor` is the playback-rate multiplier (>1 = shorter, higher). */
+export function resample(
+  channels: Float32Array[],
+  sampleRate: number,
+  factor: number,
+): { channels: Float32Array[]; sampleRate: number } {
+  const inLen = channels[0].length;
+  const outLen = Math.max(1, Math.floor(inLen / factor));
+  const out = channels.map((src) => {
+    const dst = new Float32Array(outLen);
+    for (let i = 0; i < outLen; i++) {
+      const pos = i * factor;
+      const i0 = Math.floor(pos);
+      const frac = pos - i0;
+      const a = i0 < inLen ? src[i0] : 0;
+      const b = i0 + 1 < inLen ? src[i0 + 1] : a;
+      dst[i] = a + (b - a) * frac;
+    }
+    return dst;
+  });
+  return { channels: out, sampleRate };
+}
+
+/** Pitch shift in semitones with the tempo left alone: stretch, then resample. */
+export async function pitchShift(
+  channels: Float32Array[],
+  sampleRate: number,
+  semitones: number,
+  onProgress?: Progress,
+): Promise<{ channels: Float32Array[]; sampleRate: number }> {
+  const ratio = Math.pow(2, semitones / 12);
+  const stretched = await timeStretch(channels, sampleRate, 1 / ratio, (p) =>
+    onProgress?.(p * 0.8),
+  );
+  return resample(stretched.channels, sampleRate, ratio);
+}
+
+/** Speed change as a percentage of the original, pitch kept: WSOLA alone. */
+export async function changeSpeed(
+  channels: Float32Array[],
+  sampleRate: number,
+  tempoPercent: number,
+  onProgress?: Progress,
+): Promise<{ channels: Float32Array[]; sampleRate: number }> {
+  return timeStretch(channels, sampleRate, tempoPercent / 100, onProgress);
+}
+
+export interface BpmResult {
+  bpm: number;
+  /** Seconds into the file where the counted beat grid starts. */
+  beatOffset: number;
+  confidence: number;
+  /** Seconds positions of the first beats of the grid. */
+  gridSeconds: number[];
+}
+
+/**
+ * BPM from an onset envelope: a low band (kick and bass) plus the full mix,
+ * rectified frame-to-frame rises, then an autocorrelation over 55–200 BPM with
+ * a half/double check and a beat-phase fit for the grid.
+ */
+export async function detectBpm(
+  channels: Float32Array[],
+  sampleRate: number,
+  onProgress?: Progress,
+): Promise<BpmResult> {
+  const mono = monoMix(channels);
+  const HOPF = 512;
+  const frames = Math.max(2, Math.floor(mono.length / HOPF));
+  const lpCoef = Math.exp((-2 * Math.PI * 150) / sampleRate);
+  let lp = 0;
+  const rmsLow = new Float32Array(frames);
+  const rmsFull = new Float32Array(frames);
+  for (let f = 0; f < frames; f++) {
+    let sl = 0;
+    let sf = 0;
+    const base = f * HOPF;
+    for (let i = 0; i < HOPF; i++) {
+      const x = mono[base + i];
+      lp += lpCoef * (x - lp);
+      sl += lp * lp;
+      sf += x * x;
+    }
+    rmsLow[f] = Math.sqrt(sl / HOPF);
+    rmsFull[f] = Math.sqrt(sf / HOPF);
+    if ((f & 4095) === 0) {
+      onProgress?.((f / frames) * 55);
+      await tick();
+    }
+  }
+  const env = new Float32Array(frames);
+  let mean = 0;
+  for (let f = 1; f < frames; f++) {
+    const dLow = Math.max(0, rmsLow[f] - rmsLow[f - 1]);
+    const dFull = Math.max(0, rmsFull[f] - rmsFull[f - 1]);
+    env[f] = dLow + 0.5 * dFull;
+    mean += env[f];
+  }
+  mean = mean / Math.max(1, frames - 1);
+  if (!(mean > 1e-7)) throw new Error("no-beat");
+  const fps = sampleRate / HOPF;
+
+  const scoreAt = (bpm: number): number => {
+    const lagF = (60 / bpm) * fps;
+    const li = Math.floor(lagF);
+    const frac = lagF - li;
+    if (li + 1 >= frames) return 0;
+    let s = 0;
+    let n = 0;
+    for (let f = 0; f + li + 1 < frames; f++) {
+      s += env[f] * (env[f + li] * (1 - frac) + env[f + li + 1] * frac);
+      n++;
+    }
+    return n ? s / n : 0;
+  };
+
+  let raw = { bpm: 120, score: -Infinity };
+  let scoreSum = 0;
+  let scoreCount = 0;
+  for (let bpm = 55; bpm <= 200.01; bpm += 0.5) {
+    const score = scoreAt(bpm);
+    if (score > raw.score) raw = { bpm, score };
+    scoreSum += score;
+    scoreCount += 1;
+    if (Math.round(bpm * 2) % 32 === 0) await tick();
+  }
+  onProgress?.(75);
+  const candidates = [raw.bpm / 2, raw.bpm, raw.bpm * 2].filter((b) => b >= 55 && b <= 200);
+  let best = raw;
+  for (const bpm of candidates) {
+    const weight = bpm >= 80 && bpm <= 165 ? 1 : 0.9;
+    const score = scoreAt(bpm) * weight;
+    if (score > best.score) best = { bpm, score };
+  }
+  onProgress?.(85);
+  // Fine pass: the half-BPM grid can sit a hair off a steady machine tempo.
+  let fine = best;
+  for (let d = -0.75; d <= 0.7501; d += 0.05) {
+    const bpm = best.bpm + d;
+    if (bpm < 55 || bpm > 200) continue;
+    const weight = bpm >= 80 && bpm <= 165 ? 1 : 0.9;
+    const score = scoreAt(bpm) * weight;
+    if (score > fine.score) fine = { bpm, score };
+  }
+  best = fine;
+
+  // Beat phase: pick the grid offset whose beats land on the strongest frames.
+  const lagF = Math.max(1, Math.round((60 / best.bpm) * fps));
+  let bestPhase = 0;
+  let bestSum = -Infinity;
+  for (let ph = 0; ph < lagF; ph++) {
+    let s = 0;
+    for (let k = ph; k < frames; k += lagF) s += env[k];
+    if (s > bestSum) {
+      bestSum = s;
+      bestPhase = ph;
+    }
+  }
+  const beatSec = 60 / best.bpm;
+  const start = bestPhase / fps;
+  const gridSeconds = Array.from({ length: 32 }, (_, i) => start + i * beatSec);
+  onProgress?.(100);
+  // Confidence as a peak-to-mean ratio over the scan, mapped to 0..1: a
+  // steady grid peaks well above the average lag, noise does not.
+  const meanScore = scoreSum / Math.max(1, scoreCount);
+  const conf = Math.max(0, Math.min(1, (best.score / Math.max(1e-12, meanScore) - 1) / 4));
+  return { bpm: best.bpm, beatOffset: start, confidence: conf, gridSeconds };
+}
+
+const PC_NAMES = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"];
+const MAJOR_CAMELOT = ["8B", "9B", "10B", "11B", "12B", "1B", "2B", "3B", "4B", "5B", "6B", "7B"];
+const MINOR_CAMELOT = ["5A", "12A", "7A", "2A", "9A", "4A", "11A", "6A", "1A", "10A", "3A", "8A"];
+// Krumhansl–Schmuckler profiles, C major / C minor.
+const KS_MAJOR = [6.35, 2.23, 3.48, 2.33, 4.38, 4.09, 2.52, 5.19, 2.39, 3.66, 2.29, 2.88];
+const KS_MINOR = [6.33, 2.68, 3.52, 5.38, 2.6, 3.53, 2.54, 4.75, 3.98, 2.69, 3.34, 3.17];
+
+export interface KeyResult {
+  keyName: string;
+  mode: "major" | "minor";
+  label: string;
+  camelot: string;
+  confidence: number;
+  /** Note energy per pitch class, C first, normalised to 1. */
+  chroma: number[];
+}
+
+interface FftTable {
+  rev: Uint32Array;
+  cos: Float32Array;
+  sin: Float32Array;
+}
+
+const fftTables = new Map<number, FftTable>();
+
+function fftTable(n: number): FftTable {
+  const cached = fftTables.get(n);
+  if (cached) return cached;
+  const rev = new Uint32Array(n);
+  for (let i = 1, j = 0; i < n; i++) {
+    let bit = n >> 1;
+    for (; j & bit; bit >>= 1) j ^= bit;
+    j ^= bit;
+    rev[i] = j;
+  }
+  const cos = new Float32Array(n / 2);
+  const sin = new Float32Array(n / 2);
+  for (let k = 0; k < n / 2; k++) {
+    cos[k] = Math.cos((-2 * Math.PI * k) / n);
+    sin[k] = Math.sin((-2 * Math.PI * k) / n);
+  }
+  const table = { rev, cos, sin };
+  fftTables.set(n, table);
+  return table;
+}
+
+function fft(re: Float32Array, im: Float32Array): void {
+  const n = re.length;
+  const { rev, cos, sin } = fftTable(n);
+  for (let i = 0; i < n; i++) {
+    const j = rev[i];
+    if (i < j) {
+      const tr = re[i];
+      re[i] = re[j];
+      re[j] = tr;
+      const ti = im[i];
+      im[i] = im[j];
+      im[j] = ti;
+    }
+  }
+  for (let len = 2; len <= n; len <<= 1) {
+    const half = len >> 1;
+    const step = n / len;
+    for (let i = 0; i < n; i += len) {
+      for (let k = 0; k < half; k++) {
+        const tw = k * step;
+        const wr = cos[tw];
+        const wi = sin[tw];
+        const xr = re[i + k + half];
+        const xi = im[i + k + half];
+        const vr = xr * wr - xi * wi;
+        const vi = xr * wi + xi * wr;
+        re[i + k] += vr;
+        im[i + k] += vi;
+        re[i + k + half] = re[i + k] - 2 * vr;
+        im[i + k + half] = im[i + k] - 2 * vi;
+      }
+    }
+  }
+}
+
+/**
+ * Musical key from a chromagram: 4096-point FFT frames, energy mapped to the
+ * twelve pitch classes over 60–2000 Hz, then a Krumhansl–Schmuckler
+ * correlation against the major and minor profiles for every rotation.
+ */
+export async function detectKey(
+  channels: Float32Array[],
+  sampleRate: number,
+  onProgress?: Progress,
+): Promise<KeyResult> {
+  const mono = monoMix(channels);
+  const N = 4096;
+  const frames = Math.max(1, Math.floor(mono.length / N));
+  const hann = new Float32Array(N);
+  for (let i = 0; i < N; i++) hann[i] = 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / N);
+  const chroma = new Float64Array(12);
+  const re = new Float32Array(N);
+  const im = new Float32Array(N);
+  const binHz = sampleRate / N;
+  const minBin = Math.max(1, Math.ceil(60 / binHz));
+  const maxBin = Math.min(N / 2 - 1, Math.floor(2000 / binHz));
+  for (let f = 0; f < frames; f++) {
+    const base = f * N;
+    for (let i = 0; i < N; i++) {
+      re[i] = (base + i < mono.length ? mono[base + i] : 0) * hann[i];
+      im[i] = 0;
+    }
+    fft(re, im);
+    for (let b = minBin; b <= maxBin; b++) {
+      const mag = Math.sqrt(re[b] * re[b] + im[b] * im[b]);
+      if (mag <= 0) continue;
+      const hz = b * binHz;
+      const midi = 69 + 12 * Math.log2(hz / 440);
+      const pc = ((Math.round(midi) % 12) + 12) % 12;
+      chroma[pc] += mag;
+    }
+    if ((f & 255) === 0) {
+      onProgress?.((f / frames) * 85);
+      await tick();
+    }
+  }
+  let maxC = 1e-12;
+  for (let i = 0; i < 12; i++) if (chroma[i] > maxC) maxC = chroma[i];
+  const chromaN = Array.from(chroma, (v) => v / maxC);
+  const corr = (series: number[], profile: number[]): number => {
+    const ms = series.reduce((a, b) => a + b, 0) / 12;
+    const mp = profile.reduce((a, b) => a + b, 0) / 12;
+    let num = 0;
+    let ds = 0;
+    let dp = 0;
+    for (let i = 0; i < 12; i++) {
+      num += (series[i] - ms) * (profile[i] - mp);
+      ds += (series[i] - ms) ** 2;
+      dp += (profile[i] - mp) ** 2;
+    }
+    return num / Math.sqrt(ds * dp || 1e-12);
+  };
+  let best = { pc: 0, mode: "major" as "major" | "minor", r: -2 };
+  for (let pc = 0; pc < 12; pc++) {
+    const rotated = Array.from({ length: 12 }, (_, i) => chromaN[(i + pc) % 12]);
+    const rm = corr(rotated, KS_MAJOR);
+    const rin = corr(rotated, KS_MINOR);
+    if (rm > best.r) best = { pc, mode: "major", r: rm };
+    if (rin > best.r) best = { pc, mode: "minor", r: rin };
+    if (pc % 4 === 3) await tick();
+  }
+  onProgress?.(100);
+  const keyName = PC_NAMES[best.pc];
+  const label = `${keyName} ${best.mode}`;
+  const camelot = best.mode === "major" ? MAJOR_CAMELOT[best.pc] : MINOR_CAMELOT[best.pc];
+  return { keyName, mode: best.mode, label, camelot, confidence: Math.max(0, best.r), chroma: chromaN };
+}
+
+export function fmtDuration(seconds: number): string {
+  const s = Math.max(0, Math.round(seconds));
+  const m = Math.floor(s / 60);
+  return `${m}:${String(s % 60).padStart(2, "0")}`;
+}
