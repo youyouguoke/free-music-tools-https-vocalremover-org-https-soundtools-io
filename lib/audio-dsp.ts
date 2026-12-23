@@ -442,8 +442,10 @@ function fft(re: Float32Array, im: Float32Array): void {
 
 /**
  * Musical key from a chromagram: 4096-point FFT frames, energy mapped to the
- * twelve pitch classes over 60–2000 Hz, then a Krumhansl–Schmuckler
- * correlation against the major and minor profiles for every rotation.
+ * twelve pitch classes over two bands — 60–2000 Hz for the mode (timbre and
+ * melody sit here) and 60–400 Hz for the tonic (chord roots live here) — each
+ * Krumhansl–Schmuckler-correlated against the major and minor profiles for
+ * every rotation and summed, full band weighted 1.0 and bass band 0.6.
  */
 export async function detectKey(
   channels: Float32Array[],
@@ -456,11 +458,13 @@ export async function detectKey(
   const hann = new Float32Array(N);
   for (let i = 0; i < N; i++) hann[i] = 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / N);
   const chroma = new Float64Array(12);
+  const bassChroma = new Float64Array(12);
   const re = new Float32Array(N);
   const im = new Float32Array(N);
   const binHz = sampleRate / N;
   const minBin = Math.max(1, Math.ceil(60 / binHz));
   const maxBin = Math.min(N / 2 - 1, Math.floor(2000 / binHz));
+  const bassMaxBin = Math.min(maxBin, Math.max(minBin, Math.floor(400 / binHz)));
   for (let f = 0; f < frames; f++) {
     const base = f * N;
     for (let i = 0; i < N; i++) {
@@ -475,6 +479,7 @@ export async function detectKey(
       const midi = 69 + 12 * Math.log2(hz / 440);
       const pc = ((Math.round(midi) % 12) + 12) % 12;
       chroma[pc] += mag;
+      if (b <= bassMaxBin) bassChroma[pc] += mag;
     }
     if ((f & 255) === 0) {
       onProgress?.((f / frames) * 85);
@@ -517,11 +522,20 @@ export async function detectKey(
     }
     return num / Math.sqrt(ds * dp || 1e-12);
   };
+  let maxBass = 1e-12;
+  for (let i = 0; i < 12; i++) if (bassChroma[i] > maxBass) maxBass = bassChroma[i];
+  const bassN = Array.from(bassChroma, (v) => v / maxBass);
   let best = { pc: 0, mode: "major" as "major" | "minor", r: -2 };
   for (let pc = 0; pc < 12; pc++) {
     const rotated = Array.from({ length: 12 }, (_, i) => chromaN[(i + pc) % 12]);
-    const rm = corr(rotated, KS_MAJOR);
-    const rin = corr(rotated, KS_MINOR);
+    const bassRotated = Array.from({ length: 12 }, (_, i) => bassN[(i + pc) % 12]);
+    // Two-band score: K-S correlation of the full band (mode, timbre, melody)
+    // plus 0.6 x the correlation of the bass band (chord roots -> tonic).
+    // Either band alone misreads songs whose melody doubles the fifth — the
+    // full band then favours G over C, the bass band cannot tell major from
+    // minor — together they agree on the tonic and separate the mode.
+    const rm = corr(rotated, KS_MAJOR) + 0.6 * corr(bassRotated, KS_MAJOR);
+    const rin = corr(rotated, KS_MINOR) + 0.6 * corr(bassRotated, KS_MINOR);
     if (rm > best.r) best = { pc, mode: "major", r: rm };
     if (rin > best.r) best = { pc, mode: "minor", r: rin };
     if (pc % 4 === 3) await tick();
@@ -530,7 +544,7 @@ export async function detectKey(
   const keyName = PC_NAMES[best.pc];
   const label = `${keyName} ${best.mode}`;
   const camelot = best.mode === "major" ? MAJOR_CAMELOT[best.pc] : MINOR_CAMELOT[best.pc];
-  return { keyName, mode: best.mode, label, camelot, confidence: Math.max(0, best.r), chroma: chromaN };
+  return { keyName, mode: best.mode, label, camelot, confidence: Math.max(0, Math.min(1, best.r / 1.6)), chroma: chromaN };
 }
 
 export function fmtDuration(seconds: number): string {
