@@ -1,57 +1,49 @@
 {
-  "title": "Contact Music Tools — Report a Problem or Ask a Question",
-  "description": "Write to Music Tools through the message form. Tell us what you were doing, the file you used and the result you expected, and we will reply by email.",
+  "title": "Contact Music Tools",
+  "description": "Report a wrong result, suggest a missing tool or ask a privacy question. The form on this page goes straight to the owner of Music Tools.",
   "h1": "Contact Music Tools",
-  "heroText": "Use the message form below to reach the site's owner. Messages go to the owner directly, and a reply comes to the address you give in the form.",
+  "heroText": "The form on this page reaches the owner directly. Most messages get an answer within a few days.",
   "ctas": [
     {
-      "label": "Send a message",
-      "href": "/contact/",
+      "label": "Back to the tools",
+      "href": "/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "what-to-write",
-      "title": "What to write about",
-      "body": "Most messages fall into one of these kinds. Include the details listed so the message can be acted on without a second round of questions.",
+      "id": "write-about",
+      "title": "What visitors write about",
+      "body": "Three kinds of message cover most of the mail this site gets. Whichever yours is, include what the site needs so it can be acted on.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Say which tool you used, what you opened, and what you expected instead. For a bad conversion or cut, name the file type and the settings you chose."
+          "body": "Name the tool, describe the file you used and the result you expected, so the problem can be reproduced."
         },
         {
-          "title": "A missing format or feature",
-          "body": "Name the format, bit rate or job you needed. Requests decide what gets built next."
+          "title": "A missing tool or feature",
+          "body": "Say the job you were trying to finish. Suggestions that name a real task get built first."
         },
         {
-          "title": "A paid plan or billing question",
-          "body": "Say which plan you bought and what happened at checkout. Cancellation and refunds are described on the [refunds page](/refund/)."
-        },
-        {
-          "title": "A privacy or deletion request",
-          "body": "Say what you want deleted and the email the purchase was made with. See the [privacy policy](/privacy/) for what the site stores."
+          "title": "A privacy or deletion question",
+          "body": "Describe what you believe was collected. No file you load is ever uploaded, so there is usually nothing to delete, but you will get a straight answer."
         }
       ]
     },
     {
-      "id": "what-we-cannot-help",
-      "title": "What the site cannot help with",
-      "body": "The site processes files on your device and does not keep copies, so deleted or lost source files cannot be recovered. Copyright disputes over songs you do not own are between you and the rights holder, and no legal advice is given."
-    },
-    {
-      "id": "response-time",
-      "title": "When to expect an answer",
-      "body": "Messages are read by one person, so replies usually take a few days. Billing problems come first."
+      "id": "cannot-help-with",
+      "title": "What this site cannot help with",
+      "body": "The owner cannot restore a file you did not save, extract audio from recordings you do not have the rights to, or give legal advice about music licensing. Questions about those belong with your editor, a lawyer or the rights holder."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Contact Music Tools",
+    "@type": "WebPage",
+    "name": "Contact Music Tools",
     "publisher": {
       "@type": "Organization",
-      "name": "Music Tools"
+      "name": "Music Tools",
+      "url": "https://freemusictools.net/"
     }
   }
 }

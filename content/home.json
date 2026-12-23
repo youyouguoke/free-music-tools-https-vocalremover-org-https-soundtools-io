@@ -1,303 +1,172 @@
 {
-  "title": "Music Tools — Free Online Audio Tools",
-  "description": "A free collection of music tools that run in your browser: vocal remover, cutter, pitch and speed changer, converter, joiner and noise remover. No sign-up.",
-  "h1": "Music Tools Collection — Free Online Audio Tools",
-  "heroText": "Music Tools is a free collection of online music tools for one job at a time: strip the vocals from a song, cut a ringtone, change the key or the speed, convert a format, merge tracks or clean background noise. Every tool runs in your browser and every download is complete. You open a file, get a result in seconds and never install software or create an account.",
+  "title": "Music Tools Collection – Free Online Audio Tools",
+  "description": "Free music tools for the one song in front of you: split vocals, change key or tempo, cut clips, find BPM. Browser-based, no sign-up, no upload.",
+  "h1": "Free Music Tools Collection",
+  "heroText": "Eight free audio tools that run right here in your browser. Open the [vocal remover](/vocal-remover/) to split a song into vocals and instrumental, or pick the task below and the tool is ready on its own page. Nothing to install, nothing to sign up for.",
   "ctas": [
     {
-      "label": "Remove vocals from a song",
+      "label": "Split a song now",
       "href": "/vocal-remover/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "collection",
-      "title": "What this music tools collection is",
-      "body": "Music Tools is a free collection of browser-based audio tools for one file at a time: vocal separation, cutting, pitch and speed changes, format conversion, video-to-audio extraction, joining and noise removal. You open a file from your device, the tool does the work inside your browser tab, and you download the finished file — free audio tools with nothing to install and no account. As audio tools online they do not stop when your connection does: once the page has loaded, the processing itself never needs the network again."
-    },
-    {
-      "id": "tool-outputs",
-      "title": "What each tool gives you",
-      "body": "One job in, one finished file out. Each tool hands back a download.",
+      "id": "tools",
+      "title": "Pick your task",
+      "body": "Each tool does one job and gets it done on the spot. The table shows the whole set; the three most-used paths are linked in the lines below it.",
       "items": [
         {
-          "title": "Vocal separation",
-          "body": "An instrumental track and a vocals track, as two WAV downloads."
+          "title": "Split vocals first",
+          "body": "Most visitors start with the [vocal remover](/vocal-remover/): drop in a song, get a clean pair of tracks, download both."
         },
         {
-          "title": "Cut",
-          "body": "Just the span you marked, as MP3, WAV or an M4R ringtone."
+          "title": "Then move the tempo",
+          "body": "Dancers and fitness coaches take the [audio speed changer](/audio-speed-changer/) to match a track to their routine."
         },
         {
-          "title": "Pitch",
-          "body": "Your song in the new key, tempo untouched, as MP3 or WAV."
-        },
-        {
-          "title": "Speed",
-          "body": "The same recording at your chosen tempo, pitch untouched."
-        },
-        {
-          "title": "Convert",
-          "body": "One MP3, WAV, M4A, FLAC or OGG file at the bitrate you set."
-        },
-        {
-          "title": "Extract",
-          "body": "The sound of a video as its own audio file."
-        },
-        {
-          "title": "Join",
-          "body": "One continuous file: your tracks end to end, in your order."
-        },
-        {
-          "title": "Noise removal",
-          "body": "The recording with steady hiss, hum or wind reduced."
-        }
-      ]
-    },
-    {
-      "id": "verify-separation",
-      "title": "Verify a separation with a public-domain track",
-      "body": "The example loaded in the tool above is “Maple Leaf Rag”, performed by the United States Air Force Band, Strolling Strings — public domain, so the separated result is yours to use however you like. Play the three files below to check what separation produced: the original mix, the instrumental with the lead vocal removed, and the isolated vocals. Then open the example in the tool and compare its result against these players.",
-      "audios": [
-        { "label": "Original mix", "src": "/examples/original.wav" },
-        { "label": "Instrumental — lead vocal removed", "src": "/examples/instrumental.wav" },
-        { "label": "Isolated vocals", "src": "/examples/vocals.wav" }
-      ],
-      "credit": "“Maple Leaf Rag” — United States Air Force Band, Strolling Strings. Public domain recording via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Maple_Leaf_Rag_-_United_States_Air_Force_Band.ogg)."
-    },
-    {
-      "id": "privacy",
-      "title": "Your files never leave this device",
-      "body": "Every tool on this page does its work inside your browser tab on your own device. Your songs are never uploaded, never stored on a server and never seen by anyone but you — close the tab and nothing is left behind. That is why there is no upload bar, no queue and no sign-up step in the way."
-    },
-    {
-      "id": "cannot",
-      "title": "What these tools cannot do",
-      "body": "Honest limits, so you know before you start.",
-      "items": [
-        {
-          "title": "It cannot pull out one instrument",
-          "body": "Separation removes the center of a stereo mix, which is usually the lead vocal. Guitar-only or drums-only stems need models this collection does not run."
-        },
-        {
-          "title": "It cannot repair a bad recording",
-          "body": "Clipping, distortion or speech drowned by music is information the file no longer holds. The noise remover only reduces steady hiss, hum and wind."
-        },
-        {
-          "title": "It cannot mix",
-          "body": "The joiner places tracks end to end. Crossfades, volume rides and overlays need an editor."
-        },
-        {
-          "title": "It cannot promise studio-clean separation",
-          "body": "Dense, heavily processed modern mixes bleed. Hear the honest result on the public-domain example above."
-        }
-      ]
-    },
-    {
-      "id": "open-a-tool",
-      "title": "Open the tool for your task",
-      "body": "Each tool works on its own — pick the one that matches your job.",
-      "items": [
-        {
-          "title": "Cut or trim a song",
-          "body": "Open the [MP3 cutter](/mp3-cutter/)."
-        },
-        {
-          "title": "Change the key",
-          "body": "Open the [pitch changer](/pitch-changer/)."
-        },
-        {
-          "title": "Speed up or slow down",
-          "body": "Open the [speed changer](/speed-changer/)."
-        },
-        {
-          "title": "Convert a format",
-          "body": "Open the [audio converter](/audio-converter/)."
-        },
-        {
-          "title": "Take sound out of a video",
-          "body": "Open the [audio extractor](/extract-audio-from-video/)."
-        },
-        {
-          "title": "Merge tracks",
-          "body": "Open the [audio joiner](/audio-joiner/)."
-        },
-        {
-          "title": "Reduce hiss or hum",
-          "body": "Open the [noise remover](/noise-remover/)."
-        }
-      ]
-    },
-    {
-      "id": "tool-grid",
-      "title": "Nine tools, one collection",
-      "body": "Pick the job you came to do. Each tool is free, works on its own and hands you a finished file.",
-      "items": [
-        {
-          "title": "Vocal remover",
-          "body": "Splits a song into an [instrumental track](/vocal-remover/) and a vocals track, right on your device. Use it to make a karaoke version or an acapella."
-        },
-        {
-          "title": "MP3 cutter",
-          "body": "[Cut a song](/mp3-cutter/) to a selected time range with optional fade in and fade out, and export it as a ringtone or a clip."
-        },
-        {
-          "title": "Pitch changer",
-          "body": "[Shift a song's key](/pitch-changer/) by whole semitones without changing the tempo, or slow it down for practice without changing the pitch."
-        },
-        {
-          "title": "Audio converter",
-          "body": "[Convert](/audio-converter/) between mp3, wav, m4a, flac and ogg at a bitrate or sample rate you choose."
-        },
-        {
-          "title": "Extract audio from video",
-          "body": "[Pull the audio track](/extract-audio-from-video/) out of a video file and save it as mp3 or another format."
-        },
-        {
-          "title": "Audio joiner",
-          "body": "[Merge several files](/audio-joiner/) in the order you arrange them into one continuous track."
-        },
-        {
-          "title": "Speed changer",
-          "body": "[Speed a recording up or slow it down](/speed-changer/) anywhere between 0.25x and 4x, pitch untouched."
-        },
-        {
-          "title": "Noise remover",
-          "body": "[Reduce steady hiss, hum or wind](/noise-remover/) in a recording with an adjustable strength setting, then download the cleaned audio."
+          "title": "Or set the key",
+          "body": "Singers use the pitch changer to move a song into their range, after the song key finder tells them where they stand."
         }
       ],
       "table": {
-        "caption": "What each tool takes in and hands back",
+        "caption": "The tools in this collection",
         "columns": [
           "Tool",
-          "Input",
-          "Result"
+          "What it gives you",
+          "Price",
+          "Where it runs"
         ],
         "rows": [
           {
             "cells": [
               "Vocal remover",
-              "A song file on your device",
-              "Instrumental and vocals tracks, downloaded"
-            ],
-            "status": "working"
+              "Splits a song into a vocals track and an instrumental track",
+              "Free",
+              "In your browser"
+            ]
           },
           {
             "cells": [
-              "MP3 cutter",
-              "Audio or video file",
-              "A cut clip as mp3, wav, m4r or the source format"
-            ],
-            "status": "working"
+              "Karaoke maker",
+              "Produces a sing-along backing track from any song",
+              "Free",
+              "In your browser"
+            ]
           },
           {
             "cells": [
               "Pitch changer",
-              "Audio file",
-              "A file shifted in key, tempo preserved"
-            ],
-            "status": "working"
+              "Shifts a song's key up or down without changing the speed",
+              "Free",
+              "In your browser"
+            ]
           },
           {
             "cells": [
-              "Speed changer",
-              "Audio file",
-              "A file at 0.25x to 4x speed, pitch preserved"
-            ],
-            "status": "working"
+              "Song key finder",
+              "Reads the musical key of a track",
+              "Free",
+              "In your browser"
+            ]
           },
           {
             "cells": [
-              "Audio converter",
-              "Audio or video file",
-              "mp3, wav, m4a, flac or ogg at your chosen settings"
-            ],
-            "status": "working"
+              "BPM finder",
+              "Counts the tempo of a track in beats per minute",
+              "Free",
+              "In your browser"
+            ]
           },
           {
             "cells": [
-              "Audio joiner",
-              "Two or more files",
-              "One merged audio file"
-            ],
-            "status": "working"
+              "MP3 cutter",
+              "Cuts a chosen clip out of a longer file",
+              "Free",
+              "In your browser"
+            ]
           },
           {
             "cells": [
-              "Noise remover",
-              "Audio file with steady noise",
-              "The same recording with hiss, hum or wind reduced"
-            ],
-            "status": "working"
+              "Audio speed changer",
+              "Speeds a track up or slows it down",
+              "Free",
+              "In your browser"
+            ]
+          },
+          {
+            "cells": [
+              "Audio invert",
+              "Flips the polarity of a track for phase work",
+              "Free",
+              "In your browser"
+            ]
           }
         ]
       }
     },
     {
       "id": "how-it-works",
-      "title": "How the tools work",
-      "body": "All the processing is browser audio processing: when you open a file, your browser does the work on your own device.",
+      "title": "How it works",
+      "body": "The same three steps on every tool page. No account appears at any point.",
       "steps": [
         {
           "title": "Open a file",
-          "body": "**The file never leaves your computer.** Pick a song or recording from your device; nothing is sent anywhere, which is why there is no upload bar and no wait for a server queue."
+          "body": "Pick a song from your device, or press the sample button to try a tool on a public-domain clip."
         },
         {
-          "title": "Your browser processes it",
-          "body": "**Your browser does the work.** The cutting, converting, joining and noise work runs on a media engine that loads inside your browser tab, and the vocal separation uses center-channel cancellation — a method that removes what is mixed into the center of the stereo field, usually the lead vocal."
+          "title": "The tool processes it",
+          "body": "The work happens inside your browser tab. Files are not uploaded to a server, so there is no upload wait."
         },
         {
-          "title": "Listen and download",
-          "body": "**Preview, then download the complete file.** The downloads are the finished file, not a preview, and there is no watermark and no sign-up step in the way."
+          "title": "Preview and download",
+          "body": "Listen to the result, then save it. Downloads carry no watermark and there is no export cap."
         }
       ]
     },
     {
-      "id": "limitations",
-      "title": "What to expect",
-      "body": "Browser audio processing is fast and private, and it has honest limits.",
+      "id": "privacy",
+      "title": "Your files stay yours",
+      "body": "Every tool here runs entirely in your browser: the file you open is read locally and never sent anywhere. The site adds no tracking cookies, and the ads that keep it free sit beside the task, never on top of it.",
       "items": [
         {
-          "title": "Vocal separation",
-          "body": "Center-channel cancellation removes most of the lead vocal from typical stereo mixes, but some vocal bleeds into the instrumental and some instruments sit in the vocal track. Heavily mixed modern productions separate less cleanly."
+          "title": "No sign-up",
+          "body": "No email, no password, no account of any kind."
         },
         {
-          "title": "File size",
-          "body": "Because the work happens on your device, very large files depend on your computer's memory rather than a server limit. A long video takes longer than a short song."
-        },
-        {
-          "title": "Cleaner separation",
-          "body": "For mixes where the free result is not clean enough, paid plans add a stronger cloud model that separates vocals with far less bleed. That lane is sold on the [pricing page](/pricing/); no cloud separation is free."
+          "title": "No upload",
+          "body": "Audio is processed on your device, so nothing leaves it."
         }
       ]
+    },
+    {
+      "id": "start",
+      "title": "Start with a song",
+      "body": "Load a track into the vocal remover and hear the split within seconds."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Are these music tools really free?",
+      "answer": "Yes. Every tool on the site runs free with no stated cap on how many files you process. The site is supported by page advertising, which is why there is no paywall and no account to create."
+    },
+    {
+      "question": "Do downloads have a watermark?",
+      "answer": "No. Every file a tool produces saves as plain audio, exactly as the tool rendered it. Nothing is branded and nothing is shortened."
+    },
+    {
+      "question": "Does it work on a phone?",
+      "answer": "Yes. The tools run in a recent mobile browser just as they do on a desktop, with all processing on your own device. Very large files process faster on a computer."
+    },
+    {
+      "question": "What should I do after splitting a song?",
+      "answer": "It depends on the job: take the instrumental to the karaoke maker, move the vocals into your range with the pitch changer, or cut a section out with the MP3 cutter."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "name": "Music Tools",
-        "url": "https://site.example/"
-      },
-      {
-        "@type": "Organization",
-        "name": "Music Tools",
-        "url": "https://site.example/"
-      },
-      {
-        "@type": "SoftwareApplication",
-        "name": "Music Tools",
-        "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Any (browser-based)",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock"
-        }
-      }
-    ]
+    "@type": "WebSite",
+    "name": "Music Tools",
+    "url": "https://freemusictools.net/"
   }
 }

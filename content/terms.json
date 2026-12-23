@@ -1,43 +1,29 @@
 {
-  "title": "Terms of Service — Music Tools",
-  "description": "The rules for using Music Tools: use it on files you have the right to process, paid plans and their allowances, and the limits of the site's liability.",
-  "h1": "Terms of Service",
-  "heroText": "These terms cover your use of Music Tools. By using the site you agree to them.",
+  "title": "Terms of Use – Music Tools",
+  "description": "The terms for using Music Tools: the service is provided as it is, you keep responsibility for the files you process and the rights to them.",
+  "h1": "Terms of Use",
+  "heroText": "Short, plain terms for a free browser tool.",
   "ctas": [],
   "sections": [
     {
-      "id": "acceptable-use",
-      "title": "Using the tools",
-      "body": "Use the tools on files you have the right to process. The site does not check what you open, and you are responsible for respecting the copyright of songs and recordings you work with."
+      "id": "service",
+      "title": "The service",
+      "body": "Music Tools offers free audio tools that run in your browser. They are provided as they are, without any warranty of a particular result; if your project depends on exact output, always check the result before you use it."
     },
     {
-      "id": "paid-plans",
-      "title": "Paid plans",
-      "body": "Cloud vocal separation is sold on plans described on the [pricing page](/pricing/), with their monthly allowances. Cancelling and refunds follow the [refunds page](/refund/). Free tool use carries no charge and no account."
-    },
-    {
-      "id": "no-warranty",
-      "title": "No warranty",
-      "body": "The site is provided as is. Results depend on your device and your files; always keep a copy of any original you cannot afford to lose, and check a converted or separated result before relying on it."
-    },
-    {
-      "id": "liability",
-      "title": "Limitation of liability",
-      "body": "The site's owner is not liable for lost files, lost profits or other damages arising from use of the site, to the fullest extent the law allows."
-    },
-    {
-      "id": "changes",
-      "title": "Changes to these terms",
-      "body": "These terms may change as the tools change. The version on this page is the one that applies."
+      "id": "your-content",
+      "title": "Your files and rights",
+      "body": "You keep all rights to the files you process. You agree to use the tools only on material you have the rights to: Music Tools is not affiliated with any record label or rights holder, and infringing use is your responsibility."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Terms of Service",
+    "@type": "WebPage",
+    "name": "Terms of Use",
     "publisher": {
       "@type": "Organization",
-      "name": "Music Tools"
+      "name": "Music Tools",
+      "url": "https://freemusictools.net/"
     }
   }
 }

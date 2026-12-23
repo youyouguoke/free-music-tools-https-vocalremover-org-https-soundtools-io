@@ -1,11 +1,11 @@
 {
   "name": "Music Tools",
   "short_name": "Music Tools",
-  "description": "Free online audio tools that run in your browser: vocal remover, MP3 cutter, pitch changer, audio converter and more. No install, no sign-up, your files stay on your device.",
+  "description": "Shipsite generated site for music tools collection",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#171b20",
-  "theme_color": "#171b20",
+  "background_color": "#10242e",
+  "theme_color": "#10242e",
   "icons": [
     {
       "src": "/favicon.svg",
