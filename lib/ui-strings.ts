@@ -195,6 +195,22 @@ const primary = {
   errorAnalyse: "Could not analyse that file. Try a WAV or MP3 export of the song.",
   durationLabel: "Length",
   sampleRateLabel: "Sample rate",
+  // Audio invert (phase inversion)
+  invertTool: "Audio invert",
+  actionInvert: "Invert the audio",
+  actionInvertNotReady: "Open a song first",
+  stageInverting: "Inverting the phase…",
+  invertedTrack: "Inverted",
+  playInverted: "Play inverted",
+  pauseInverted: "Pause inverted",
+  volumeInverted: "Inverted volume",
+  exportInvertedWav: "Export inverted WAV",
+  startOverInvert: "Invert another song",
+  invertDone: "Every sample is flipped — play the original and the inverted take to hear the polarity change.",
+  exampleHeadingInvert: "Hear an inverted track",
+  exampleBodyInvert: "The same freely licensed recording, flipped in phase by this page's own tool.",
+  exampleUseInvert: "Invert this example yourself",
+  errorExampleLoad: "The example could not be loaded — check your connection and try again.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

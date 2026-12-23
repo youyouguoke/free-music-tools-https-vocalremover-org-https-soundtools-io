@@ -146,12 +146,45 @@
       "copyContractRef": "copy:7077ef8764533a48391699c7603436124c728b89b18c8b4004771a8e77e02300",
       "verdict": "not_applicable",
       "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/audio-invert/",
+      "contentKey": "audio-invert",
+      "title": "Audio Invert Online — Free Phase Inverter",
+      "description": "Invert audio online, free and in your browser: flip the phase of any MP3 or WAV in one click, preview the original beside the inverted take and download the WAV. Nothing is uploaded.",
+      "index": true,
+      "canonical": "/audio-invert/",
+      "navLabel": "Audio invert",
+      "routeArchetype": "tool",
+      "coverageMode": "direct_screen",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "lastModified": "2026-12-23"
     }
   ],
   "nav": [
     {
       "label": "All tools",
       "href": "/"
+    },
+    {
+      "label": "Invert",
+      "href": "/audio-invert/"
     }
   ],
   "navGroups": [],
@@ -1164,7 +1197,8 @@
       "pitch-changer",
       "audio-speed-changer",
       "bpm-finder",
-      "song-key-finder"
+      "song-key-finder",
+      "audio-invert"
     ],
     "authE2E": false,
     "billingE2E": false,

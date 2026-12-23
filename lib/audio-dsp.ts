@@ -204,6 +204,37 @@ export async function changeSpeed(
   return timeStretch(channels, sampleRate, tempoPercent / 100, onProgress);
 }
 
+/**
+ * Phase inversion ("audio invert"): every sample is negated, flipping the
+ * waveform around zero. Summed with the original it cancels; on its own it
+ * is the same sound with inverted polarity. Runs block by block and yields
+ * to the event loop so a long file keeps the page responsive.
+ */
+export async function invertPhase(
+  channels: Float32Array[],
+  sampleRate: number,
+  onProgress?: Progress,
+): Promise<{ channels: Float32Array[]; sampleRate: number }> {
+  const len = channels[0]?.length ?? 0;
+  const numCh = channels.length;
+  const out = channels.map(() => new Float32Array(len));
+  const CHUNK = 1 << 16;
+  for (let start = 0; start < len; start += CHUNK) {
+    const end = Math.min(len, start + CHUNK);
+    for (let c = 0; c < numCh; c++) {
+      const src = channels[c];
+      const dst = out[c];
+      for (let i = start; i < end; i++) dst[i] = -src[i];
+    }
+    if (end < len) {
+      onProgress?.((end / len) * 100);
+      await tick();
+    }
+  }
+  onProgress?.(100);
+  return { channels: out, sampleRate };
+}
+
 export interface BpmResult {
   bpm: number;
   /** Seconds into the file where the counted beat grid starts. */
