@@ -327,8 +327,10 @@ export async function detectBpm(
 }
 
 const PC_NAMES = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"];
-const MAJOR_CAMELOT = ["8B", "9B", "10B", "11B", "12B", "1B", "2B", "3B", "4B", "5B", "6B", "7B"];
-const MINOR_CAMELOT = ["5A", "12A", "7A", "2A", "9A", "4A", "11A", "6A", "1A", "10A", "3A", "8A"];
+// Camelot codes follow the circle of fifths, not the semitone order: 8B = C major,
+// each clockwise step (+7 semitones) is number + 1 (G major = 9B, F major = 7B).
+const MAJOR_CAMELOT = ["8B", "3B", "10B", "5B", "12B", "7B", "2B", "9B", "4B", "11B", "6B", "1B"];
+const MINOR_CAMELOT = ["5A", "12A", "7A", "2A", "9A", "4A", "11A", "6A", "1A", "8A", "3A", "10A"];
 // Krumhansl–Schmuckler profiles, C major / C minor.
 const KS_MAJOR = [6.35, 2.23, 3.48, 2.33, 4.38, 4.09, 2.52, 5.19, 2.39, 3.66, 2.29, 2.88];
 const KS_MINOR = [6.33, 2.68, 3.52, 5.38, 2.6, 3.53, 2.54, 4.75, 3.98, 2.69, 3.34, 3.17];
@@ -448,9 +450,29 @@ export async function detectKey(
       await tick();
     }
   }
+  // Harmonic deconvolution: a note's 3rd/6th harmonics land a fifth above its
+  // pitch class and its 5th harmonic a major third above, so a raw chroma
+  // inflates the dominant and the relative third whenever a melody sits high
+  // (C major reading as G major). Remove those contributions before matching,
+  // with s[k] = c[k] - b*s[k+5] - g*s[k+8], iterated and clamped at zero.
+  const DECONV_B = 0.5;
+  const DECONV_G = 0.3;
+  let deconved = new Float64Array(12);
+  for (let i = 0; i < 12; i++) deconved[i] = chroma[i];
+  for (let iter = 0; iter < 6; iter++) {
+    const prev = Array.from(deconved);
+    const next = new Float64Array(12);
+    for (let k = 0; k < 12; k++) {
+      next[k] = Math.max(
+        0,
+        chroma[k] - DECONV_B * prev[(k + 5) % 12] - DECONV_G * prev[(k + 8) % 12],
+      );
+    }
+    deconved = next;
+  }
   let maxC = 1e-12;
-  for (let i = 0; i < 12; i++) if (chroma[i] > maxC) maxC = chroma[i];
-  const chromaN = Array.from(chroma, (v) => v / maxC);
+  for (let i = 0; i < 12; i++) if (deconved[i] > maxC) maxC = deconved[i];
+  const chromaN = Array.from(deconved, (v) => v / maxC);
   const corr = (series: number[], profile: number[]): number => {
     const ms = series.reduce((a, b) => a + b, 0) / 12;
     const mp = profile.reduce((a, b) => a + b, 0) / 12;

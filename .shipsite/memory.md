@@ -21,5 +21,7 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
+- 2026-12-23 · Camelot codes follow the circle of fifths, not semitone order: MAJOR_CAMELOT by pc = ["8B","3B","10B","5B","12B","7B","2B","9B","4B","11B","6B","1B"], MINOR_CAMELOT = ["5A","12A","7A","2A","9A","4A","11A","6A","1A","8A", — why: Old tables in lib/audio-dsp.ts had 6 wrong majors and pc 9/11 swapped in minor, breaking the "To mix in" advice on the key-finder; verified against mixedinkey.com/harmonic-mixing-guide/ and /camelot-wheel/. (from run_1e142f76-10b)
+- 2026-12-23 · Key detection: harmonic deconvolution must subtract from the raw chroma of the previous iteration (next[k]=max(0,chroma[k]−0.5·prev[(k+5)%12]−0.3·prev[(k+8)%12]), 6 iters, then normalize) — using the already-subtracted a — why: Turn 5–6 repair: the compounded-base bug made C major read as G major; fixed variant passes the 8/8 battery (C→8B, G→9B, Am→8A, F→7B) in .cache/kb.mjs. (from run_1e142f76-10b)
 - 2026-12-23 · 工具卡的琥珀电平刻度条必须用逐格 span 标记绘制，CSS 里不得用 repeating-linear-gradient 画刻度——平台设计探针把一切渐变填充记为 design-tell。 — why: 本次首页草稿用 repeating-linear-gradient 画 VU 刻度条，命中"no gradient fills"系统禁项。 (from run_a8b932fc-0ca-design)
 - 2026-12-20 · 深底工具站的状态部件必须用 html[data-state] 互斥显示（默认只显示 idle 部件），且结果入场 keyframes 要绑在 data-state="done" 的作用域下；面板分层只靠填充色阶（#17121a→#221b28→#2a2230），页眉/区块/页脚不画 hairline 分隔，否则 design-tell 检查失败。 — why: 本站首页首屏渲染实测：无 data-state 时所有 moment 同时可见、入场动画无作用域被判缺失、4 个 1px 描边盒触发 design-tell（t2.6）。 (from run_b0d9b863-6cf-design)
