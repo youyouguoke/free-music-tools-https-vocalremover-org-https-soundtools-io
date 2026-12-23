@@ -1,14 +1,18 @@
-// AUTO-COMPOSED by the per-route native authoring pass — entries are merged
-// per route from each accepted patch; hand edits are overwritten.
 import type { ComponentType } from "react";
 
 import type { Route, SiteConfig } from "../../lib/site-config";
+
 import type { PageContent } from "../../lib/content";
+
+import HomePage from "./HomePage";
 import ContactPage from "./ContactPage";
 import CookiesPage from "./CookiesPage";
-import HomePage from "./HomePage";
 import PrivacyPage from "./PrivacyPage";
 import TermsPage from "./TermsPage";
+
+// AUTO-COMPOSED by the per-route native authoring pass — entries are
+// merged per route from each accepted patch; hand edits are overwritten.
+// An unregistered route renders the deterministic composition.
 
 export type NativeRouteProps = {
   route: Route;
@@ -16,7 +20,7 @@ export type NativeRouteProps = {
   config: SiteConfig;
 };
 
-const routes: Record<string, ComponentType<NativeRouteProps>> = {
+export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
@@ -24,8 +28,3 @@ const routes: Record<string, ComponentType<NativeRouteProps>> = {
   "/terms/": TermsPage,
 };
 
-export function getRoute(path: string): ComponentType<NativeRouteProps> | undefined {
-  return routes[path];
-}
-
-export const nativeRoutes = routes;

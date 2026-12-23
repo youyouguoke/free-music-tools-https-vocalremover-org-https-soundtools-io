@@ -9,8 +9,8 @@ import ContactForm from "./ContactForm";
 // what to send and what this one-person site cannot help with.
 export default function ContactPage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
-  const whatToWrite = content.sections.find((s) => s.id === "what-to-write");
-  const cannotHelp = content.sections.find((s) => s.id === "cannot-help");
+  // Sections render in the content file's order (the owner reorders from the
+  // Studio without touching code); item sections render as the points list.
 
   return (
     <>
@@ -25,13 +25,13 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
                 <a className="text-link" href={cta.href}>{cta.label}</a>
               </p>
             ))}
-            {whatToWrite && (
-              <section className="page-section" id={whatToWrite.id}>
-                <h2>{whatToWrite.title}</h2>
-                {whatToWrite.body && <p>{inlineMd(whatToWrite.body)}</p>}
-                {"items" in whatToWrite && whatToWrite.items && (
+            {content.sections.map((section) => (
+              <section className="page-section" id={section.id} key={section.id}>
+                <h2>{section.title}</h2>
+                {"body" in section && section.body && <p>{inlineMd(section.body)}</p>}
+                {"items" in section && section.items && (
                   <ul className="points-list">
-                    {whatToWrite.items.map((item) => (
+                    {section.items.map((item) => (
                       <li key={item.title}>
                         <strong>{item.title}</strong> — {inlineMd(item.body)}
                       </li>
@@ -39,13 +39,7 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
                   </ul>
                 )}
               </section>
-            )}
-            {cannotHelp && (
-              <section className="page-section" id={cannotHelp.id}>
-                <h2>{cannotHelp.title}</h2>
-                <p>{inlineMd(cannotHelp.body)}</p>
-              </section>
-            )}
+            ))}
           </div>
           <div className="contact-panel">
             <h2 className="contact-panel-title">{t.send}</h2>

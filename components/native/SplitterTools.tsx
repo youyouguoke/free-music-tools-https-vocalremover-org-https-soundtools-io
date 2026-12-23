@@ -5,7 +5,9 @@
 // entirely in the visitor's browser. The remover returns Instrumental and
 // Vocals; the karaoke maker returns the same backing as the karaoke track
 // beside the isolated vocals. Harness contract: the section carries
-// data-tool / data-capability / data-operation / data-state; the file input
+// data-capability / data-operation / data-state ("result" at the end) and
+// the inner surface div carries data-tool with the tool state ("done" at
+// the end); the file input
 // carries data-tool-input="song"; the primary button sits in
 // .capability-actions; results render into [data-tool-output]; export links
 // read "Export … WAV".

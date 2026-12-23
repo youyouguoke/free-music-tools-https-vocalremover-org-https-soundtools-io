@@ -4,7 +4,9 @@
 // WSOLA time-stretch on the decoded channels (pitchShift = stretch then
 // resample, tempo untouched; changeSpeed = stretch alone, pitch untouched).
 // Both run entirely in the visitor's browser. Harness contract: the section
-// carries data-tool / data-capability / data-operation / data-state; the
+// carries data-capability / data-operation / data-state ("result" at the
+// end) and the inner surface div carries data-tool with the tool state
+// ("done" at the end); the
 // song input carries data-tool-input="song", the number field
 // data-tool-input="semitones" / "tempo"; the primary button sits in
 // .capability-actions; the result renders into [data-tool-output] and the

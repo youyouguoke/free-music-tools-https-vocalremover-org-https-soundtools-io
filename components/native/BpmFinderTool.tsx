@@ -236,7 +236,7 @@ export default function BpmFinderTool({ t }: { t: UiStrings }) {
         {result ? (
           <>
             <BigReadout
-              value={formatMessage(t.bpmReadout, { bpm: String(result.bpm) })}
+              value={formatMessage(t.bpmReadout, { bpm: String(Math.round(result.bpm)) })}
               caption={t.bpmGridCaption}
               testPrefix="bpm"
             />

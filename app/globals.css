@@ -1024,6 +1024,7 @@ main > .page-section { margin-top: var(--ss-section); }
 .tool-stage .example-block { max-width: 780px; margin-inline: auto; }
 
 .ss-tool { padding: 22px 22px 24px; }
+.ss-tool-surface { display: contents; }
 
 .ss-tool-head { margin: 0 0 14px; }
 .ss-tool-title { margin: 0; font-size: 21px; line-height: 1.25; }
@@ -1058,13 +1059,13 @@ main > .page-section { margin-top: var(--ss-section); }
 /* Results: nothing stands in for them before they exist. */
 [data-tool-output] { display: grid; gap: 14px; margin-top: 16px; }
 [data-tool-output]:empty { display: none; }
-.ss-tool[data-state="done"] [data-tool-output] > * { animation: tool-rise 0.45s cubic-bezier(0.3, 0, 0.2, 1) both; }
+.ss-tool[data-state="result"] [data-tool-output] > * { animation: tool-rise 0.45s cubic-bezier(0.3, 0, 0.2, 1) both; }
 @keyframes tool-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
-  .ss-tool[data-state="done"] [data-tool-output] > * { animation: none; }
+  .ss-tool[data-state="result"] [data-tool-output] > * { animation: none; }
 }
-.ss-tool[data-tool="vocal-remover"] [data-tool-output],
-.ss-tool[data-tool="karaoke-maker"] [data-tool-output] { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+[data-tool="vocal-remover"] [data-tool-output],
+[data-tool="karaoke-maker"] [data-tool-output] { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
 
 .tool-track { background: var(--surface-alt); border-radius: 12px; padding: 14px 16px 16px; display: grid; gap: 10px; min-width: 0; }
 .tool-track-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }

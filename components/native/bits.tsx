@@ -69,13 +69,20 @@ export function ToolSection({
   return (
     <section
       className="ss-tool"
-      data-tool={id}
       data-capability={id}
       data-operation="tool-spec"
-      data-state={state}
+      data-state={state === "done" ? "result" : state}
       aria-label={label}
     >
-      {children}
+      {/* Two DOM hooks on one machine. The capability root carries
+          data-capability / data-operation and states the platform outcome
+          ("result" at the end). The inner surface carries data-tool and the
+          tool's own machine state, ending at literal "done" — the value the
+          acceptance samples wait for on [data-tool]. display:contents keeps
+          this wrapper transparent for layout. */}
+      <div className="ss-tool-surface" data-tool={id} data-state={state}>
+        {children}
+      </div>
     </section>
   );
 }
@@ -110,10 +117,14 @@ export function PickControl({
         type="file"
         accept="audio/*,.mp3,.wav,.flac,.ogg,.m4a,.aac"
         data-tool-input="song"
+        onClick={(e) => {
+          // Let the same file be picked again on a later open; never clear in
+          // onChange — the input must keep the file the visitor chose.
+          e.currentTarget.value = "";
+        }}
         onChange={(e) => {
           const f = e.target.files?.[0];
           if (f) onPick(f);
-          e.target.value = "";
         }}
         className="pick-input"
       />
