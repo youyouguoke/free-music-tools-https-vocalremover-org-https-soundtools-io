@@ -1,11 +1,11 @@
 {
   "name": "Music Tools",
   "short_name": "Music Tools",
-  "description": "Free browser-based audio tools: merge, cut and convert audio files, reduce vocals. No sign-up, no upload – your files never leave your device.",
+  "description": "Free browser-based audio tools: merge, cut and convert audio files, lower vocals, remove background noise. No sign-up, no upload – your files never leave your device.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#0d1a26",
-  "theme_color": "#0d1a26",
+  "background_color": "#0f1f26",
+  "theme_color": "#0f1f26",
   "icons": [
     {
       "src": "/favicon.svg",

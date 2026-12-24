@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="M4A">
-  <rect width="256" height="256" fill="#171b20"/>
-  <rect width="256" height="256" fill="hsl(0 62% 42%)" opacity="0.88"/>
-  <circle cx="128" cy="128" r="78" fill="none" stroke="#f5a83c" stroke-width="8" opacity="0.9"/>
-  <text x="128" y="148" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="72" font-weight="800" fill="#f3f5f7">M4</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="m4a">
+  <rect width="256" height="256" fill="#0f1f26"/>
+  <rect width="256" height="256" fill="hsl(3 62% 42%)" opacity="0.88"/>
+  <circle cx="128" cy="128" r="78" fill="none" stroke="#e5b054" stroke-width="8" opacity="0.9"/>
+  <text x="128" y="148" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="72" font-weight="800" fill="#f1ece2">M4</text>
 </svg>
