@@ -6,8 +6,8 @@
   "ctas": [],
   "sections": [
     {
-      "id": "files",
-      "title": "Your files",
+      "id": "your-files",
+      "title": "Your Files",
       "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name. Every tool on this site — the joiner, cutter, converter, vocal reducer and inverter — opens and processes your files in your browser. Your audio is never uploaded to a server, never stored by us, and never seen by anyone but you. When you close the page, nothing remains."
     },
     {

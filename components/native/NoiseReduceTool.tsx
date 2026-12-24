@@ -8,7 +8,7 @@
 
 import { useMemo, useRef, useState } from "react";
 
-import { decodeAudioFile, fmtDuration, peaksFrom } from "@/lib/audio-dsp";
+import { decodeAudioFile, fmtDuration, peaksFrom, pcmFallback } from "@/lib/audio-dsp";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import { loadFfmpeg } from "@/lib/ffmpeg-client";
 import {
@@ -132,11 +132,26 @@ export default function NoiseReduceTool({
       await ffmpeg.deleteFile(outName).catch(() => {});
     } catch (err) {
       const message = String(err);
+      if (!/engine-unavailable|script failed|sha256/.test(message)) {
+        try {
+          setStage(t.pcmFallback);
+          const fb = await pcmFallback(file, { kind: "clean", strength });
+          const name = `${sourceName}-clean.wav`;
+          const url = URL.createObjectURL(fb);
+          const buf = await decodeAudioFile(new File([fb], name, { type: "audio/wav" }));
+          setResult({ url, name, duration: buf.duration, peaks: peaksFrom([buf.getChannelData(0)], 112) });
+          setProgress(100);
+          setState("done");
+          return;
+        } catch {
+          // fall through to the error below
+        }
+      }
       setState("error");
       setError(
         /engine-unavailable|script failed|sha256/.test(message)
           ? t.engineUnavailable
-          : t.decodeFailed,
+          : formatMessage(t.decodeFailed, { name: file.name }),
       );
     }
   };

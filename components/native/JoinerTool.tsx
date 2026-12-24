@@ -158,7 +158,7 @@ export default function JoinerTool({
       label={t.joinerTitle}
     >
       <div className="ss-tool-inner">
-        <label className="ss-drop" data-jtbd-action="add-files">
+        <label className="ss-drop">
           <span className="ss-drop-icon" aria-hidden="true">
             <svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
               <path d="M15 19V6" />

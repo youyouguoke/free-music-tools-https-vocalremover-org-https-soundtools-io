@@ -728,6 +728,18 @@ main > .page-section { margin-top: var(--ss-section); }
 }
 .contact-panel-title { margin: 0 0 16px; font-size: 20px; }
 
+/* contact page: h1, lead, working form first, sections below */
+.contact-page { max-width: 76ch; margin: 0 auto; padding: 36px 0 0; }
+.contact-page > * { min-width: 0; }
+.contact-page h1 {
+  font-size: clamp(28px, 4vw, 36px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0 0 14px;
+}
+.contact-page .contact-panel { margin: 18px 0 22px; }
+.contact-back { margin: 0 0 26px; font-size: 15px; }
+
 .legal-doc { max-width: 76ch; margin: 0 auto; padding: 36px 0 0; }
 .legal-doc h1 {
   font-size: clamp(28px, 4vw, 36px);

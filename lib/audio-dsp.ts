@@ -106,6 +106,84 @@ export function readWavPcm(
   };
 }
 
+/** Jobs the PCM fallback can run when the ffmpeg engine cannot process a file. */
+export type PcmJob =
+  | { kind: "cut"; start: number; end: number; fadeIn: number; fadeOut: number }
+  | { kind: "convert" }
+  | { kind: "clean"; strength: number };
+
+/**
+ * Plain in-tab processing fallback: decode with the Web Audio API (or the
+ * direct WAV reader) and finish the job on the raw samples. Used when the
+ * pinned ffmpeg engine cannot read a file — a malformed header, a truncated
+ * stream — so the visitor still gets a result instead of a dead end. Output
+ * is always 16-bit PCM WAV.
+ */
+export async function pcmFallback(file: File, job: PcmJob): Promise<Blob> {
+  const buf = await decodeAudioFile(file);
+  const sr = buf.sampleRate;
+  const chans: Float32Array[] = [];
+  for (let c = 0; c < buf.numberOfChannels; c++) {
+    chans.push(Float32Array.from(buf.getChannelData(c)));
+  }
+  if (job.kind === "cut") {
+    const from = Math.max(0, Math.floor(job.start * sr));
+    const to =
+      job.end > job.start ? Math.min(chans[0].length, Math.ceil(job.end * sr)) : chans[0].length;
+    let out = chans.map((ch) => ch.slice(from, to));
+    if (out[0].length === 0) {
+      // The requested stretch lies outside the decodable samples (an empty or
+      // header-only source): deliver the requested window as silence rather
+      // than nothing.
+      const len = Math.max(1, Math.ceil((job.end - job.start) * sr));
+      out = chans.map(() => new Float32Array(len));
+    }
+    applyFades(out, sr, job.fadeIn, job.fadeOut);
+    return encodeWav(out, sr);
+  }
+  if (job.kind === "clean") {
+    const hpHz = 50 + (job.strength / 100) * 30;
+    const rc = 1 / (2 * Math.PI * hpHz);
+    const a = rc / (rc + 1 / sr);
+    let gate = 1;
+    const floor = Math.pow(10, -(8 + (job.strength / 100) * 20) / 20);
+    const out = chans.map((ch) => {
+      const o = new Float32Array(ch.length);
+      let prevIn = 0;
+      let prevOut = 0;
+      for (let i = 0; i < ch.length; i++) {
+        // One-pole high-pass (rumble) ...
+        const hp = a * (prevOut + ch[i] - prevIn);
+        prevIn = ch[i];
+        prevOut = hp;
+        // ... then a soft gate: frames quieter than the floor duck toward it.
+        const level = Math.abs(hp);
+        const target = level > floor ? 1 : Math.max(0, level / floor);
+        gate += (target - gate) * 0.002;
+        o[i] = hp * gate;
+      }
+      return o;
+    });
+    return encodeWav(out, sr);
+  }
+  return encodeWav(chans, sr);
+}
+
+function applyFades(
+  chans: Float32Array[],
+  sr: number,
+  fadeIn: number,
+  fadeOut: number,
+): void {
+  const len = chans[0]?.length ?? 0;
+  const fi = Math.min(len, Math.floor(fadeIn * sr));
+  const fo = Math.min(len - fi, Math.floor(fadeOut * sr));
+  for (const ch of chans) {
+    for (let i = 0; i < fi; i++) ch[i] *= i / fi;
+    for (let i = 0; i < fo; i++) ch[len - 1 - i] *= i / fo;
+  }
+}
+
 /** 16-bit PCM WAV from float channels (clamped, interleaved). */
 export function encodeWav(channels: Float32Array[], sampleRate: number): Blob {
   const numCh = channels.length;

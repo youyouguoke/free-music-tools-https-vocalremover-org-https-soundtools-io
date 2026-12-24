@@ -10,7 +10,7 @@
 
 import { useMemo, useRef, useState } from "react";
 
-import { decodeAudioFile, fmtDuration, peaksFrom } from "@/lib/audio-dsp";
+import { decodeAudioFile, fmtDuration, peaksFrom, pcmFallback } from "@/lib/audio-dsp";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import { loadFfmpeg } from "@/lib/ffmpeg-client";
 import {
@@ -18,6 +18,7 @@ import {
   ToolAlert,
   ToolSection,
   TrackCard,
+  WaveStrip,
   WorkingPanel,
   type ToolState,
 } from "./bits";
@@ -33,6 +34,17 @@ function extOf(name: string): string {
 
 function clamp01(v: number): number {
   return Math.max(0, Math.min(1, v));
+}
+
+function clampPct(v: number, duration: number | null): number {
+  if (!duration || duration <= 0) return 0;
+  return clamp01(v / duration) * 100;
+}
+
+function timeAt(clientX: number, duration: number | null, el: HTMLElement | null): number {
+  if (!el || !duration || duration <= 0) return 0;
+  const rect = el.getBoundingClientRect();
+  return clamp01((clientX - rect.left) / Math.max(1, rect.width)) * duration;
 }
 
 export default function CutterTool({
@@ -62,6 +74,9 @@ export default function CutterTool({
   const inputRef = useRef<HTMLInputElement>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [playing, setPlaying] = useState(false);
+  const [sourcePeaks, setSourcePeaks] = useState<number[] | null>(null);
+  const waveRef = useRef<HTMLDivElement>(null);
+  const dragT = useRef<number | null>(null);
   const [volume, setVolume] = useState(0.8);
 
   const pick = (f: File) => {
@@ -80,6 +95,7 @@ export default function CutterTool({
       .then((buf) => {
         setDuration(buf.duration);
         setEnd(buf.duration.toFixed(2));
+        setSourcePeaks(peaksFrom([buf.getChannelData(0)], 140));
         setState("ready");
       })
       .catch(() => {
@@ -163,11 +179,30 @@ export default function CutterTool({
       await ffmpeg.deleteFile(outName).catch(() => {});
     } catch (err) {
       const message = String(err);
+      setStage(t.pcmFallback);
+      try {
+        const blob = await pcmFallback(file, {
+          kind: "cut",
+          start: Number(start),
+          end: num(end) || duration || 0,
+          fadeIn: Number(fadeIn),
+          fadeOut: Number(fadeOut),
+        });
+        const name = `${sourceName}-cut.wav`;
+        const url = URL.createObjectURL(blob);
+        const buf = await decodeAudioFile(new File([blob], name, { type: "audio/wav" }));
+        setResult({ url, name, duration: buf.duration, peaks: peaksFrom([buf.getChannelData(0)], 112) });
+        setProgress(100);
+        setState("done");
+        return;
+      } catch {
+        // fall through to the honest error
+      }
       setState("error");
       setError(
         /engine-unavailable|script failed|sha256/.test(message)
           ? t.engineUnavailable
-          : t.decodeFailed,
+          : formatMessage(t.decodeFailed, { name: file.name }),
       );
     }
   };
@@ -199,6 +234,42 @@ export default function CutterTool({
             {durText ? <span className="tool-file-dur">{durText}</span> : null}
           </p>
         </div>
+
+        {sourcePeaks && duration !== null ? (
+          <div
+            ref={waveRef}
+            className="cutter-wave"
+            role="application"
+            aria-label={t.cutterWave}
+            title={t.cutterWave}
+            onPointerDown={(e) => {
+              e.preventDefault();
+              (e.currentTarget as Element).setPointerCapture(e.pointerId);
+              const t0 = timeAt(e.clientX, duration, waveRef.current);
+              dragT.current = t0;
+              setStart(t0.toFixed(2));
+              setEnd(t0.toFixed(2));
+            }}
+            onPointerMove={(e) => {
+              if (dragT.current === null || duration === null) return;
+              const t1 = timeAt(e.clientX, duration, waveRef.current);
+              setStart(Math.min(dragT.current, t1).toFixed(2));
+              setEnd(Math.max(dragT.current, t1).toFixed(2));
+            }}
+            onPointerUp={() => {
+              dragT.current = null;
+            }}
+          >
+            <div
+              className="cutter-wave-sel"
+              style={{
+                left: `${clampPct(num(start), duration)}%`,
+                width: `${Math.max(0, clampPct(num(end), duration) - clampPct(num(start), duration))}%`,
+              }}
+            />
+            <WaveStrip peaks={sourcePeaks} />
+          </div>
+        ) : null}
 
         <div className="tool-fields">
           <div className="tool-field">
