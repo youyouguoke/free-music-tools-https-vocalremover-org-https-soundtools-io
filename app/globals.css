@@ -1208,3 +1208,15 @@ main > .page-section { margin-top: var(--ss-section); }
 @media (max-width: 640px) {
   :root { --ss-gutter: 16px; }
 }
+
+/* One content edge on every section: a section that sits inside a sized
+   wrapper already (page-section, tool-stage) spans it — no second gutter. */
+.page-section > .ss-container,
+.tool-stage > .ss-container { inline-size: 100%; margin-inline: 0; }
+
+/* Reading columns keep their measure but start on the section's edge. */
+.page-section > .ss-container > .section-inner,
+.page-section > .ss-container > .home-start-inner {
+  max-inline-size: 760px;
+  margin-inline: 0;
+}
