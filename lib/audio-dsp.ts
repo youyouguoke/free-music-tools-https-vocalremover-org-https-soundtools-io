@@ -169,6 +169,23 @@ export async function pcmFallback(file: File, job: PcmJob): Promise<Blob> {
   return encodeWav(chans, sr);
 }
 
+// A short synthetic stereo clip generated on the device for the tools'
+// "Try a sample clip" controls: two tones with an envelope, nothing fetched.
+export function makeSampleFile(name = "sample-clip.wav"): File {
+  const rate = 44100;
+  const secs = 3;
+  const n = rate * secs;
+  const left = new Float32Array(n);
+  const right = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    const t = i / rate;
+    const env = Math.min(1, t * 4) * Math.min(1, (secs - t) * 2);
+    left[i] = Math.sin(2 * Math.PI * 330 * t) * 0.35 * env;
+    right[i] = Math.sin(2 * Math.PI * 440 * t) * 0.35 * env;
+  }
+  return new File([encodeWav([left, right], rate)], name, { type: "audio/wav" });
+}
+
 function applyFades(
   chans: Float32Array[],
   sr: number,

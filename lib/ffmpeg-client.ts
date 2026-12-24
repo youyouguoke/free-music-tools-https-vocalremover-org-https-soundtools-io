@@ -52,7 +52,7 @@ async function scriptBlobUrl(url: string, pin: string, preamble = ""): Promise<s
   if ((await sha256Hex(bytes.buffer as ArrayBuffer)) !== pin) {
     throw new Error("sha256 mismatch");
   }
-  return URL.createObjectURL(new Blob([preamble + bytes as Uint8Array<ArrayBuffer>], { type: "application/javascript" }));
+  return URL.createObjectURL(new Blob([preamble, bytes as Uint8Array<ArrayBuffer>], { type: "application/javascript" }));
 }
 
 // The UMD class builds its worker with { type: "module" } when classWorkerURL is

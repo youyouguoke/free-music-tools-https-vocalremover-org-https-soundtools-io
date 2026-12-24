@@ -268,6 +268,19 @@ const primary = {
   noiseDecoding: "Reading the recording…",
   noiseCleaning: "Cleaning up the noise…",
   noiseResultLabel: "Cleaned recording",
+  // Pitch & speed changer (home)
+  pitchSpeedTitle: "Pitch & speed changer",
+  pitchSpeedHint: "Shift the key in semitones, or change the tempo without touching the pitch.",
+  pitchSpeedSemitones: "Semitones",
+  pitchSpeedFactor: "Speed factor",
+  pitchSpeedRun: "Change pitch & speed",
+  pitchSpeedNotReady: "Open a track first",
+  pitchSpeedReadout: "{signed} semitones · {tempo}% tempo · {duration}",
+  pitchSpeedRangeError: "Speed factor must be between 0.25 and 4.",
+  pitchSpeedDone: "Done — play it back or download the WAV.",
+  // Shared sample loader
+  exampleLoad: "Try a sample clip",
+  exampleCredit: "Sample: a short demo tone generated on your device — nothing downloaded.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

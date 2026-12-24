@@ -14,6 +14,7 @@ import { formatMessage, uiStringsFor, type UiStrings } from "@/lib/ui-strings";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { PickControl, RunButton, ToolAlert, ToolSection, TrackCard, WorkingPanel, type ToolState } from "./bits";
 import type { NativeRouteProps } from "./registry";
+import SampleExample from "./SampleExample";
 
 const MAX_BYTES = 160 * 1024 * 1024;
 
@@ -236,6 +237,7 @@ export default function AudioInvertTool({ t }: { t: UiStrings }) {
           <div className="ss-drop-inner">
             <PickControl t={t} idle inputRef={inputRef} onPick={(f) => void takeFile(f)} />
             <p className="ss-drop-hint">{t.dropHint}</p>
+            <SampleExample t={t} onLoad={(f) => void takeFile(f)} />
           </div>
         ) : (
           <div className="ss-fileline">

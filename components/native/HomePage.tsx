@@ -8,7 +8,7 @@ import { inlineMd } from "@/lib/inline-md";
 import { formatMessage, uiStringsFor } from "@/lib/ui-strings";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import JoinerTool from "./JoinerTool";
-import NoiseReduceTool from "./NoiseReduceTool";
+import PitchSpeedTool from "./PitchSpeedTool";
 import type { NativeRouteProps } from "./registry";
 
 // Which page each task-matrix card opens, by the table's tool name.
@@ -86,7 +86,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                   ) : null}
                   {/* The noise reducer runs live on this page, under the matrix. */}
                   <div className="tool-bench">
-                    <NoiseReduceTool t={t} />
+                    <PitchSpeedTool t={t} />
                   </div>
                 </div>
               </section>

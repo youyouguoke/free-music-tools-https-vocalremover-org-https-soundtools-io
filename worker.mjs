@@ -203,7 +203,6 @@ import { handleApi } from "./backend/api.mjs";
 // closest page the current build serves (an anchor when the same job moved
 // onto one of the home page's tool sections, else the home page itself).
 const RETIRED_ROUTES = {
-  "/vocal-remover": { pathname: "/", hash: "#vocal-remover" },
   "/pitch-changer": { pathname: "/", hash: "#pitch-changer" },
   "/speed-changer": { pathname: "/", hash: "#audio-speed-changer" },
   "/audio-speed-changer": { pathname: "/", hash: "#audio-speed-changer" },
@@ -212,9 +211,7 @@ const RETIRED_ROUTES = {
   "/song-key-finder": { pathname: "/", hash: "#song-key-finder" },
   "/mp3-cutter": { pathname: "/", hash: "" },
   "/audio-converter": { pathname: "/", hash: "" },
-  "/audio-joiner": { pathname: "/", hash: "" },
   "/extract-audio-from-video": { pathname: "/", hash: "" },
-  "/noise-remover": { pathname: "/", hash: "" },
   "/how-to-make-a-ringtone": { pathname: "/", hash: "" },
   "/pricing": { pathname: "/", hash: "" },
   "/refund": { pathname: "/", hash: "" },
@@ -267,7 +264,7 @@ export default {
     // connect-src are named here so withMeasurementHosts can append the
     // reporting hosts; preview pages leave both unset (everything allowed).
     if (!preview && (headers.get("Content-Type") ?? "").toLowerCase().includes("text/html")) {
-      headers.set("Content-Security-Policy", `${headers.get("Content-Security-Policy")}; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; connect-src 'self' blob:`);
+      headers.set("Content-Security-Policy", `${headers.get("Content-Security-Policy")}; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob:; connect-src 'self' blob:`);
     }
     headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
     headers.set("X-Content-Type-Options", "nosniff");
@@ -286,7 +283,7 @@ export default {
       const hashes = manifest?.routes?.[routeKey];
       if (Array.isArray(hashes)) {
         const hosts = Array.isArray(manifest.hosts) ? manifest.hosts : [];
-        const scriptSrc = ["script-src 'self' 'wasm-unsafe-eval' blob:", ...hosts, ...hashes.map((hash) => `'${hash}'`)].join(" ");
+        const scriptSrc = ["script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval' blob:", ...hosts, ...hashes.map((hash) => `'${hash}'`)].join(" ");
         headers.set("Content-Security-Policy", `${headers.get("Content-Security-Policy")}; ${scriptSrc}; worker-src 'self' blob:`);
       } else if (manifest) {
         console.warn(`csp-route-unmapped:${routeKey} — withholding script-src (fail-open)`);

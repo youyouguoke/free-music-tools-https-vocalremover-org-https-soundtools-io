@@ -93,10 +93,10 @@ export function ExampleStrip({
         </p>
       ) : null}
       <div className="example-foot">
-        <button type="button" className="ss-secondary" onClick={() => void use()}>
+        <button type="button" className="ss-secondary" data-shipsite-example onClick={() => void use()}>
           {t.tryExample}
         </button>
-        <p className="example-source">
+        <p className="example-source" data-shipsite-example-credit>
           {formatMessage(t.exampleSource, { title: example.title, artist: example.artist, license: example.license })}{" "}
           <a href={example.source} target="_blank" rel="noreferrer">
             {t.exampleSourceLink}

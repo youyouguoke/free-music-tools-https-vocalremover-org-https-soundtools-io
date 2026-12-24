@@ -10,6 +10,7 @@ import { useMemo, useRef, useState } from "react";
 
 import { decodeAudioFile, fmtDuration, peaksFrom, pcmFallback } from "@/lib/audio-dsp";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
+import SampleExample from "./SampleExample";
 import { loadFfmpeg } from "@/lib/ffmpeg-client";
 import {
   RunButton,
@@ -216,8 +217,9 @@ export default function ConverterTool({
               id="vbr"
               data-tool-input="vbr"
               value={bitrate}
-              onChange={(ev) => setBitrate(ev.target.value)}
               disabled={!LOSSY.includes(fmt)}
+              aria-disabled={!LOSSY.includes(fmt)}
+              onChange={(ev) => setBitrate(ev.target.value)}
             >
               <option value="128">128 kbps</option>
               <option value="192">192 kbps</option>
@@ -249,6 +251,7 @@ export default function ConverterTool({
           onRun={() => void convert()}
         />
 
+        {file === null ? <SampleExample t={t} onLoad={pick} /> : null}
         {state === "working" ? <WorkingPanel stage={stage} progress={progress} /> : null}
         <ToolAlert message={error} />
 
@@ -257,7 +260,7 @@ export default function ConverterTool({
             <TrackCard
               t={t}
               tone="single"
-              label={t.converterResultLabel}
+              label={result.name}
               duration={fmtDuration(result.duration)}
               playing={playing}
               onToggle={() => {

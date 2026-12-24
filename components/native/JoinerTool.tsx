@@ -10,6 +10,7 @@ import { useCallback, useMemo, useRef, useState } from "react";
 
 import { decodeAudioFile, encodeWav, fmtDuration, peaksFrom } from "@/lib/audio-dsp";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
+import SampleExample from "./SampleExample";
 import {
   PickControl,
   RunButton,
@@ -52,10 +53,11 @@ export default function JoinerTool({
   );
 
   const addFiles = useCallback(
-    (files: FileList) => {
+    (files: File[] | FileList) => {
+      const list = Array.from(files as ArrayLike<File>);
       setError("");
       const next: Clip[] = [];
-      for (const file of Array.from(files)) {
+      for (const file of list) {
         if (file.size > MAX_BYTES_PER_FILE) {
           setError(formatMessage(t.fileTooBig, { name: file.name }));
           continue;
@@ -212,6 +214,8 @@ export default function JoinerTool({
           busy={state === "working"}
           onRun={() => void join()}
         />
+
+        {clips.length === 0 ? <SampleExample t={t} onLoad={(f) => addFiles([f])} twice /> : null}
 
         {state === "working" ? <WorkingPanel stage={stage} progress={progress} /> : null}
         <ToolAlert message={error} />

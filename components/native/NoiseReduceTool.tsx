@@ -9,8 +9,9 @@
 import { useMemo, useRef, useState } from "react";
 
 import { decodeAudioFile, fmtDuration, peaksFrom, pcmFallback } from "@/lib/audio-dsp";
-import { formatMessage, type UiStrings } from "@/lib/ui-strings";
+import SampleExample from "./SampleExample";
 import { loadFfmpeg } from "@/lib/ffmpeg-client";
+import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import {
   RunButton,
   ToolAlert,
@@ -159,7 +160,7 @@ export default function NoiseReduceTool({
   const durText = duration !== null ? fmtDuration(duration) : "";
 
   const tool = (
-    <ToolSection id="noise-reduce" state={state} label={t.noiseTitle}>
+    <ToolSection id="noise-remover" state={state} label={t.noiseTitle}>
       <div className="ss-tool-inner">
         <div className="tool-file-row">
           <label className="ss-file ss-primary pick-strong">
@@ -184,11 +185,11 @@ export default function NoiseReduceTool({
         </div>
 
         <div className="tool-field tool-field-slider">
-          <label htmlFor="nstrength">{t.noiseStrength}</label>
+          <label htmlFor="strength">{t.noiseStrength}</label>
           <div className="tool-slider-row">
             <input
-              id="nstrength"
-              data-tool-input="nstrength"
+              id="strength"
+              data-tool-input="strength"
               type="range"
               min="0"
               max="100"
@@ -196,7 +197,7 @@ export default function NoiseReduceTool({
               value={strength}
               onChange={(ev) => setStrength(Number(ev.target.value))}
             />
-            <output htmlFor="nstrength">{strength}%</output>
+            <output htmlFor="strength">{strength}%</output>
           </div>
         </div>
 
@@ -209,6 +210,7 @@ export default function NoiseReduceTool({
           onRun={() => void clean()}
         />
 
+        {file === null ? <SampleExample t={t} onLoad={pick} /> : null}
         {state === "working" ? <WorkingPanel stage={stage} progress={progress} /> : null}
         <ToolAlert message={error} />
 

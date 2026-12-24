@@ -12,6 +12,7 @@ import { useMemo, useRef, useState } from "react";
 
 import { decodeAudioFile, fmtDuration, peaksFrom, pcmFallback } from "@/lib/audio-dsp";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
+import SampleExample from "./SampleExample";
 import { loadFfmpeg } from "@/lib/ffmpeg-client";
 import {
   RunButton,
@@ -361,7 +362,7 @@ export default function CutterTool({
           busy={state === "working"}
           onRun={() => void cut()}
         />
-
+        {file === null ? <SampleExample t={t} onLoad={pick} /> : null}
         {state === "working" ? <WorkingPanel stage={stage} progress={progress} /> : null}
         <ToolAlert message={error} />
 
