@@ -1033,8 +1033,15 @@ main > .page-section { margin-top: var(--ss-section); }
 /* ---------- the tools collection (this design's home) ---------- */
 
 /* The remover console owns the first screen: centred, large, one path. */
+@media (min-width: 641px) {
+  .tool-stage > .ss-container { inline-size: 100%; margin-inline: 0; }
+}
 .tool-stage .ss-tool,
 .tool-stage .example-block { max-width: 780px; margin-inline: auto; }
+@media (max-width: 640px) {
+  .tool-stage .ss-tool,
+  .tool-stage .example-block { max-width: none; }
+}
 
 .ss-tool { padding: 22px 22px 24px; }
 .ss-tool-surface { display: contents; }
@@ -1081,6 +1088,10 @@ main > .page-section { margin-top: var(--ss-section); }
 [data-tool="karaoke-maker"] [data-tool-output] { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
 
 .tool-track { background: var(--surface-alt); border-radius: 12px; padding: 14px 16px 16px; display: grid; gap: 10px; min-width: 0; }
+.tool-track > * { min-width: 0; max-inline-size: 100%; }
+.tool-track-label { overflow-wrap: anywhere; }
+.tool-track-actions > * { min-width: 0; }
+[data-tool-output] { min-width: 0; max-inline-size: 100%; overflow: hidden; }
 .tool-track-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .tool-track-swatch { width: 12px; height: 12px; border-radius: 4px; background: var(--secondary); flex: none; }
 .tone-voc .tool-track-swatch { background: var(--accent); }
@@ -1193,9 +1204,7 @@ main > .page-section { margin-top: var(--ss-section); }
 
 /* Alignment: a container nested in one already sized by the lines spans its parent
    (no second gutter); small screens share the chrome's 16px edge everywhere. */
-@media (min-width: 641px) {
-  .ss-container .ss-container { inline-size: 100%; margin-inline: 0; }
-}
+.ss-container .ss-container { inline-size: 100%; margin-inline: 0; }
 @media (max-width: 640px) {
   :root { --ss-gutter: 16px; }
 }
