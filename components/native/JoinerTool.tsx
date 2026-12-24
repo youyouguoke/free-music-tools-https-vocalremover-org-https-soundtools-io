@@ -3,12 +3,13 @@
 // The audio joiner — the collection's flagship console. Decodes every file the
 // visitor adds, joins them in the chosen order with Web Audio and exports one
 // WAV. Harness contract: data-capability="audio-joiner", the multiple file
-// input carries data-tool-input="jfiles", the primary button sits in
+// input carries data-tool-input="source", the primary button sits in
 // .capability-actions, the result renders into [data-tool-output].
 
 import { useCallback, useMemo, useRef, useState } from "react";
 
 import { decodeAudioFile, encodeWav, fmtDuration, peaksFrom } from "@/lib/audio-dsp";
+import { loadFfmpeg } from "@/lib/ffmpeg-client";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import SampleExample from "./SampleExample";
 import {
@@ -26,6 +27,26 @@ type Clip = { id: number; file: File; name: string };
 let clipSeq = 0;
 
 const MAX_BYTES_PER_FILE = 160 * 1024 * 1024;
+
+/** Encode joined stereo s16 PCM as MP3 through the site's pinned ffmpeg engine. */
+async function encodeJoinedMp3(
+  chans: Float32Array[],
+  sampleRate: number,
+): Promise<Blob> {
+  const wav = encodeWav(chans, sampleRate);
+  const ffmpeg = await loadFfmpeg();
+  await ffmpeg.writeFile("joinIn.wav", new Uint8Array(await wav.arrayBuffer()));
+  try {
+    await ffmpeg.exec(["-i", "joinIn.wav", "-b:a", "192k", "-y", "merged.mp3"]);
+    const data = await ffmpeg.readFile("merged.mp3");
+    const bytes =
+      typeof data === "string" ? new TextEncoder().encode(data) : new Uint8Array(data);
+    return new Blob([bytes as Uint8Array<ArrayBuffer>], { type: "audio/mpeg" });
+  } finally {
+    await ffmpeg.deleteFile("joinIn.wav").catch(() => {});
+    await ffmpeg.deleteFile("merged.mp3").catch(() => {});
+  }
+}
 
 export default function JoinerTool({
   t,
@@ -127,10 +148,10 @@ export default function JoinerTool({
       const chans = Array.from({ length: channels }, (_, c) =>
         joined.getChannelData(c).slice(),
       );
-      const blob = encodeWav(chans, sampleRate);
       const peaks = peaksFrom(chans, 112);
+      const blob = await encodeJoinedMp3(chans, sampleRate);
       const url = URL.createObjectURL(blob);
-      setResult({ url, name: "joined.wav", duration: joined.duration, peaks });
+      setResult({ url, name: "merged.mp3", duration: joined.duration, peaks });
       setState("done");
       setProgress(100);
       setStage("");
@@ -178,7 +199,7 @@ export default function JoinerTool({
               type="file"
               multiple
               accept="audio/*,.mp3,.wav,.flac,.ogg,.m4a,.aac"
-              data-tool-input="jfiles"
+              data-tool-input="source"
               onClick={(e) => {
                 e.currentTarget.value = "";
               }}

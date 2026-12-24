@@ -3,7 +3,7 @@
 // MP3 / audio converter — transcode one file to MP3, WAV, M4A, FLAC or OGG at
 // a chosen bitrate, through the same pinned ffmpeg engine the other tools use.
 // Harness contract: data-capability="mp3-converter", file input
-// data-tool-input="vfile", format select vfmt, bitrate select vbr,
+// data-tool-input="source", format select vfmt, bitrate select vbr,
 // primary button in .capability-actions, result into [data-tool-output].
 
 import { useMemo, useRef, useState } from "react";
@@ -179,7 +179,7 @@ export default function ConverterTool({
             <input
               type="file"
               accept="audio/*,.mp3,.wav,.flac,.ogg,.m4a,.aac,.wma,.aiff"
-              data-tool-input="vfile"
+              data-tool-input="source"
               onClick={(e) => {
                 e.currentTarget.value = "";
               }}
@@ -200,7 +200,7 @@ export default function ConverterTool({
             <label htmlFor="vfmt">{t.converterFormat}</label>
             <select
               id="vfmt"
-              data-tool-input="vfmt"
+              data-tool-input="format"
               value={fmt}
               onChange={(ev) => setFmt(ev.target.value as Fmt)}
             >

@@ -8,7 +8,7 @@
 // data-capability / data-operation / data-state ("result" at the end) and
 // the inner surface div carries data-tool with the tool state ("done" at
 // the end); the file input
-// carries data-tool-input="song"; the primary button sits in
+// carries data-tool-input="source"; the primary button sits in
 // .capability-actions; results render into [data-tool-output]; export links
 // read "Export … WAV".
 

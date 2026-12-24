@@ -4,7 +4,7 @@
 // with the tempo left alone, or changes its playback speed by a factor
 // between 0.25x and 4x without touching the pitch, all in the browser.
 // Harness contract: data-capability="pitch-speed", file input
-// data-tool-input="pfile", number inputs psem and pspeed, primary button in
+// data-tool-input="source", number inputs psem and pspeed, primary button in
 // .capability-actions, result into [data-tool-output].
 
 import { useRef, useState } from "react";
@@ -130,7 +130,7 @@ export default function PitchSpeedTool({ t }: { t: UiStrings }) {
             <input
               type="file"
               accept="audio/*,.mp3,.wav,.flac,.ogg,.m4a,.aac"
-              data-tool-input="pfile"
+              data-tool-input="source"
               onClick={(e) => {
                 e.currentTarget.value = "";
               }}
@@ -157,7 +157,7 @@ export default function PitchSpeedTool({ t }: { t: UiStrings }) {
               inputMode="numeric"
               step="1"
               value={semitones}
-              data-tool-input="psem"
+              data-tool-input="semitones"
               onChange={(e) => setSemitones(e.target.value)}
             />
           </div>
@@ -171,7 +171,7 @@ export default function PitchSpeedTool({ t }: { t: UiStrings }) {
               min="0.25"
               max="4"
               value={speed}
-              data-tool-input="pspeed"
+              data-tool-input="speed"
               onChange={(e) => setSpeed(e.target.value)}
             />
           </div>

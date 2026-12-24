@@ -4,7 +4,7 @@
 // export it as WAV, an iPhone ringtone (m4r) or the source format. The job
 // runs through the same pinned ffmpeg engine the other tools use. Harness
 // contract: data-capability="audio-cutter", the file input carries
-// data-tool-input="cfile", start/end/fades are cstart/cend/cfi/cfo, the
+// data-tool-input="source", start/end/fades are cstart/cend/cfi/cfo, the
 // format select is cfmt, the primary button sits in .capability-actions and
 // the result renders into [data-tool-output].
 
@@ -227,7 +227,7 @@ export default function CutterTool({
               ref={inputRef}
               type="file"
               accept="audio/*,.mp3,.wav,.flac,.ogg,.m4a,.aac"
-              data-tool-input="cfile"
+              data-tool-input="source"
               onClick={(e) => {
                 e.currentTarget.value = "";
               }}

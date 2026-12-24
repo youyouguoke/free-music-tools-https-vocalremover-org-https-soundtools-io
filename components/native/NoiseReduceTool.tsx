@@ -3,7 +3,7 @@
 // Noise reducer — cleans voice recordings with ffmpeg's spectral denoiser
 // (afftdn) plus gentle high-pass/low-pass filters scaled by the strength
 // control. Harness contract: data-capability="noise-reduce", file input
-// data-tool-input="nfile", strength slider nstrength (0-100, default 50),
+// data-tool-input="source", strength slider nstrength (0-100, default 50),
 // primary button in .capability-actions, result into [data-tool-output].
 
 import { useMemo, useRef, useState } from "react";
@@ -168,7 +168,7 @@ export default function NoiseReduceTool({
             <input
               type="file"
               accept="audio/*,.mp3,.wav,.flac,.ogg,.m4a,.aac"
-              data-tool-input="nfile"
+              data-tool-input="source"
               onClick={(e) => {
                 e.currentTarget.value = "";
               }}
