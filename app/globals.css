@@ -109,7 +109,7 @@ h1, h2, h3 {
   text-decoration: none;
   font-weight: 600;
   font-size: 15.5px;
-  padding: 8px 2px;
+  padding: 13px 2px;
 }
 .site-nav a:hover { color: var(--text); }
 .site-nav a[aria-current="page"] { color: var(--text); }
@@ -173,7 +173,8 @@ h1, h2, h3 {
   color: var(--text);
   text-decoration: none;
   font-size: 15px;
-  padding: 4px 0;
+  padding: 10px 0;
+  display: block;
 }
 .footer-group a:hover { color: var(--accent); }
 .footer-smallprint {

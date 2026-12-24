@@ -1,8 +1,8 @@
 {
   "title": "Contact Music Tools",
-  "description": "Report a wrong result, suggest a missing tool or ask a privacy question. The form on this page goes straight to the owner of Music Tools.",
+  "description": "Write to Music Tools: report a wrong result, ask for a missing tool, or request deletion of any data you left on the site.",
   "h1": "Contact Music Tools",
-  "heroText": "The form on this page reaches the owner directly. Most messages get an answer within a few days.",
+  "heroText": "The site is run by its owner, and the form below is the fastest way to reach them. Write in English or Chinese; an answer usually comes within a few days.",
   "ctas": [
     {
       "label": "Back to the tools",
@@ -12,38 +12,34 @@
   ],
   "sections": [
     {
-      "id": "write-about",
-      "title": "What visitors write about",
-      "body": "Three kinds of message cover most of the mail this site gets. Whichever yours is, include what the site needs so it can be acted on.",
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Three kinds of message are useful here.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Name the tool, describe the file you used and the result you expected, so the problem can be reproduced."
+          "body": "Tell us the tool you used, the file you opened (format and rough length), the settings you chose, and the result you expected. That is what we need to reproduce the problem."
         },
         {
           "title": "A missing tool or feature",
-          "body": "Say the job you were trying to finish. Suggestions that name a real task get built first."
+          "body": "Say the job you wanted to finish and what stopped you. Requests decide what gets built next."
         },
         {
-          "title": "A privacy or deletion question",
-          "body": "Describe what you believe was collected. No file you load is ever uploaded, so there is usually nothing to delete, but you will get a straight answer."
+          "title": "Privacy and deletion",
+          "body": "Files are processed on your own device and never uploaded, so there is normally nothing of yours stored here. If you believe otherwise, describe what to find and we will delete it and reply."
         }
       ]
     },
     {
-      "id": "cannot-help-with",
-      "title": "What this site cannot help with",
-      "body": "The owner cannot restore a file you did not save, extract audio from recordings you do not have the rights to, or give legal advice about music licensing. Questions about those belong with your editor, a lawyer or the rights holder."
+      "id": "limits",
+      "title": "What we cannot help with",
+      "body": "We cannot remove copyright protection from music, help download songs from streaming services, or give legal advice about rights to a recording. Messages about those topics get no reply beyond this line."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
+    "@type": "ContactPage",
     "name": "Contact Music Tools",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Music Tools",
-      "url": "https://freemusictools.net/"
-    }
+    "url": "https://freemusictools.net/contact/"
   }
 }

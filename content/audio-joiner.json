@@ -1,0 +1,158 @@
+{
+  "title": "Audio Joiner Online Free – Merge Audio Files",
+  "description": "Merge two or more audio files into one, free and online. This audio joiner runs in your browser, keeps your files on your device and gives you one download.",
+  "h1": "Audio Joiner",
+  "heroText": "This free audio joiner merges the audio files you open, in the order you choose, into one exported audio file. The merging happens in your browser, so your files are never uploaded and the result is ready as soon as your device finishes the work.",
+  "ctas": [
+    {
+      "label": "Convert the joined file",
+      "href": "/mp3-converter/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-to",
+      "title": "How to merge audio files",
+      "body": "Three steps, and the tool stays on this page the whole time. Nothing to install and nothing to sign up for.",
+      "steps": [
+        {
+          "title": "Open your files",
+          "body": "Add two or more audio files from your device. The order you give them is the order they play in the joined file, so arrange them the way you want to hear them."
+        },
+        {
+          "title": "Let the browser do the merging",
+          "body": "Your browser decodes each file and joins them end to end. Because this is browser audio processing, the files stay on your device and the speed depends on your machine, not on a queue somewhere else."
+        },
+        {
+          "title": "Download the result",
+          "body": "The joined audio appears as one downloadable file. Save it, and use it anywhere a single audio file works."
+        }
+      ]
+    },
+    {
+      "id": "formats",
+      "title": "Formats and file handling",
+      "body": "The joiner works with the common audio formats people already have, and it does not ask your files to match before it merges them.",
+      "items": [
+        {
+          "title": "Different lengths are fine",
+          "body": "Files do not need to be the same length. A two-minute intro can sit in front of an hour-long recording, and the joined file simply plays one after the other."
+        },
+        {
+          "title": "Podcast episodes and chapter tracks",
+          "body": "Podcast merging is one of the most common uses: several episode segments or chapter recordings become one continuous file, ready to publish or archive as a single download."
+        },
+        {
+          "title": "The same idea on other sites",
+          "body": "Vocal Remover names its equivalent page Audio Joiner Online (vocalremover.org, read 2026-12-24), which is a sign the job itself is what people search for. This page does the same job without sending your files to a server."
+        },
+        {
+          "title": "Need a different audio job first?",
+          "body": "If your files need cutting or converting before they are joined, the [audio cutter](/audio-cutter/) trims a time range out of a file, and the [MP3 converter](/mp3-converter/) brings everything to one format before you merge."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Questions about merging audio",
+      "body": "What visitors ask before their first merge. For anything the tool got wrong, the contact page is the fastest way to reach the owner."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How many files can I join at once?",
+      "answer": "Two or more, with no fixed upper limit. The practical ceiling is your device's memory, because every file is decoded in your browser before the files are joined. On a normal laptop, typical music and voice files merge comfortably in one pass."
+    },
+    {
+      "question": "Do the files have to be the same format?",
+      "answer": "No. The joiner decodes each file you open and writes one continuous result, so mixed sources such as a wav intro before mp3 chapters still produce a single playable audio file."
+    },
+    {
+      "question": "Are my files uploaded anywhere?",
+      "answer": "No. Merging runs in your browser with the files already on your device. Nothing is sent to a server, and nothing is stored once you close the page. If you need a result that looks wrong, tell us through the form on the contact page."
+    },
+    {
+      "question": "How long does a merge take?",
+      "answer": "Usually a few seconds for typical song or voice files on a desktop computer. Long recordings and large files take proportionally longer, since the work happens on your device rather than in a distant data centre."
+    },
+    {
+      "question": "What do I do after merging?",
+      "answer": "Common next steps are already on this site: convert the joined file to another format with the [MP3 converter](/mp3-converter/), or lower the vocals of a music mix with the [vocal reducer](/vocal-remover/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://freemusictools.net/#audio-joiner",
+        "name": "Audio Joiner",
+        "url": "https://freemusictools.net/audio-joiner/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any (runs in the browser)",
+        "description": "A free online audio joiner that merges two or more audio files, in the order you choose, into one exported audio file, processed in your browser.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@id": "https://freemusictools.net/#organization"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://freemusictools.net/#organization",
+        "name": "Music Tools",
+        "url": "https://freemusictools.net/"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://freemusictools.net/audio-joiner/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How many files can I join at once?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Two or more, with no fixed upper limit. The practical ceiling is your device's memory, because every file is decoded in your browser before the files are joined. On a normal laptop, typical music and voice files merge comfortably in one pass."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do the files have to be the same format?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The joiner decodes each file you open and writes one continuous result, so mixed sources such as a wav intro before mp3 chapters still produce a single playable audio file."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my files uploaded anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Merging runs in your browser with the files already on your device. Nothing is sent to a server, and nothing is stored once you close the page. If you need a result that looks wrong, tell us through the form on the contact page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long does a merge take?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Usually a few seconds for typical song or voice files on a desktop computer. Long recordings and large files take proportionally longer, since the work happens on your device rather than in a distant data centre."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What do I do after merging?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Common next steps are already on this site: convert the joined file to another format with the MP3 converter, or lower the vocals of a music mix with the vocal reducer."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

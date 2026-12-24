@@ -2,14 +2,18 @@
   "available": [
     "/images/how-it-works-desk.png",
     "/images/vision-manifest.json",
-    "/images/entities/vocal-remover.svg",
-    "/images/entities/karaoke-maker.svg",
-    "/images/entities/pitch-changer.svg",
-    "/images/entities/song-key-finder.svg",
-    "/images/entities/bpm-finder.svg",
-    "/images/entities/mp3-cutter.svg",
-    "/images/entities/audio-speed-changer.svg",
-    "/images/entities/audio-invert.svg"
+    "/images/entities/home-index-joiner.svg",
+    "/images/entities/home-index-cutter.svg",
+    "/images/entities/home-index-converter.svg",
+    "/images/entities/home-index-vocals.svg",
+    "/images/entities/home-index-invert.svg",
+    "/images/entities/mp3.svg",
+    "/images/entities/wav.svg",
+    "/images/entities/m4r.svg",
+    "/images/entities/source-format.svg",
+    "/images/entities/m4a.svg",
+    "/images/entities/flac.svg",
+    "/images/entities/ogg.svg"
   ],
   "missing": []
 }

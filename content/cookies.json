@@ -1,63 +1,49 @@
 {
   "title": "Cookie Policy – Music Tools",
-  "description": "How Music Tools handles cookies and browser storage: no tracking cookies, files processed locally in your browser, and how to clear stored data.",
+  "description": "How Music Tools uses cookies and similar storage on your browser, what each type does, and how to control or delete them.",
   "h1": "Cookie Policy",
   "heroText": "",
   "ctas": [],
   "sections": [
     {
       "id": "what-we-store",
-      "title": "What this site stores",
-      "body": "Music Tools uses almost no cookies. The audio tools on this site, including the mp3 cutter, run entirely as browser audio processing on your own device: your files never reach a server. Because of that, this site does not need advertising or tracking cookies of any kind.",
+      "title": "What Music Tools stores in your browser",
+      "body": "Music Tools is an independent site run by its owner, offering free browser audio tools such as the audio cutter and vocal remover. Most of what the site does happens on your device, so it needs very little stored data. This page explains the only things we place in your browser and how to remove them.",
       "items": [
         {
-          "title": "No tracking cookies",
-          "body": "No analytics trackers, advertising pixels or cross-site cookies are set. Nothing about your visits is shared with ad networks or data brokers."
-        },
-        {
           "title": "Preference storage",
-          "body": "The site may save small settings in your browser's local storage, such as your last chosen tool or volume level, so the page remembers them on your next visit. This data stays on your device and is never sent anywhere."
+          "body": "If you adjust a tool setting such as fade in on the audio cutter, we may remember that choice in your browser's local storage so the tool opens the way you left it. This stays on your device."
         },
         {
-          "title": "Working files stay local",
-          "body": "Files you load into a tool stay in your browser's memory for that session. Closing the tab or browser clears them; they are not written to disk by the site."
+          "title": "Essential cookies",
+          "body": "The site may set a small cookie needed for the pages to work, such as remembering that you closed a notice. These cookies carry no personal profile and are never used to follow you across other sites."
+        },
+        {
+          "title": "No advertising cookies",
+          "body": "Music Tools does not run advertising trackers. No third-party ad or analytics cookie is set to build a profile of you."
         }
       ]
     },
     {
-      "id": "why-no-cookies",
-      "title": "Why we keep it this way",
-      "body": "Every tool here works on your device, so there is no server-side session to maintain and no account to sign into for basic use. That removes the main reasons most sites set cookies. It also means there is no consent banner to click through: there is nothing to consent to."
+      "id": "audio-file-upload-privacy",
+      "title": "Your files stay on your device",
+      "body": "The tools here — the joiner, cutter, converter and vocal remover — process the audio file you open directly in your browser. Your audio file upload privacy does not depend on a server setting, because the file never leaves your computer. For the full explanation, read our [Privacy Policy](/privacy/)."
     },
     {
-      "id": "clearing-data",
-      "title": "Clearing stored data",
-      "body": "You can remove everything this site has stored at any time through your browser settings. In Chrome, Edge or Firefox, open the site-data or cookies settings, find freemusictools.net and delete its stored data. Clearing your browser's site data for all sites also removes it."
+      "id": "controlling-cookies",
+      "title": "How to control cookies",
+      "body": "You control cookies in your own browser settings. Clearing site data for freemusictools.net removes everything the site has stored, including remembered tool preferences, and the tools keep working; they simply open at their defaults again. Most browsers also let you block cookies from specific sites entirely."
     },
     {
       "id": "changes",
       "title": "Changes to this policy",
-      "body": "If the site ever adds a feature that requires a cookie, this page will be updated to say exactly what is set, why, and how to refuse it before the feature goes live."
-    }
-  ],
-  "faq": [
-    {
-      "question": "Do I need to accept cookies to use the tools?",
-      "answer": "No. The tools work without any cookie or consent step. Audio processing happens in your own browser, so loading a file, cutting it and downloading the result needs no account and no stored consent."
-    },
-    {
-      "question": "Does the site see the audio files I work on?",
-      "answer": "No. Files are opened and processed by your browser locally. Nothing is uploaded, so there is no upload log and no file retention period to explain."
-    },
-    {
-      "question": "Who can I contact about privacy questions?",
-      "answer": "Use the message form on the [contact page](/contact/). Include the page you were on and what you saw, and the owner will reply about how any data on your device or the site is handled."
+      "body": "If the way this site uses browser storage changes, we will update this page and the date below. Questions about cookies or anything else on the site can be sent through the message form on our [Contact](/contact/) page."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookie Policy",
+    "name": "Cookie Policy – Music Tools",
     "url": "https://freemusictools.net/cookies/",
     "publisher": {
       "@type": "Organization",

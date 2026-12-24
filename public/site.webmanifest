@@ -1,11 +1,11 @@
 {
   "name": "Music Tools",
   "short_name": "Music Tools",
-  "description": "Shipsite generated site for music tools collection",
+  "description": "Free browser-based audio tools: merge, cut and convert audio files, reduce vocals. No sign-up, no upload – your files never leave your device.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#10242e",
-  "theme_color": "#10242e",
+  "background_color": "#0d1a26",
+  "theme_color": "#0d1a26",
   "icons": [
     {
       "src": "/favicon.svg",

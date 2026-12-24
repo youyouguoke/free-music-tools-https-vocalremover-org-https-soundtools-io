@@ -1,0 +1,151 @@
+{
+  "title": "Vocal Remover Online Free – Lower Vocals in a Song | Music Tools",
+  "description": "Lower the vocals in any song free, right in your browser. No upload, no sign-up: open a stereo file, reduce the voice, and download the result.",
+  "h1": "Free Vocal Reducer: Lower the Vocals in a Song",
+  "heroText": "This vocal remover lowers the voice in a stereo song and gives you the result as a file you can download, free, without an account. Your song is processed on your own device: nothing is uploaded, so there is no queue and no wait.",
+  "ctas": [
+    {
+      "label": "Lower the vocals now",
+      "href": "/vocal-remover/",
+      "primary": true
+    },
+    {
+      "label": "Invert audio phase instead",
+      "href": "/audio-invert/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-to",
+      "title": "How to lower the vocals",
+      "body": "Three steps, about a minute for a typical song. The heavy work happens on your machine, so the time depends on the length of the file and the speed of your device.",
+      "steps": [
+        {
+          "title": "Open a song",
+          "body": "Pick any stereo audio file from your device — mp3, wav, m4a and other common formats work. A video file works too: its audio track is used and converted for you, the same way our mp3 converter handles video files."
+        },
+        {
+          "title": "Set how much voice to take out",
+          "body": "Choose the reduction strength and listen to a preview. Center-channel cancellation is strongest on songs where the voice sits in the middle of the stereo mix; backing vocals spread across the sides stay quieter to remove."
+        },
+        {
+          "title": "Download the result",
+          "body": "Export the reduced-vocal version as an audio file and save it. Use it as a rough karaoke track, a practice backing for an instrument, or the input for further edits.",
+          "image": {
+            "src": "/images/how-it-works-desk.png",
+            "alt": "A person wearing headphones editing audio on a laptop",
+            "credit": "Nina zeynep güler 🦕 zz via Pexels",
+            "sourceUrl": "https://www.pexels.com/photo/man-in-headphones-using-laptop-14413111/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "How the voice comes out",
+      "body": "The tool cancels the center channel of a stereo mix: it inverts one channel and adds it to the other, so everything panned to the middle — usually the lead voice and the bass — loses energy. It is the same phase-cancellation trick our [audio inverter](/audio-invert/) performs on its own, applied automatically. What is left is a lower-voice version, not separated stems.",
+      "items": [
+        {
+          "title": "Works best on",
+          "body": "Songs mixed with the lead voice dead center and little reverb around it: pop, rock and most studio recordings."
+        },
+        {
+          "title": "Works less well on",
+          "body": "Mono files, heavily reverberant mixes, and acapella-style recordings. On these the cancellation has little or no center signal to subtract, so the change is small."
+        },
+        {
+          "title": "What it does not do",
+          "body": "It does not split a song into separate voice and instrument files. For a true stem split you would need a separate AI service, which runs on a server — this tool runs entirely on your device instead."
+        }
+      ]
+    },
+    {
+      "id": "free-vs-fast",
+      "title": "Free and without upload",
+      "body": "Most other vocal remover services send your song to a server and hold you behind upload limits, accounts or per-day caps. This page is a different kind of vocal remover: the processing is done by your browser, so there is nothing to upload, nothing to sign in to, and no daily allowance to count. [Vocal Remover](https://vocalremover.org/) is the best-known tool in this category (read 24 Dec 2026); it runs its heavier separation on its servers, while this page does its job on your machine before and after the file ever leaves your hands — which it never has to. That also means big files are fine and nothing you open here is stored anywhere."
+    },
+    {
+      "id": "next",
+      "title": "Keep working on the result",
+      "body": "Music Tools has a full set of free tools for the jobs that follow: [join audio files](/audio-joiner/) into one track, [trim a section](/audio-cutter/) out of the result, or [convert audio files](/mp3-converter/) to another format."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this vocal remover really free?",
+      "answer": "Yes. Every tool on Music Tools, including this one, runs free with no account and no daily cap. Everything is processed on your own device, so there is no reason to limit it."
+    },
+    {
+      "question": "Is my song uploaded to a server?",
+      "answer": "No. The file is opened and processed on your own device, and the result is saved from your browser straight to your disk. Nothing leaves your machine, which is why there is no upload wait and no file-size limit beyond your device's memory."
+    },
+    {
+      "question": "Why can I still hear some of the voice?",
+      "answer": "Center-channel cancellation removes what sits exactly in the middle of the stereo mix. Reverb around the voice, doubles panned left and right, and backing vocals remain, so expect a reduced voice rather than silence. Mono files cancel almost nothing."
+    },
+    {
+      "question": "Which formats can I open and save?",
+      "answer": "You can open common audio formats — mp3, wav, m4a, flac, ogg — and the audio track of a video file, and save the result as a standard audio file. If you need a specific format for the output, convert it afterward with the mp3 converter."
+    },
+    {
+      "question": "Can I get fully separate vocals and instruments?",
+      "answer": "Not with this tool. It lowers the voice by cancelling the center channel in one pass. Full separation into individual stems needs AI models that run on a server, which is a different kind of service from this page's on-device processing."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Music Tools Vocal Reducer",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any (browser-based)",
+        "url": "https://freemusictools.net/vocal-remover/",
+        "description": "Lowers the vocals in a stereo song with center-channel cancellation, processed in the browser.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this vocal remover really free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every tool on Music Tools, including this one, runs free with no account and no daily cap."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my song uploaded to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The file is opened and processed on your own device, and nothing leaves your machine."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why can I still hear some of the voice?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Center-channel cancellation removes only what sits exactly in the middle of the stereo mix; reverb and backing vocals remain."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which formats can I open and save?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Common audio formats including mp3, wav, m4a, flac and ogg, plus the audio track of a video file."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

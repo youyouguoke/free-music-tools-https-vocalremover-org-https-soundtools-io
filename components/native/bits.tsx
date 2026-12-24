@@ -103,11 +103,13 @@ export function PickControl({
   idle,
   inputRef,
   onPick,
+  inputId = "song",
 }: {
   t: UiStrings;
   idle: boolean;
   inputRef: RefObject<HTMLInputElement | null>;
   onPick: (file: File) => void;
+  inputId?: string;
 }) {
   return (
     <label className={idle ? "ss-file ss-primary pick-strong" : "ss-file ss-secondary pick-quiet"}>
@@ -116,7 +118,7 @@ export function PickControl({
         ref={inputRef}
         type="file"
         accept="audio/*,.mp3,.wav,.flac,.ogg,.m4a,.aac"
-        data-tool-input="song"
+        data-tool-input={inputId}
         onClick={(e) => {
           // Let the same file be picked again on a later open; never clear in
           // onChange — the input must keep the file the visitor chose.

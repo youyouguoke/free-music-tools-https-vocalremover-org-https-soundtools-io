@@ -338,7 +338,7 @@ function SplitterTool({
               <span className="ss-drop-icon">
                 <DropIcon />
               </span>
-              <PickControl t={t} idle inputRef={inputRef} onPick={(f) => void takeFile(f)} />
+              <PickControl t={t} idle inputId="vfile" inputRef={inputRef} onPick={(f) => void takeFile(f)} />
               <p className="ss-drop-hint">{t.dropHint}</p>
             </div>
           ) : (
@@ -351,7 +351,7 @@ function SplitterTool({
                 </span>
               ) : null}
               {mono ? <span className="ss-filemono">{t.monoWarning}</span> : null}
-              <PickControl t={t} idle={false} inputRef={inputRef} onPick={(f) => void takeFile(f)} />
+              <PickControl t={t} idle={false} inputId="vfile" inputRef={inputRef} onPick={(f) => void takeFile(f)} />
             </div>
           )}
         </div>

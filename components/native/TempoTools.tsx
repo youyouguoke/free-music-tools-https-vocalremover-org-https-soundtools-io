@@ -171,7 +171,7 @@ function StretchTool({ t, kind }: { t: UiStrings; kind: "pitch" | "speed" }) {
           title: t.pitchTool,
           fieldId: "pitch-semitones",
           fieldLabel: t.semitones,
-          fieldInput: "semitones",
+          fieldInput: "psemitones",
           min: -12,
           max: 12,
           step: 1,
@@ -186,7 +186,7 @@ function StretchTool({ t, kind }: { t: UiStrings; kind: "pitch" | "speed" }) {
           title: t.speedTool,
           fieldId: "speed-tempo",
           fieldLabel: t.tempo,
-          fieldInput: "tempo",
+          fieldInput: "pspeed",
           min: 25,
           max: 250,
           step: 5,
@@ -220,7 +220,7 @@ function StretchTool({ t, kind }: { t: UiStrings; kind: "pitch" | "speed" }) {
       >
         {state === "idle" ? (
           <div className="ss-drop-inner">
-            <PickControl t={t} idle inputRef={inputRef} onPick={(f) => void takeFile(f)} />
+            <PickControl t={t} idle inputId="pfile" inputRef={inputRef} onPick={(f) => void takeFile(f)} />
             <p className="ss-drop-hint">{t.dropHint}</p>
           </div>
         ) : (
@@ -232,7 +232,7 @@ function StretchTool({ t, kind }: { t: UiStrings; kind: "pitch" | "speed" }) {
                 {info.rate ? ` · ${info.rate}` : ""}
               </span>
             ) : null}
-            <PickControl t={t} idle={false} inputRef={inputRef} onPick={(f) => void takeFile(f)} />
+            <PickControl t={t} idle={false} inputId="pfile" inputRef={inputRef} onPick={(f) => void takeFile(f)} />
           </div>
         )}
       </div>

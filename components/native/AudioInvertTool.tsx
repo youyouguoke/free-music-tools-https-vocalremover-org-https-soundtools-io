@@ -318,8 +318,8 @@ export default function AudioInvertTool({ t }: { t: UiStrings }) {
           <h4 className="tool-example-heading">{t.exampleHeadingInvert}</h4>
           <p className="tool-example-body">{t.exampleBodyInvert}</p>
           <div className="tool-example-players">
-            <audio controls preload="none" src={EXAMPLE.original} aria-label={`${t.original} — ${EXAMPLE.title}`} />
-            <audio controls preload="none" src={EXAMPLE.inverted} aria-label={`${t.invertedTrack} — ${EXAMPLE.title}`} />
+            <audio controls preload="none" src={EXAMPLE.original} aria-label={`${t.original}: ${EXAMPLE.title}`} />
+            <audio controls preload="none" src={EXAMPLE.inverted} aria-label={`${t.invertedTrack}: ${EXAMPLE.title}`} />
           </div>
           <p className="tool-example-actions">
             <button type="button" className="ss-secondary" onClick={() => void useExample()}>
@@ -361,6 +361,7 @@ export function AudioInvertToolPage({ content, config }: NativeRouteProps) {
           </div>
         </section>
 
+        <article className="page-article">
         {content.sections.map((section) => {
           const steps = "steps" in section ? section.steps : undefined;
           const items = "items" in section ? section.items : undefined;
@@ -385,7 +386,7 @@ export function AudioInvertToolPage({ content, config }: NativeRouteProps) {
                     <ul className="points-list">
                       {items.map((item) => (
                         <li key={item.title}>
-                          <strong>{item.title}</strong> — {inlineMd(item.body)}
+                          <strong>{item.title}:</strong> {inlineMd(item.body)}
                         </li>
                       ))}
                     </ul>
@@ -416,6 +417,7 @@ export function AudioInvertToolPage({ content, config }: NativeRouteProps) {
             </div>
           </div>
         </section>
+        </article>
       </main>
       <SiteFooter config={config} />
     </>

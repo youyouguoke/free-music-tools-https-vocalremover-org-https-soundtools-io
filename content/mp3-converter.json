@@ -1,0 +1,177 @@
+{
+  "title": "Free MP3 Converter – Audio Converter for MP3, WAV & More | Music Tools",
+  "description": "Free audio converter that turns any audio or video file into mp3, wav, m4a, flac or ogg in your browser. Pick the bitrate. No upload, no sign-up.",
+  "h1": "Free MP3 Converter: Audio Converter to MP3",
+  "heroText": "Convert any audio file to mp3, wav, m4a, flac or ogg without installing anything. Music Tools' converter runs in your browser: you choose the format, the bitrate and the sample rate, and it can pull the audio track out of a video file too. Free, and nothing is ever uploaded.",
+  "ctas": [
+    {
+      "label": "Convert my file",
+      "href": "/mp3-converter/",
+      "primary": true
+    },
+    {
+      "label": "Cut a clip from it first",
+      "href": "/audio-cutter/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-to",
+      "title": "How to convert audio in four steps",
+      "body": "A typical song converts in seconds because the file never leaves your device. Follow the four steps below.",
+      "steps": [
+        {
+          "title": "Open your file",
+          "body": "Pick an audio file, or a video you want the sound track from. The tool lists what it found: format, length and channels."
+        },
+        {
+          "title": "Choose the output format",
+          "body": "Select mp3, wav, m4a, flac or ogg from the format list. Each one is explained in the table below if you are unsure."
+        },
+        {
+          "title": "Set bitrate and sample rate",
+          "body": "Keep the defaults for everyday listening, or set them yourself for a specific player or archive requirement."
+        },
+        {
+          "title": "Convert and save",
+          "body": "Start the conversion and the file is written straight to your device. No account, no watermark, no waiting in a queue."
+        }
+      ]
+    },
+    {
+      "id": "formats",
+      "title": "Formats this audio converter handles",
+      "body": "Input and output are matched below. Video files are accepted as input for every output format.",
+      "table": {
+        "caption": "Format choices and what they suit",
+        "columns": [
+          "Format",
+          "Type",
+          "Best for"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "mp3",
+              "Lossy",
+              "The universal audio converter target: plays on every device and app"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "wav",
+              "Lossless",
+              "Wav output for editors, samplers and archive copies"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "m4a",
+              "Lossy",
+              "Apple devices; smaller files than mp3 at the same quality"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "flac",
+              "Lossless",
+              "Full-quality archives for audiophiles and mastering work"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "ogg",
+              "Lossy",
+              "Open format favoured by game engines and some streaming apps"
+            ],
+            "status": "working"
+          }
+        ],
+        "lastCheckedAt": "2026-12-24"
+      }
+    },
+    {
+      "id": "bitrate",
+      "title": "Which bitrate should I pick?",
+      "body": "Bitrate decides how big an mp3 or ogg file is and how much detail it keeps. For spoken word, 96 kbps is enough. For music, 192 kbps is a safe default that most listeners cannot tell from higher rates. Use 320 kbps when a player or label demands maximum mp3 quality; for lossless formats the bitrate box is ignored, because wav and flac keep every sample."
+    },
+    {
+      "id": "faq",
+      "title": "Frequently asked questions",
+      "body": "Short answers to what visitors ask about converting audio here. Each question is answered once, on this page only."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I convert a video to mp3?",
+      "answer": "Yes. Open any video file, choose mp3 as the output, and the converter extracts its audio track. This works for mp4, mov and webm inputs, and the same applies if you pick wav, m4a, flac or ogg instead."
+    },
+    {
+      "question": "What does converting flac to mp3 cost me in quality?",
+      "answer": "Some. mp3 is a lossy format, so the conversion discards detail the flac file holds. At 192 kbps or above the difference is hard to hear on ordinary headphones; keep a flac or wav output if you plan to edit or re-convert the file later."
+    },
+    {
+      "question": "Is my file uploaded anywhere?",
+      "answer": "No. The conversion runs entirely inside your browser, so large files convert without an upload wait and nothing is stored on a server. Your original and the converted copy both stay on your device."
+    },
+    {
+      "question": "Can I trim before I convert?",
+      "answer": "Yes. Use the [audio cutter](/audio-cutter/) to pick the range and export it, then open that clip here. If your job is combining several files instead, the [audio joiner](/audio-joiner/) can merge audio files first."
+    },
+    {
+      "question": "What else can I do with the converted file?",
+      "answer": "Run it through the [vocal reducer](/vocal-remover/) to lower the vocals of a stereo song and use it as a karaoke maker, or see the rest of the [free online audio tools](/) on the home page."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "MP3 Converter – Music Tools",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any (browser-based)",
+        "url": "https://freemusictools.net/mp3-converter/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I convert a video to mp3?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Open any video file, choose mp3 as the output, and the converter extracts its audio track. Works for mp4, mov and webm inputs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does converting flac to mp3 cost me in quality?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Some. mp3 is a lossy format, so the conversion discards detail the flac file holds. At 192 kbps or above the difference is hard to hear."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my file uploaded anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The conversion runs entirely inside your browser and nothing is stored on a server."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

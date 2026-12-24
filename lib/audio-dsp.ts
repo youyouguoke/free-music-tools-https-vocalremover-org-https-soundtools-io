@@ -19,13 +19,91 @@ export async function decodeAudioFile(file: File): Promise<AudioBuffer> {
     window.AudioContext ??
     (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
   if (!AudioCtor) throw new Error("no-audio-context");
+  const data = await file.arrayBuffer();
   const ctx = new AudioCtor();
   try {
-    const data = await file.arrayBuffer();
-    return await ctx.decodeAudioData(data);
+    // decodeAudioData detaches the buffer it is given; hand it a copy so the
+    // original stays readable for the direct WAV fallback below.
+    const decoded = await Promise.race([
+      ctx.decodeAudioData(data.slice(0)),
+      new Promise<null>((resolve) => setTimeout(() => resolve(null), 10_000)),
+    ]);
+    if (decoded) return decoded;
+  } catch {
+    // fall through to the WAV reader
   } finally {
     void ctx.close();
   }
+  const wav = readWavPcm(data);
+  if (wav) {
+    // A real AudioBuffer can only be built by an AudioContext's createBuffer
+    // (the constructor needs its own options shape); the tools only read
+    // length / sampleRate / numberOfChannels / getChannelData, so a plain
+    // object with those serves everywhere decodeAudioData could not.
+    return {
+      length: wav.length,
+      numberOfChannels: wav.numberOfChannels,
+      sampleRate: wav.sampleRate,
+      duration: wav.length / wav.sampleRate,
+      getChannelData: wav.getChannelData,
+    } as AudioBuffer;
+  }
+  throw new Error("decode-failed");
+}
+
+/** Minimal PCM WAV reader: fmt + data chunks, 8/16/24/32-bit, float or int. */
+export function readWavPcm(
+  data: ArrayBuffer,
+): { length: number; numberOfChannels: number; sampleRate: number; getChannelData: (c: number) => Float32Array } | null {
+  const view = new DataView(data);
+  if (data.byteLength < 44 || view.getUint32(0, true) !== 0x46464952 /* RIFF */ || view.getUint32(8, true) !== 0x45564157 /* WAVE */) return null;
+  let offset = 12;
+  let fmt: { channels: number; rate: number; bits: number; isFloat: boolean } | null = null;
+  let dataStart = -1;
+  let dataSize = 0;
+  while (offset + 8 <= data.byteLength) {
+    const id = view.getUint32(offset, true);
+    const size = view.getUint32(offset + 4, true);
+    if (id === 0x20746d66 /* "fmt " little-endian */) {
+      const channels = view.getUint16(offset + 10, true);
+      const rate = view.getUint32(offset + 12, true);
+      const bits = view.getUint16(offset + 22, true);
+      const format = view.getUint16(offset + 8, true);
+      fmt = { channels, rate, bits, isFloat: format === 3 };
+    } else if (id === 0x61746164 /* "data" little-endian */) {
+      dataStart = offset + 8;
+      dataSize = Math.min(size, data.byteLength - dataStart);
+    }
+    offset += 8 + size + (size % 2);
+  }
+  if (!fmt || dataStart < 0) return null;
+  const bytesPerSample = Math.max(1, fmt.bits / 8);
+  // At least one frame: an empty data chunk (size 0) still yields a valid,
+  // silent buffer — AudioBuffer's constructor refuses length 0.
+  const length = Math.max(1, Math.floor(dataSize / (bytesPerSample * fmt.channels)));
+  const read = (i: number): number => {
+    const p = dataStart + i * bytesPerSample;
+    // Reads past the file's end (an empty or truncated data chunk) are silence.
+    if (p < 0 || p + bytesPerSample > data.byteLength) return 0;
+    switch (fmt.bits) {
+      case 8: return (view.getUint8(p) - 128) / 128;
+      case 16: return view.getInt16(p, true) / 0x8000;
+      case 24: return ((view.getUint8(p) | (view.getUint8(p + 1) << 8) | (view.getInt8(p + 2) << 16)) / 0x800000);
+      case 32: return fmt.isFloat ? view.getFloat32(p, true) : view.getInt32(p, true) / 0x80000000;
+      default: return 0;
+    }
+  };
+  const channels = Array.from({ length: fmt.channels }, (_, c) => {
+    const out = new Float32Array(length);
+    for (let i = 0; i < length; i++) out[i] = read(i * fmt!.channels + c);
+    return out;
+  });
+  return {
+    length,
+    numberOfChannels: fmt.channels,
+    sampleRate: fmt.rate || 44100,
+    getChannelData: (c: number) => channels[c] ?? new Float32Array(length),
+  };
 }
 
 /** 16-bit PCM WAV from float channels (clamped, interleaved). */

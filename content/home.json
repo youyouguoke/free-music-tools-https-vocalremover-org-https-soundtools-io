@@ -1,128 +1,231 @@
 {
   "title": "Music Tools Collection – Free Online Audio Tools",
-  "description": "Free music tools for the one song in front of you: split vocals, make a karaoke backing, change key or tempo, find the BPM and key. Browser-based, no sign-up, no upload.",
-  "h1": "Free Music Tools Collection",
-  "heroText": "Six free audio tools that run right here in your browser. Open the [vocal remover](#vocal-remover) to split a song into vocals and instrumental, or pick the task below — its tool is ready further down this page. Nothing to install, nothing to sign up for.",
+  "description": "A free music tools collection that runs in your browser: merge files, trim audio, convert formats and lower vocals. No sign-up, and your files never leave your device.",
+  "h1": "Music Tools Collection: Free Online Audio Tools",
+  "heroText": "Music Tools is a free online audio tools collection. Every tool on this page runs in your browser, needs no account, and processes your files on your own device, so nothing is uploaded to a server. Pick the job below and start right away.",
   "ctas": [
-    { "label": "Separate vocals", "href": "#vocal-remover", "primary": true }
+    {
+      "label": "Merge audio files now",
+      "href": "/audio-joiner/",
+      "primary": true
+    }
   ],
   "sections": [
     {
-      "id": "tools",
-      "title": "Pick your task",
-      "body": "Each tool does one job and gets it done on the spot. The table shows the whole set; the three most-used paths are linked in the lines below it.",
+      "id": "tool-index",
+      "title": "The tools on this site",
+      "body": "Each tool does one audio job and does it straight away. Open a tool, give it your files, and download the result in the same visit.",
       "items": [
         {
-          "title": "Split vocals first",
-          "body": "Most visitors start with the [vocal remover](#vocal-remover): drop in a song, get a clean pair of tracks, download both."
+          "title": "Audio Joiner",
+          "body": "The flagship [audio joiner](/audio-joiner/) merges two or more files, in the order you choose, into one audio file. Good for podcast merging and joining chapter tracks of one recording."
         },
         {
-          "title": "Then move the tempo",
-          "body": "Dancers and fitness coaches take the [audio speed changer](#audio-speed-changer) to match a track to their routine."
+          "title": "Audio Cutter",
+          "body": "[Cut a chosen time range out of a file](/audio-cutter/) when you only need to trim audio down to the part worth keeping. Fade in and fade out are optional, and the cut exports as mp3, wav, m4r or the source format."
         },
         {
-          "title": "Or set the key",
-          "body": "Singers use the [pitch changer](#pitch-changer) to move a song into their range, after the [song key finder](#song-key-finder) tells them where they stand."
+          "title": "MP3 Converter",
+          "body": "The [MP3 converter](/mp3-converter/) changes a file between mp3, wav, m4a, flac and ogg at a bitrate you choose, and can also pull the audio track out of a video file."
+        },
+        {
+          "title": "Vocal Reducer",
+          "body": "[Lower the vocals in a stereo song](/vocal-remover/) when you want the instrumental side more audible. It reduces the centre-channel vocals of the file you open and gives you the result as a download."
+        },
+        {
+          "title": "Audio Inverter",
+          "body": "[Invert the phase of one channel](/audio-invert/) to fix recordings where one side cancels the other, or to go further with vocal reduction yourself."
         }
       ],
       "table": {
-        "caption": "The tools in this collection",
+        "caption": "Which tool for which job",
         "columns": [
+          "Job",
           "Tool",
-          "What it gives you",
-          "Price",
-          "Where it runs"
+          "Result you get"
         ],
         "rows": [
           {
             "cells": [
-              "Vocal remover",
-              "Splits a song into a vocals track and an instrumental track",
-              "Free",
-              "In your browser"
-            ]
+              "Merge several files into one",
+              "Audio Joiner",
+              "One joined audio file"
+            ],
+            "status": "working",
+            "recordKey": "home-index-joiner",
+            "observedAt": "2026-12-24"
           },
           {
             "cells": [
-              "Karaoke maker",
-              "Produces a sing-along backing track from any song",
-              "Free",
-              "In your browser"
-            ]
+              "Keep only a time range",
+              "Audio Cutter",
+              "One trimmed clip"
+            ],
+            "status": "working",
+            "recordKey": "home-index-cutter",
+            "observedAt": "2026-12-24"
           },
           {
             "cells": [
-              "Pitch changer",
-              "Shifts a song's key up or down without changing the speed",
-              "Free",
-              "In your browser"
-            ]
+              "Change format or bitrate",
+              "MP3 Converter",
+              "File in mp3, wav, m4a, flac or ogg"
+            ],
+            "status": "working",
+            "recordKey": "home-index-converter",
+            "observedAt": "2026-12-24"
           },
           {
             "cells": [
-              "Song key finder",
-              "Reads the musical key of a track",
-              "Free",
-              "In your browser"
-            ]
+              "Make vocals quieter",
+              "Vocal Reducer",
+              "Song with reduced centre-channel vocals"
+            ],
+            "status": "working",
+            "recordKey": "home-index-vocals",
+            "observedAt": "2026-12-24"
           },
           {
             "cells": [
-              "BPM finder",
-              "Counts the tempo of a track in beats per minute",
-              "Free",
-              "In your browser"
-            ]
-          },
-          {
-            "cells": [
-              "Audio speed changer",
-              "Speeds a track up or slows it down",
-              "Free",
-              "In your browser"
-            ]
+              "Fix reversed polarity",
+              "Audio Inverter",
+              "Phase-corrected audio file"
+            ],
+            "status": "working",
+            "recordKey": "home-index-invert",
+            "observedAt": "2026-12-24"
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-12-24"
       }
     },
     {
-      "id": "how-it-works",
-      "title": "How it works",
-      "body": "The same three steps on every tool page: open a file from your device, let the tool process it inside your browser tab, then preview and download the result — no account, no watermark, no export cap."
+      "id": "about-tools",
+      "title": "Why these tools run in your browser",
+      "body": "Browser audio processing is what sets this collection apart from upload-and-wait sites. When the work happens on your own device, large files move no slower than your machine can read them, and the site pays no server bill for your processing, which is one reason everything here stays free.",
+      "items": [
+        {
+          "title": "Your files stay private",
+          "body": "A file you open in a tool is decoded and processed by your own browser. It is not sent to us or to anyone else, and it is not kept after you close the page."
+        },
+        {
+          "title": "No account, no waiting room",
+          "body": "There is no sign-up step before you can use a tool. You open the page, add your files, and get a download link."
+        },
+        {
+          "title": "Built for repeat jobs",
+          "body": "People who edit audio do a small set of jobs over and over: join, trim audio, convert, reduce vocals. Each tool here is one page, so the job you did last week is one click away this week."
+        },
+        {
+          "title": "How we chose the tool set",
+          "body": "The set mirrors the jobs people actually search for on free tool sites. Vocal Remover (vocalremover.org), a free tool site we looked at on 2026-12-24, names its pages by the job each one does, and this collection follows the same idea: one page per job, each page a working tool."
+        }
+      ]
     },
     {
-      "id": "privacy",
-      "title": "Your files stay yours",
-      "body": "Every tool here runs entirely in your browser: the file you open is read locally and never sent anywhere. What the site does and does not collect — cookies, ads, accounts — is set out in the [privacy policy](/privacy/)."
-    },
-    {
-      "id": "start",
-      "title": "Start with a song",
-      "body": "Load a track into the vocal remover and hear the split within seconds."
+      "id": "faq",
+      "title": "Questions about this music tools collection",
+      "body": "Short answers to what visitors ask before their first job. Each tool's own page answers questions about that tool in detail."
     }
   ],
   "faq": [
     {
-      "question": "Are these music tools really free?",
-      "answer": "Yes. Every tool on the site runs free with no stated cap on how many files you process. The site is supported by page advertising, which is why there is no paywall and no account to create."
+      "question": "What can I do on this site without paying?",
+      "answer": "Everything. Every tool is free to use as often as you like, with no account and no paid tier. The site is supported by on-page advertising, which never blocks a result you are downloading."
     },
     {
-      "question": "Do downloads have a watermark?",
-      "answer": "No. Every file a tool produces saves as plain audio, exactly as the tool rendered it. Nothing is branded and nothing is shortened."
+      "question": "Do I need to install anything?",
+      "answer": "No. The tools run inside a recent desktop browser such as Chrome, Firefox, Edge or Safari. Very large files need a device with enough free memory, because the work happens where the file already is: on your machine."
     },
     {
-      "question": "Does it work on a phone?",
-      "answer": "Yes. The tools run in a recent mobile browser just as they do on a desktop, with all processing on your own device. Very large files process faster on a computer."
+      "question": "Which formats does the MP3 converter accept?",
+      "answer": "It converts between mp3, wav, m4a, flac and ogg, at a bitrate or sample rate you choose. If you open a video file, it extracts the audio track and exports it in the format you picked."
     },
     {
-      "question": "What should I do after splitting a song?",
-      "answer": "It depends on the job: take the instrumental to the karaoke maker, move the vocals into your range with the pitch changer, or cut a section out with the MP3 cutter."
+      "question": "Can I cut a clip out of a video file?",
+      "answer": "Yes. The audio cutter takes the audio of a video file as well as of an audio file, so you can trim audio out of an interview recording, a lecture video or a downloaded clip and export just that range."
+    },
+    {
+      "question": "Will the vocal remover remove vocals completely?",
+      "answer": "It reduces the vocals of a stereo song by cancelling the centre channel, where lead vocals usually sit. Results depend on the mix: songs with wide stereo vocals reduce more cleanly than ones with the singer dead centre. It is a reduction tool, not a full stem splitter."
+    },
+    {
+      "question": "A result looked wrong. What should I send you?",
+      "answer": "Write to us through the form on the contact page. Include the tool you used, the kind of file you opened, the settings you chose, and what you expected instead. That is enough for us to reproduce the problem and reply."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "Music Tools",
-    "url": "https://freemusictools.net/"
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://freemusictools.net/#organization",
+        "name": "Music Tools",
+        "url": "https://freemusictools.net/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://freemusictools.net/#website",
+        "name": "Music Tools",
+        "url": "https://freemusictools.net/",
+        "publisher": {
+          "@id": "https://freemusictools.net/#organization"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://freemusictools.net/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What can I do on this site without paying?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Everything. Every tool is free to use as often as you like, with no account and no paid tier. The site is supported by on-page advertising, which never blocks a result you are downloading."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to install anything?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The tools run inside a recent desktop browser such as Chrome, Firefox, Edge or Safari. Very large files need a device with enough free memory, because the work happens where the file already is: on your machine."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which formats does the MP3 converter accept?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It converts between mp3, wav, m4a, flac and ogg, at a bitrate or sample rate you choose. If you open a video file, it extracts the audio track and exports it in the format you picked."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I cut a clip out of a video file?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The audio cutter takes the audio of a video file as well as of an audio file, so you can trim audio out of an interview recording, a lecture video or a downloaded clip and export just that range."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will the vocal remover remove vocals completely?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It reduces the vocals of a stereo song by cancelling the centre channel, where lead vocals usually sit. Results depend on the mix: songs with wide stereo vocals reduce more cleanly than ones with the singer dead centre. It is a reduction tool, not a full stem splitter."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "A result looked wrong. What should I send you?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Write to us through the form on the contact page. Include the tool you used, the kind of file you opened, the settings you chose, and what you expected instead. That is enough for us to reproduce the problem and reply."
+            }
+          }
+        ]
+      }
+    ]
   }
 }

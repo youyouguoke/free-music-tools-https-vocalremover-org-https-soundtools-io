@@ -1,6 +1,6 @@
 {
-  "title": "Music Tools",
-  "description": "Shipsite generated site for music tools collection",
+  "title": "Music Tools – Free Online Audio Tools",
+  "description": "Free browser-based audio tools: merge, cut and convert audio files, reduce vocals. No sign-up, no upload – your files never leave your device.",
   "brandName": "Music Tools",
   "domain": "freemusictools.net",
   "language": "en",
@@ -9,11 +9,12 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Music Tools",
-      "description": "",
+      "title": "Music Tools Collection – Free Online Audio Tools",
+      "description": "A free music tools collection that runs in your browser: merge files, trim audio, convert formats and lower vocals. No sign-up, and your files never leave your device.",
       "index": true,
       "canonical": "/",
-      "navLabel": "Home",
+      "navLabel": "Music Tools",
+      "role": "home",
       "routeArchetype": "home_tool",
       "indexPolicy": "index",
       "publicExposure": true,
@@ -21,7 +22,7 @@
       "compositionIdOrTemplateFamily": "route:/",
       "coverageMode": "direct_screen",
       "representativeScreenId": null,
-      "designIrHash": "3387f8990cc8429c89453787020b562ac895b0b27008aa9e329a491f85596d69",
+      "designIrHash": "f2e8614d2053e0668f5763fdc446e0742f79426a0904ca518aee93b9fbfe2eb8",
       "requiredStates": [
         "empty",
         "selected_or_uploaded",
@@ -39,25 +40,27 @@
         "download",
         "replace_or_reset"
       ],
-      "copyContractRef": "copy:bffefe1d1481fe395b05c7d9b6e7a07c82c5623a4f41f8e960c6c49e1ea01219",
+      "copyContractRef": "copy:821d00d81b1cf226a3ba7621ea125a1778c04cba6219dbed1a6417013d8fead5",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-23"
+      "lastModified": "2026-12-24"
     },
     {
-      "path": "/contact/",
-      "contentKey": "contact",
-      "title": "Contact Music Tools",
-      "description": "Report a wrong result, suggest a missing tool or ask a privacy question. The form on this page goes straight to the owner of Music Tools.",
+      "path": "/audio-joiner/",
+      "contentKey": "audio-joiner",
+      "title": "Audio Joiner Online Free – Merge Audio Files",
+      "description": "Merge two or more audio files into one, free and online. This audio joiner runs in your browser, keeps your files on your device and gives you one download.",
       "index": true,
-      "canonical": "/contact/",
-      "coverageMode": "inherited_template",
-      "publicExposure": true,
+      "canonical": "/audio-joiner/",
+      "navLabel": "Audio Joiner",
+      "role": "tool",
       "routeArchetype": "article_guide",
       "indexPolicy": "index",
+      "publicExposure": true,
       "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/contact/",
+      "compositionIdOrTemplateFamily": "route:/audio-joiner/",
+      "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "eb61de1d71e370322922c843008dedec4d758d740416fc10b51c91866c13bc9c",
+      "designIrHash": "d4e33efd9e0c9460a0462615f28aecaf3ea1b944cb51a562c25b8033f5af37d1",
       "requiredStates": [
         "ready"
       ],
@@ -65,25 +68,167 @@
         "navigate_context",
         "follow_contextual_cta"
       ],
-      "copyContractRef": "copy:8a61b75e7770b71dafc3c17f68bf682252a2a623cc2e930ec8ba4355098f8fed",
+      "copyContractRef": "copy:00d1893547aad7ff9670179f6552da7336059ab16be8fda2344fbd7e70d2cfcd",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-23"
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/audio-cutter/",
+      "contentKey": "audio-cutter",
+      "title": "Audio Cutter Online Free – Trim Audio in Your Browser | Music Tools",
+      "description": "Free audio cutter that trims any song or video in your browser. Set start and end, add fades, and export as mp3, wav or m4r. No upload, no sign-up.",
+      "index": true,
+      "canonical": "/audio-cutter/",
+      "navLabel": "Audio Cutter",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/audio-cutter/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "2d1d40c961c3d4c62faf31e896de406180ec6f5366e370ef4c03b26598b13e9e",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:6e4dd76ff87e3a4e214d238a6cdc277be3dcdb452abc7daf1236c5bbfe198ae1",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/mp3-converter/",
+      "contentKey": "mp3-converter",
+      "title": "Free MP3 Converter – Audio Converter for MP3, WAV & More | Music Tools",
+      "description": "Free audio converter that turns any audio or video file into mp3, wav, m4a, flac or ogg in your browser. Pick the bitrate. No upload, no sign-up.",
+      "index": true,
+      "canonical": "/mp3-converter/",
+      "navLabel": "MP3 Converter",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/mp3-converter/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "e8e9ed8d9ec68c0a5a4c6bb8022a07496e2fd8d976b1cafbf7d8025de648ab31",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:14b6b8921dabd63f90594677558a256db57eaa131a57a8f6e4baae2c6c810fe7",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/vocal-remover/",
+      "contentKey": "vocal-remover",
+      "title": "Vocal Remover Online Free – Lower Vocals in a Song | Music Tools",
+      "description": "Lower the vocals in any song free, right in your browser. No upload, no sign-up: open a stereo file, reduce the voice, and download the result.",
+      "index": true,
+      "canonical": "/vocal-remover/",
+      "navLabel": "Vocal Reducer",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/vocal-remover/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "aad16aaf03730774dc37c392a609e9e39abacbeb2d03fcf519c1a33a06f8a968",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:375f4b27af2b342dae5cb7dad5f3f599e7e3b2a9b5f8680b97c4aa2d186c66ac",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/audio-invert/",
+      "contentKey": "audio-invert",
+      "title": "Audio Inverter Online – Invert Audio Phase Free | Music Tools",
+      "description": "Invert the phase of an audio file free in your browser. Flip a channel's polarity to fix recordings or cancel a stereo mix's center — no upload.",
+      "index": true,
+      "canonical": "/audio-invert/",
+      "navLabel": "Audio Inverter",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/audio-invert/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "f69c50b9e50ae7c787f4338cfc7c19c598d100ccb37ffe25b171dffc7a74eb93",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:b92f1fd43979b7339ced1a1f99671932ee855fcfc37597e3a0921604b0a37165",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Music Tools",
+      "description": "Write to Music Tools: report a wrong result, ask for a missing tool, or request deletion of any data you left on the site.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "a34cd413b57d494b0692b3b732ad837106933dd74ef2cedd012be818ff669f88",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:87ef4141ced5cd1ce23bd31dd5d561f7fbbf48fc5a3d8c989c95e607c21a33ee",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
     },
     {
       "path": "/privacy/",
       "contentKey": "privacy",
-      "title": "Privacy – Music Tools",
-      "description": "How Music Tools handles your data: audio files are processed in your browser and never uploaded, no account is required, and no analytics profile of you is built.",
+      "title": "Privacy Policy – Music Tools",
+      "description": "How Music Tools handles your data: files are processed in your browser and never uploaded; what the site itself collects and why.",
       "index": true,
       "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
       "routeArchetype": "legal",
-      "coverageMode": "inherited_template",
-      "publicExposure": true,
       "indexPolicy": "index",
+      "publicExposure": true,
       "routeCompositionRequired": true,
       "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "198e4bc29bf5293db040792652a8ae6cb747755b42b6d28b0e63911b6099d0df",
+      "designIrHash": "f8a355c0e3793793302e345f7ebb70cc3753c9e909a2968603610316b6017e8c",
       "requiredStates": [
         "ready"
       ],
@@ -91,25 +236,27 @@
         "navigate_document",
         "return_to_product"
       ],
-      "copyContractRef": "copy:e0ead19063f663336b2a518e6036d875d30b533539f4b315978668aa42cbe21a",
+      "copyContractRef": "copy:8647c4123e2ffeab9bcdd32de6980cd0f91f33a8a29ae57a34ac2adb3647216f",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-23"
+      "lastModified": "2026-12-24"
     },
     {
       "path": "/terms/",
       "contentKey": "terms",
       "title": "Terms of Use – Music Tools",
-      "description": "The terms for using Music Tools: the service is provided as it is, you keep responsibility for the files you process and the rights to them.",
+      "description": "The terms that govern your use of Music Tools: free use as-is, your rights in your own files, and the limits of our responsibility.",
       "index": true,
       "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
       "routeArchetype": "legal",
-      "coverageMode": "inherited_template",
-      "publicExposure": true,
       "indexPolicy": "index",
+      "publicExposure": true,
       "routeCompositionRequired": true,
       "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "74726ee64d0117c28a88774f210a691c963f68c8c82f75865479c1275825c3fc",
+      "designIrHash": "bc3701c2cca18fc223013fff0a2e604f6057ebf9e370fca8f8200602f4a7c697",
       "requiredStates": [
         "ready"
       ],
@@ -117,25 +264,27 @@
         "navigate_document",
         "return_to_product"
       ],
-      "copyContractRef": "copy:cae92d6a38ee74118294e64bd2b7dbc31f93e8d149b8a5f284d83e1ff1cf7484",
+      "copyContractRef": "copy:53f0fd8ef735651181ea5c768a16b467b621803e79a27c07dcbeb3fe32681181",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-23"
+      "lastModified": "2026-12-24"
     },
     {
       "path": "/cookies/",
       "contentKey": "cookies",
       "title": "Cookie Policy – Music Tools",
-      "description": "How Music Tools handles cookies and browser storage: no tracking cookies, files processed locally in your browser, and how to clear stored data.",
+      "description": "How Music Tools uses cookies and similar storage on your browser, what each type does, and how to control or delete them.",
       "index": true,
       "canonical": "/cookies/",
+      "navLabel": "Cookies",
+      "role": "legal",
       "routeArchetype": "legal",
-      "coverageMode": "inherited_template",
-      "publicExposure": true,
       "indexPolicy": "index",
+      "publicExposure": true,
       "routeCompositionRequired": true,
       "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "2b008714ded3bbd367b9874f0a4ef00da58f780b0014dc982ae1a46b8392c8b2",
+      "designIrHash": "f8b2922956d40e29dfb7945146b317d3e9fb74604b4fc94072f97c1103419b51",
       "requiredStates": [
         "ready"
       ],
@@ -143,124 +292,119 @@
         "navigate_document",
         "return_to_product"
       ],
-      "copyContractRef": "copy:7077ef8764533a48391699c7603436124c728b89b18c8b4004771a8e77e02300",
+      "copyContractRef": "copy:824e719b0405900e7fbcdee3e7394844b7ec1220bee15f470336341ebd0263cd",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-23"
-    },
-    {
-      "path": "/audio-invert/",
-      "contentKey": "audio-invert",
-      "title": "Audio Invert Online — Free Phase Inverter",
-      "description": "Invert audio online, free and in your browser: flip the phase of any MP3 or WAV in one click, preview the original beside the inverted take and download the WAV. Nothing is uploaded.",
-      "index": true,
-      "canonical": "/audio-invert/",
-      "navLabel": "Audio invert",
-      "routeArchetype": "tool",
-      "coverageMode": "direct_screen",
-      "requiredStates": [
-        "empty",
-        "selected_or_uploaded",
-        "processing",
-        "success",
-        "validation_error",
-        "runtime_error",
-        "reset"
-      ],
-      "requiredActions": [
-        "select_or_upload",
-        "preview_source",
-        "start_or_confirm_processing",
-        "preview_result",
-        "download",
-        "replace_or_reset"
-      ],
-      "lastModified": "2026-12-23"
+      "lastModified": "2026-12-24"
     }
   ],
   "nav": [
     {
-      "label": "All tools",
-      "href": "/"
+      "label": "Audio Joiner",
+      "href": "/audio-joiner/"
     },
     {
-      "label": "Invert",
-      "href": "/audio-invert/"
+      "label": "Vocal Remover",
+      "href": "/vocal-remover/"
+    },
+    {
+      "label": "MP3 Converter",
+      "href": "/mp3-converter/"
+    },
+    {
+      "label": "Audio Cutter",
+      "href": "/audio-cutter/"
     }
   ],
-  "navGroups": [],
+  "navGroups": [
+    {
+      "label": "Guides",
+      "items": [
+        {
+          "label": "MP3 Converter",
+          "href": "/mp3-converter/"
+        },
+        {
+          "label": "Audio Joiner",
+          "href": "/audio-joiner/"
+        },
+        {
+          "label": "Audio Cutter",
+          "href": "/audio-cutter/"
+        },
+        {
+          "label": "Vocal Reducer",
+          "href": "/vocal-remover/"
+        }
+      ]
+    }
+  ],
   "navMore": [],
   "design": {
-    "background": "#10242e",
-    "surface": "#1a3440",
-    "text": "#f2ede1",
-    "accent": "#f2a33c",
+    "background": "#0d1a26",
+    "surface": "#17303d",
+    "text": "#edf4f8",
+    "accent": "#ffab4a",
     "font": "system-ui, sans-serif"
   },
   "visual": {
-    "layoutArchetype": "A console bench: every page is one working card on a dark pa",
-    "navigationModel": "Header: mark and wordmark left, four grouped links close tog",
-    "heroComposition": "One compact headline line left-anchored on the petrol ground",
-    "radiusFamily": "12px on cards, 8px on buttons and fields, 10px on the drop z",
-    "buttonGeometry": "Flat solid fills, min height 48px, one amber primary with da",
-    "surfaceTreatment": "Panels sit one tone step above the ground (#10242e → #1a3440",
-    "backgroundTexture": "None: the deep petrol ground stays clean so the amber ticks",
-    "dataDisplay": "Readouts large and tabular (BPM, key, semitones); waveforms",
-    "iconLanguage": "No decorative icon set: the only marks are the amber meter t",
+    "layoutArchetype": "One machine in a dark room: a full-width tool bench under a",
+    "navigationModel": "Header with the mark and name left, four tool links grouped",
+    "heroComposition": "One compact centred line reads as the tool's title; the benc",
+    "radiusFamily": "12px on cards and the bench, 10px on buttons, fields and sel",
+    "buttonGeometry": "Flat solid fills, minimum height 48px, amber primary with da",
+    "surfaceTreatment": "Panels are one tone step of the marine family (#0d1a26 → #17",
+    "backgroundTexture": "None: the ground stays clean so the amber meter, the teal wa",
+    "dataDisplay": "Values as big figures with small labels (songbpm's move): fi",
+    "iconLanguage": "No icon set: the only marks are the brand's meter-bars logo,",
     "sectionSequence": [
-      "headline",
-      "tool-surface-grid-on-home-console-card-on-tool-pages",
-      "how-it-works",
-      "proof-and-limits",
-      "privacy-line",
+      "title",
+      "tool-bench",
+      "short-answer",
+      "directory-how-to-steps",
+      "explaining-sections",
       "faq",
-      "quiet-return-action",
+      "closing-back-to-the-tool",
       "footer"
     ],
     "density": "comfortable",
     "motion": "subtle",
     "motionMotifs": [
-      "result enters by rising 12px with its meter ticks lighting i",
-      "meter tick strip lights tick by tick while a job runs (role=",
-      "pressed controls deepen their fill in 150ms"
+      "meter segments lighting left to right while a job runs",
+      "waveform bars rising into place when the result arrives",
+      "tab underline sliding to the active operation"
     ],
-    "typeScale": 1.33,
+    "typeScale": 1.25,
     "headingWeight": 700,
     "headingCase": "none",
-    "contentMeasure": 68,
-    "maxWidth": 1180,
+    "contentMeasure": 70,
+    "maxWidth": 1160,
     "colors": {
-      "background": "#10242e",
-      "surface": "#1a3440",
-      "text": "#f2ede1",
-      "accent": "#f2a33c",
-      "secondary": "#8ad2c4",
+      "background": "#0d1a26",
+      "surface": "#17303d",
+      "text": "#edf4f8",
+      "accent": "#ffab4a",
+      "secondary": "#62d6c8",
       "gradient": {
         "angle": 150,
-        "from": "#2b3330",
-        "to": "#544a32"
+        "from": "#2a2b2a",
+        "to": "#564631"
       },
-      "font": "'Public Sans', system-ui, sans-serif",
-      "headingFont": "'Schibsted Grotesk', 'Public Sans', sans-serif"
+      "font": "'Hanken Grotesk',system-ui,sans-serif",
+      "headingFont": "'Hanken Grotesk',system-ui,sans-serif"
     },
     "variantDefaults": {
-      "hero": "One compact line, left-anchored, reading as the page's tool",
-      "tool": "Console card: amber meter ticks across the top edge, full-wi",
-      "cards": "Tool entry cards: verb as title, one plain line, meter ticks",
-      "actions": "One quiet band whose single action returns to this page's to",
-      "faq": "Plain questions that open to answers, one style site-wide",
-      "primaryButton": "Filled amber .ss-primary, dark ink #241503, 8px radius, 48px",
-      "secondaryButton": "Filled one-tone-step panel .ss-secondary in text colour, sam",
-      "dropzone": "Full-width .ss-drop, 2px dashed edge, panel fill, min-height",
-      "field": "Input and select on the page's dark ground with a 1px solid",
-      "select": "appearance:none select styled like the input family, right p",
-      "slider": "8px rounded track in the line tone with a 24px amber thumb;"
+      "hero": "one compact centred line, the page's tool title, nothing els",
+      "tool": "the bench: meter strip on the card's top edge, operation tab",
+      "cards": "plain titled rows with a one-line description and a link, no",
+      "actions": "one quiet band whose single link returns to this page's tool",
+      "table": "real tables with tabular figures where the copy carries one"
     },
-    "aestheticDirection": "night-desk console",
+    "aestheticDirection": "console at midnight",
     "customDialect": {
       "space": {
-        "related": 1,
-        "group": 1.2,
-        "section": 1.3
+        "related": 0.9,
+        "group": 1.1,
+        "section": 1.2
       },
       "headingTracking": "-0.01em",
       "displayFloorBoost": 1.1,
@@ -273,8 +417,8 @@
     },
     "firstScreenBrief": "",
     "brandVoice": {
-      "headline": "One song in, one job done.",
-      "lede": "Free browser tools that split, shift, trim and analyse any audio file without uploading it anywhere."
+      "headline": "Every audio job, one browser tab.",
+      "lede": "Merge, cut, convert and clean audio files right here — free, no sign-up, and your files never leave your device."
     },
     "signatureObject": "",
     "subjectInventory": []
@@ -288,50 +432,44 @@
         },
         {
           "type": "hero",
-          "variant": "one compact line reading as the site's name, left-anchored",
+          "variant": "one compact centred line that reads as the site's name and j",
           "emphasis": "lead"
         },
         {
-          "type": "cards",
-          "variant": "task matrix: one card per tool, its verb as the card title,",
-          "source": "tools",
-          "span": 12
+          "type": "tool",
+          "variant": "the bench: a level-meter segment strip across the card's top",
+          "capability": "audio-joiner",
+          "motion": "meter segments light left to right while a job runs; wavefor"
+        },
+        {
+          "type": "prose",
+          "variant": "one short answer line set under the bench",
+          "source": "tool-index",
+          "emphasis": "quiet"
         },
         {
           "type": "row",
           "children": [
             {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "how-it-works"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "media",
-                  "variant": "the dim-desk photograph set to the column width with a capti",
-                  "source": "how-it-works"
-                }
-              ]
+              "type": "cards",
+              "variant": "the five-tool directory: plain titled rows with a one-line j",
+              "source": "tool-index",
+              "span": 12,
+              "mobilePresentation": "cards"
             }
           ]
         },
         {
           "type": "prose",
-          "source": "privacy",
-          "emphasis": "quiet"
+          "source": "about-tools"
+        },
+        {
+          "type": "faq",
+          "source": "faq"
         },
         {
           "type": "actions",
-          "variant": "one quiet band whose single action scrolls back to the tool",
-          "source": "start"
+          "variant": "one quiet closing band whose single link returns to the benc"
         },
         {
           "type": "footer"
@@ -349,54 +487,268 @@
           },
           {
             "type": "hero",
-            "variant": "one compact line reading as the site's name, left-anchored",
+            "variant": "one compact centred line",
             "emphasis": "lead"
           },
           {
             "type": "tool",
-            "capability": "vocal-remover"
+            "variant": "the multi-operation bench described in composition_ast",
+            "capability": "audio-joiner"
           },
           {
-            "type": "cards",
-            "variant": "task matrix: one card per tool, verb title, one plain line,",
-            "source": "tools",
-            "span": 12
+            "type": "prose",
+            "source": "tool-index",
+            "emphasis": "quiet"
           },
           {
             "type": "row",
             "children": [
               {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "how-it-works"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "media",
-                    "variant": "photograph at column width, small caption, no frame",
-                    "source": "how-it-works"
-                  }
-                ]
+                "type": "cards",
+                "variant": "five-tool directory rows",
+                "source": "tool-index",
+                "span": 12
               }
             ]
           },
           {
             "type": "prose",
-            "source": "privacy",
-            "emphasis": "quiet"
+            "source": "about-tools"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
           },
           {
             "type": "actions",
-            "variant": "quiet band, one action linking back to the tool grid",
-            "source": "start"
+            "variant": "quiet band back to the bench"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/audio-joiner/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact centred line naming this tool",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "the bench preset to Join: multi-file drop list with drag-to-",
+            "capability": "audio-joiner"
+          },
+          {
+            "type": "steps",
+            "variant": "three numbered steps at text size",
+            "source": "how-to"
+          },
+          {
+            "type": "cards",
+            "variant": "supported formats as plain titled rows",
+            "source": "formats",
+            "span": 12
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "quiet band back to this page's tool"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/audio-cutter/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact centred line naming this tool",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "the bench preset to Cut: one file drop, start/end seconds, f",
+            "capability": "audio-cutter"
+          },
+          {
+            "type": "steps",
+            "variant": "three numbered steps at text size",
+            "source": "how-to"
+          },
+          {
+            "type": "cards",
+            "variant": "export formats as plain titled rows",
+            "source": "formats",
+            "span": 12
+          },
+          {
+            "type": "prose",
+            "source": "why-browser"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "quiet band back to this page's tool"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/mp3-converter/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact centred line naming this tool",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "the bench preset to Convert: one file drop, format and bitra",
+            "capability": "mp3-converter"
+          },
+          {
+            "type": "steps",
+            "variant": "three numbered steps at text size",
+            "source": "how-to"
+          },
+          {
+            "type": "cards",
+            "variant": "format facts as plain titled rows",
+            "source": "formats",
+            "span": 12
+          },
+          {
+            "type": "prose",
+            "source": "bitrate"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "quiet band back to this page's tool"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/vocal-remover/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact centred line naming this tool",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "the bench preset to Vocal reduce: one file drop, primary act",
+            "capability": "vocal-remover"
+          },
+          {
+            "type": "steps",
+            "variant": "three numbered steps at text size",
+            "source": "how-to"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "source": "how-it-works",
+                "span": 7
+              },
+              {
+                "type": "media",
+                "variant": "the desk photograph re-treated in the marine palette, a quie",
+                "source": "how-it-works",
+                "span": 5
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "free-vs-fast"
+          },
+          {
+            "type": "prose",
+            "variant": "one line handing the reader to the sibling tool",
+            "source": "next"
+          },
+          {
+            "type": "actions",
+            "variant": "quiet band back to this page's tool"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/audio-invert/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact centred line naming this tool",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "the bench preset to Invert polarity: one file drop, channel",
+            "capability": "pitch-speed"
+          },
+          {
+            "type": "prose",
+            "source": "what-it-does"
+          },
+          {
+            "type": "steps",
+            "variant": "two numbered steps at text size",
+            "source": "how-to"
+          },
+          {
+            "type": "actions",
+            "variant": "quiet band back to this page's tool"
           },
           {
             "type": "footer"
@@ -413,15 +765,16 @@
           },
           {
             "type": "hero",
-            "variant": "one compact line"
+            "variant": "one compact centred line",
+            "emphasis": "lead"
           },
           {
             "type": "prose",
-            "source": "write-about"
+            "source": "what-to-write"
           },
           {
             "type": "prose",
-            "source": "cannot-help-with"
+            "source": "limits"
           },
           {
             "type": "footer"
@@ -438,7 +791,8 @@
           },
           {
             "type": "hero",
-            "variant": "one compact line"
+            "variant": "page title line",
+            "emphasis": "lead"
           },
           {
             "type": "prose",
@@ -446,7 +800,15 @@
           },
           {
             "type": "prose",
-            "source": "data"
+            "source": "collected"
+          },
+          {
+            "type": "prose",
+            "source": "third-parties"
+          },
+          {
+            "type": "prose",
+            "source": "contact"
           },
           {
             "type": "footer"
@@ -463,15 +825,24 @@
           },
           {
             "type": "hero",
-            "variant": "one compact line"
+            "variant": "page title line",
+            "emphasis": "lead"
           },
           {
             "type": "prose",
-            "source": "service"
+            "source": "use"
           },
           {
             "type": "prose",
-            "source": "your-content"
+            "source": "ownership"
+          },
+          {
+            "type": "prose",
+            "source": "warranty"
+          },
+          {
+            "type": "prose",
+            "source": "changes"
           },
           {
             "type": "footer"
@@ -488,7 +859,8 @@
           },
           {
             "type": "hero",
-            "variant": "one compact line"
+            "variant": "page title line",
+            "emphasis": "lead"
           },
           {
             "type": "prose",
@@ -496,11 +868,11 @@
           },
           {
             "type": "prose",
-            "source": "why-no-cookies"
+            "source": "audio-file-upload-privacy"
           },
           {
             "type": "prose",
-            "source": "clearing-data"
+            "source": "controlling-cookies"
           },
           {
             "type": "prose",
@@ -516,70 +888,247 @@
   "capabilities": [],
   "toolSpecs": [
     {
+      "id": "audio-joiner",
+      "title": "Audio Joiner",
+      "jtbd": "Joins two or more audio files the visitor opens, in the order chosen, into one exported audio file, processed in-browser with ffmpeg or Web Audio decode-and-concatenate.",
+      "inputs": [
+        {
+          "id": "jfiles",
+          "kind": "file",
+          "label": "Audio files",
+          "required": true,
+          "typical": {
+            "kind": "song",
+            "profile": "2-5 clips, MP3 or WAV, 1-20 MB each"
+          }
+        }
+      ],
+      "output": {
+        "label": "Joined audio file"
+      },
+      "acceptance": [
+        {
+          "id": "join-two",
+          "given": {},
+          "expect": [
+            {
+              "kind": "non-empty"
+            }
+          ],
+          "files": {
+            "jfiles": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
+          }
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Web Audio decode and PCM concatenation runs on the visitor's device; the file never leaves the tab."
+    },
+    {
+      "id": "audio-cutter",
+      "title": "Audio Cutter",
+      "jtbd": "Cuts a selected time range out of an audio or video file the visitor opens, using in-browser ffmpeg, with optional fade in and fade out, and exports the cut as mp3, wav, m4r or the source format.",
+      "inputs": [
+        {
+          "id": "cfile",
+          "kind": "file",
+          "label": "Audio or video file",
+          "required": true,
+          "typical": {
+            "kind": "song",
+            "profile": "one MP3, M4A or WAV, 3-10 MB"
+          }
+        },
+        {
+          "id": "cstart",
+          "kind": "number",
+          "label": "Start (s)"
+        },
+        {
+          "id": "cend",
+          "kind": "number",
+          "label": "End (s)"
+        },
+        {
+          "id": "cfi",
+          "kind": "number",
+          "label": "Fade in (s)"
+        },
+        {
+          "id": "cfo",
+          "kind": "number",
+          "label": "Fade out (s)"
+        },
+        {
+          "id": "cfmt",
+          "kind": "select",
+          "label": "Format",
+          "options": [
+            {
+              "value": "source",
+              "label": "Source format"
+            },
+            {
+              "value": "wav",
+              "label": "WAV"
+            },
+            {
+              "value": "m4r",
+              "label": "M4R ringtone"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "Cut audio file"
+      },
+      "acceptance": [
+        {
+          "id": "cut-middle",
+          "given": {
+            "cstart": "1",
+            "cend": "3",
+            "cfi": "0.2",
+            "cfo": "0.2"
+          },
+          "expect": [
+            {
+              "kind": "non-empty"
+            }
+          ],
+          "files": {
+            "cfile": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
+          }
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "ffmpeg.wasm runs on the visitor's device; the file never leaves the tab."
+    },
+    {
+      "id": "mp3-converter",
+      "title": "MP3 Converter",
+      "jtbd": "Converts an audio file the visitor opens between mp3, wav, m4a, flac and ogg at a chosen bitrate or sample rate, including extracting the audio track of a video file the visitor opens as the chosen format, processed in-browser with ffmpeg.",
+      "inputs": [
+        {
+          "id": "xfile",
+          "kind": "file",
+          "label": "Audio or video file",
+          "required": true,
+          "typical": {
+            "kind": "song",
+            "profile": "one MP3, M4A, WAV or video file, 3-50 MB"
+          }
+        },
+        {
+          "id": "xfmt",
+          "kind": "select",
+          "label": "Convert to",
+          "options": [
+            {
+              "value": "mp3",
+              "label": "MP3"
+            },
+            {
+              "value": "wav",
+              "label": "WAV"
+            },
+            {
+              "value": "m4a",
+              "label": "M4A"
+            },
+            {
+              "value": "flac",
+              "label": "FLAC"
+            },
+            {
+              "value": "ogg",
+              "label": "OGG"
+            }
+          ]
+        },
+        {
+          "id": "xbitrate",
+          "kind": "select",
+          "label": "Bitrate",
+          "options": [
+            {
+              "value": "128",
+              "label": "128 kbps"
+            },
+            {
+              "value": "192",
+              "label": "192 kbps"
+            },
+            {
+              "value": "256",
+              "label": "256 kbps"
+            },
+            {
+              "value": "320",
+              "label": "320 kbps"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "Converted audio file"
+      },
+      "acceptance": [
+        {
+          "id": "to-mp3",
+          "given": {
+            "xfmt": "mp3",
+            "xbitrate": "192"
+          },
+          "expect": [
+            {
+              "kind": "non-empty"
+            }
+          ],
+          "files": {
+            "xfile": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
+          }
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "ffmpeg.wasm runs on the visitor's device; the file never leaves the tab."
+    },
+    {
       "id": "vocal-remover",
-      "title": "Vocal Remover",
-      "jtbd": "Decodes the uploaded song entirely in the browser, cancels the centre-panned content by mid/side subtraction, and returns two playable stems — an instrumental and an isolated-vocals track — each downloadable as WAV, with nothing uploaded to",
+      "title": "Vocal Reducer",
+      "jtbd": "Reduces the center-channel vocals of a stereo song file the visitor opens, in the browser, by phase-inverted center-channel cancellation (including polarity inversion of a channel as on the site's /audio-invert/ tool), and exports the resul",
       "inputs": [
         {
-          "id": "song",
+          "id": "vfile",
           "kind": "file",
-          "label": "Upload a song",
+          "label": "Stereo song file",
           "required": true,
           "typical": {
             "kind": "song",
-            "profile": "a complete 3-5 min MP3 or WAV with vocals, 4-10 MB"
+            "profile": "a stereo MP3 or WAV with vocals, 4-10 MB"
           }
         }
       ],
       "output": {
-        "label": "Two stems",
-        "description": "Instrumental and Vocals, each an in-page player with a waveform preview and its own 'Export WAV' download; a standing line says the file never left the device."
+        "label": "Vocals-reduced audio file"
       },
       "acceptance": [
         {
-          "id": "split-test-song",
-          "given": {},
-          "expect": [],
-          "actions": [
-            {
-              "do": "upload",
-              "target": "song",
-              "fixture": "music-wav"
-            },
-            {
-              "do": "click",
-              "target": "@primary"
-            },
-            {
-              "do": "wait-for",
-              "target": "[data-tool]",
-              "attr": "data-state",
-              "value": "done",
-              "timeoutMs": 8000
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-tool-output]",
-              "contains": "Instrumental"
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-tool-output]",
-              "contains": "Vocals"
-            },
-            {
-              "do": "expect-audio"
-            },
-            {
-              "do": "download",
-              "target": "Export instrumental WAV",
-              "type": "wav",
-              "minSeconds": 1
-            }
-          ]
-        },
-        {
-          "id": "song-test-music",
+          "id": "reduce-and-download",
           "given": {},
           "expect": [
             {
@@ -587,467 +1136,169 @@
             }
           ],
           "files": {
-            "song": {
+            "vfile": {
               "name": "shipsite-test-music.wav",
               "mimeType": "audio/wav",
               "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
             }
-          },
-          "expectedState": "success",
-          "platformNote": "Added by Shipsite: no successful case uploaded a file to song, so this one plays the platform's test music, known answer C major, Camelot 8B, 120 BPM, 4 s; its .wav bytes are a placeholder the platform replaces with that music."
+          }
         }
       ],
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "Decoding and mid/side cancellation run in Web Audio in the visitor's tab; no library download, no network call with the file."
+      "privacyNote": "Web Audio channel processing runs on the visitor's device; the file never leaves the tab."
     },
     {
-      "id": "karaoke-maker",
-      "title": "Karaoke Maker",
-      "jtbd": "Cancels the centre-panned lead in the uploaded song in the browser to produce a sing-along instrumental karaoke track, and returns the karaoke track and the isolated vocal track, each downloadable as WAV.",
+      "id": "pitch-speed",
+      "title": "Pitch & Speed",
+      "jtbd": "Changes the musical pitch of an audio file the visitor opens by a chosen number of semitones without changing its tempo, or its playback speed by a factor between 0.25x and 4x without changing pitch, processed in the visitor's browser.",
       "inputs": [
         {
-          "id": "song",
+          "id": "pfile",
           "kind": "file",
-          "label": "Upload a song",
+          "label": "Audio file",
           "required": true,
           "typical": {
             "kind": "song",
-            "profile": "a complete 3-5 min MP3 with a centred lead vocal, 4-10 MB"
-          }
-        }
-      ],
-      "output": {
-        "label": "Karaoke track and vocal track",
-        "description": "two in-page players and per-track 'Export WAV' downloads."
-      },
-      "acceptance": [
-        {
-          "id": "karaoke-from-test-song",
-          "given": {},
-          "expect": [],
-          "actions": [
-            {
-              "do": "upload",
-              "target": "song",
-              "fixture": "music-wav"
-            },
-            {
-              "do": "click",
-              "target": "@primary"
-            },
-            {
-              "do": "wait-for",
-              "target": "[data-tool]",
-              "attr": "data-state",
-              "value": "done",
-              "timeoutMs": 8000
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-tool-output]",
-              "contains": "Karaoke"
-            },
-            {
-              "do": "expect-audio"
-            },
-            {
-              "do": "download",
-              "target": "Export karaoke WAV",
-              "type": "wav",
-              "minSeconds": 1
-            }
-          ]
-        },
-        {
-          "id": "song-test-music",
-          "given": {},
-          "expect": [
-            {
-              "kind": "non-empty"
-            }
-          ],
-          "files": {
-            "song": {
-              "name": "shipsite-test-music.wav",
-              "mimeType": "audio/wav",
-              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
-            }
-          },
-          "expectedState": "success",
-          "platformNote": "Added by Shipsite: no successful case uploaded a file to song, so this one plays the platform's test music, known answer C major, Camelot 8B, 120 BPM, 4 s; its .wav bytes are a placeholder the platform replaces with that music."
-        }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "Runs entirely in Web Audio in the visitor's tab."
-    },
-    {
-      "id": "pitch-changer",
-      "title": "Pitch Changer",
-      "jtbd": "Shifts the uploaded song's pitch in the browser by the chosen number of semitones (−12 to +12) without changing tempo, previewing the result and offering a WAV download.",
-      "inputs": [
-        {
-          "id": "song",
-          "kind": "file",
-          "label": "Upload a song",
-          "required": true,
-          "typical": {
-            "kind": "song",
-            "profile": "a complete 3-5 min MP3 or WAV, 4-10 MB"
+            "profile": "one MP3 or WAV, 3-20 MB"
           }
         },
         {
-          "id": "semitones",
+          "id": "psemitones",
           "kind": "number",
-          "label": "Semitones",
-          "required": true
-        }
-      ],
-      "output": {
-        "label": "Pitch-shifted preview",
-        "description": "an in-page player and 'Export WAV'; the readout names the shift, e.g. '+2 semitones'."
-      },
-      "acceptance": [
-        {
-          "id": "shift-two-up",
-          "given": {
-            "semitones": "2"
-          },
-          "expect": [],
-          "actions": [
-            {
-              "do": "upload",
-              "target": "song",
-              "fixture": "music-wav"
-            },
-            {
-              "do": "click",
-              "target": "@primary"
-            },
-            {
-              "do": "wait-for",
-              "target": "[data-tool]",
-              "attr": "data-state",
-              "value": "done",
-              "timeoutMs": 8000
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-tool-output]",
-              "contains": "+2 semitones"
-            },
-            {
-              "do": "expect-audio"
-            },
-            {
-              "do": "download",
-              "target": "Export WAV",
-              "type": "wav",
-              "minSeconds": 1
-            }
-          ]
+          "label": "Semitones"
         },
         {
-          "id": "song-test-music",
-          "given": {},
-          "expect": [
-            {
-              "kind": "non-empty"
-            }
-          ],
-          "files": {
-            "song": {
-              "name": "shipsite-test-music.wav",
-              "mimeType": "audio/wav",
-              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
-            }
-          },
-          "expectedState": "success",
-          "platformNote": "Added by Shipsite: no successful case uploaded a file to song, so this one plays the platform's test music, known answer C major, Camelot 8B, 120 BPM, 4 s; its .wav bytes are a placeholder the platform replaces with that music."
-        }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "Runs entirely in Web Audio in the visitor's tab."
-    },
-    {
-      "id": "audio-speed-changer",
-      "title": "Audio Speed Changer",
-      "jtbd": "Changes the uploaded song's playback speed in the browser to the chosen percentage of the original (25–250%) while keeping pitch, previewing the result and offering a WAV download.",
-      "inputs": [
-        {
-          "id": "song",
-          "kind": "file",
-          "label": "Upload audio",
-          "required": true,
-          "typical": {
-            "kind": "song",
-            "profile": "a complete 3-5 min MP3 or WAV, 4-10 MB"
-          }
-        },
-        {
-          "id": "tempo",
+          "id": "pspeed",
           "kind": "number",
-          "label": "Speed",
-          "required": true
+          "label": "Speed (x)"
         }
       ],
       "output": {
-        "label": "Speed-changed preview",
-        "description": "an in-page player and 'Export WAV'; the readout names the speed, e.g. '150%'."
+        "label": "Adjusted audio file"
       },
       "acceptance": [
         {
-          "id": "speed-150",
+          "id": "double-speed",
           "given": {
-            "tempo": "150"
+            "pspeed": "2"
           },
-          "expect": [],
-          "actions": [
-            {
-              "do": "upload",
-              "target": "song",
-              "fixture": "music-wav"
-            },
-            {
-              "do": "click",
-              "target": "@primary"
-            },
-            {
-              "do": "wait-for",
-              "target": "[data-tool]",
-              "attr": "data-state",
-              "value": "done",
-              "timeoutMs": 8000
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-tool-output]",
-              "contains": "150%"
-            },
-            {
-              "do": "expect-audio"
-            },
-            {
-              "do": "download",
-              "target": "Export WAV",
-              "type": "wav",
-              "minSeconds": 1
-            }
-          ]
-        },
-        {
-          "id": "song-test-music",
-          "given": {},
           "expect": [
             {
               "kind": "non-empty"
             }
           ],
           "files": {
-            "song": {
+            "pfile": {
               "name": "shipsite-test-music.wav",
               "mimeType": "audio/wav",
               "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
             }
-          },
-          "expectedState": "success",
-          "platformNote": "Added by Shipsite: no successful case uploaded a file to song, so this one plays the platform's test music, known answer C major, Camelot 8B, 120 BPM, 4 s; its .wav bytes are a placeholder the platform replaces with that music."
-        }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "Runs entirely in Web Audio in the visitor's tab."
-    },
-    {
-      "id": "bpm-finder",
-      "title": "BPM Finder",
-      "jtbd": "Detects the tempo of the uploaded song in the browser from its beat intervals and shows the BPM with a beat-grid preview the visitor can tap along to.",
-      "inputs": [
-        {
-          "id": "song",
-          "kind": "file",
-          "label": "Upload a song",
-          "required": true,
-          "typical": {
-            "kind": "song",
-            "profile": "a complete 3-5 min track with a steady beat, 4-10 MB"
           }
         }
       ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Web Audio processing runs on the visitor's device; the file never leaves the tab."
+    },
+    {
+      "id": "noise-reduce",
+      "title": "Noise Reducer",
+      "jtbd": "Reduces steady background noise such as hiss, hum and wind in an audio file the visitor opens using in-browser ffmpeg noise filters with adjustable strength, and exports the cleaned audio.",
+      "inputs": [
+        {
+          "id": "nfile",
+          "kind": "file",
+          "label": "Audio file",
+          "required": true,
+          "typical": {
+            "kind": "speech",
+            "profile": "one voice recording, MP3 or WAV, 3-50 MB"
+          }
+        },
+        {
+          "id": "nstrength",
+          "kind": "number",
+          "label": "Strength"
+        }
+      ],
       "output": {
-        "label": "BPM readout",
-        "description": "the detected tempo in BPM with a one-bar beat-grid preview; the readout reads e.g. '120 BPM'."
+        "label": "Cleaned audio file"
       },
       "acceptance": [
         {
-          "id": "bpm-test-song",
-          "given": {},
-          "expect": [],
-          "actions": [
-            {
-              "do": "upload",
-              "target": "song",
-              "fixture": "music-wav"
-            },
-            {
-              "do": "click",
-              "target": "@primary"
-            },
-            {
-              "do": "wait-for",
-              "target": "[data-tool]",
-              "attr": "data-state",
-              "value": "done",
-              "timeoutMs": 8000
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-tool-output]",
-              "contains": "120 BPM"
-            }
-          ]
-        },
-        {
-          "id": "song-test-music",
-          "given": {},
+          "id": "clean-and-download",
+          "given": {
+            "nstrength": "50"
+          },
           "expect": [
             {
               "kind": "non-empty"
             }
           ],
           "files": {
-            "song": {
+            "nfile": {
               "name": "shipsite-test-music.wav",
               "mimeType": "audio/wav",
               "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
             }
-          },
-          "expectedState": "success",
-          "platformNote": "Added by Shipsite: no successful case uploaded a file to song, so this one plays the platform's test music, known answer C major, Camelot 8B, 120 BPM, 4 s; its .wav bytes are a placeholder the platform replaces with that music."
-        }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "Runs entirely in Web Audio in the visitor's tab."
-    },
-    {
-      "id": "song-key-finder",
-      "title": "Song Key Finder",
-      "jtbd": "Detects the musical key of the uploaded song in the browser and shows it as a note name plus its Camelot code, with a short explanation of how to mix into that key.",
-      "inputs": [
-        {
-          "id": "song",
-          "kind": "file",
-          "label": "Upload a song",
-          "required": true,
-          "typical": {
-            "kind": "song",
-            "profile": "a complete 3-5 min track in one key, 4-10 MB"
           }
         }
       ],
-      "output": {
-        "label": "Key readout",
-        "description": "the detected key as note name and Camelot code, e.g. 'C major · 8B'."
-      },
-      "acceptance": [
-        {
-          "id": "key-test-song",
-          "given": {},
-          "expect": [],
-          "actions": [
-            {
-              "do": "upload",
-              "target": "song",
-              "fixture": "music-wav"
-            },
-            {
-              "do": "click",
-              "target": "@primary"
-            },
-            {
-              "do": "wait-for",
-              "target": "[data-tool]",
-              "attr": "data-state",
-              "value": "done",
-              "timeoutMs": 8000
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-tool-output]",
-              "contains": "8B"
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-tool-output]",
-              "contains": "C major"
-            }
-          ]
-        },
-        {
-          "id": "song-test-music",
-          "given": {},
-          "expect": [
-            {
-              "kind": "non-empty"
-            }
-          ],
-          "files": {
-            "song": {
-              "name": "shipsite-test-music.wav",
-              "mimeType": "audio/wav",
-              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
-            }
-          },
-          "expectedState": "success",
-          "platformNote": "Added by Shipsite: no successful case uploaded a file to song, so this one plays the platform's test music, known answer C major, Camelot 8B, 120 BPM, 4 s; its .wav bytes are a placeholder the platform replaces with that music."
-        }
-      ],
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "Runs entirely in Web Audio in the visitor's tab."
+      "privacyNote": "ffmpeg.wasm filters run on the visitor's device; the file never leaves the tab."
     }
   ],
   "runtimeRequirements": {
-    "requiresCapability": false,
-    "requiredCapabilityOperations": [],
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [
+      "file-transform"
+    ],
+    "toolPromises": [
+      "Joins two or more audio files the visitor opens, in the order chosen, into one exported audio file, processed in-browser with ffmpeg or Web Audio decode-and-concatenate.",
+      "Cuts a selected time range out of an audio or video file the visitor opens, using in-browser ffmpeg, with optional fade in and fade out, and exports the cut as mp3, wav, m4r or the source format.",
+      "Converts an audio file the visitor opens between mp3, wav, m4a, flac and ogg at a chosen bitrate or sample rate, including extracting the audio track of a video file the visitor opens as the chosen format, processed in-browser with ffmpeg.",
+      "Reduces the center-channel vocals of a stereo song file the visitor opens, in the browser, by phase-inverted center-channel cancellation (including polarity inversion of a channel as on the site's /audio-invert/ tool), and exports the result as a downloadable audio file.",
+      "Changes the musical pitch of an audio file the visitor opens by a chosen number of semitones without changing its tempo, or its playback speed by a factor between 0.25x and 4x without changing pitch, processed in the visitor's browser.",
+      "Reduces steady background noise such as hiss, hum and wind in an audio file the visitor opens using in-browser ffmpeg noise filters with adjustable strength, and exports the cleaned audio."
+    ],
     "requiresAuth": false,
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
+  "freeFirstLaunch": null,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
   },
-  "demandSelectionHash": "71b1d1947040cd4035fe0be90eb2daf6a2bc7c78e896655ddcf231148336d749",
+  "demandSelectionHash": "3bbfd12ce5975ad638ddaf9dc1e03ed6ce07c7c5a7cd218d9b0805780fd34248",
   "assetPlan": [
     {
       "path": "/images/how-it-works-desk.png",
       "subject": "A person wearing headphones works at a laptop in a dim room, an audio editing timeline on screen",
       "purpose": "",
-      "alt": "A person wearing headphones edits an audio timeline on a laptop in a dim, lamp-lit room",
+      "alt": "A person wearing headphones works at a laptop in a dim room, an audio editing timeline on the screen",
       "source": "https://images.pexels.com/photos/14413111/pexels-photo-14413111.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
       "sourcePage": "https://www.pexels.com/photo/man-in-headphones-using-laptop-14413111/",
       "license": "pexels-license",
       "attribution": "Nina zeynep güler 🦕 zz via Pexels",
       "kind": "decorative",
       "role": "section-media",
-      "route": "/",
+      "route": "/vocal-remover/",
       "sectionId": "how-it-works",
       "recordKey": null,
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null,
-      "treatment": "Set at the how-it-works column's width in a soft-cornered frame that picks up the panel tone; the photograph's own dim, warm-lit room carries the night-console",
-      "caption": "One song, one job, done at a desk — every tool on this site works exactly like this, in your own browser."
+      "treatment": "A quiet figure set beside the how-it-works prose, re-treated into the marine palette with a deep blue duotone and a 12px radius so it reads as part of the night",
+      "caption": "A home studio desk at night: the headphones-and-timeline moment this tool is built for."
     },
     {
-      "path": "/images/entities/vocal-remover.svg",
-      "subject": "Vocal remover",
+      "path": "/images/entities/home-index-joiner.svg",
+      "subject": "Merge several files into one",
       "purpose": "",
-      "alt": "Vocal remover",
+      "alt": "Merge several files into one",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1056,16 +1307,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "Vocal remover",
+      "recordKey": "home-index-joiner",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/karaoke-maker.svg",
-      "subject": "Karaoke maker",
+      "path": "/images/entities/home-index-cutter.svg",
+      "subject": "Keep only a time range",
       "purpose": "",
-      "alt": "Karaoke maker",
+      "alt": "Keep only a time range",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1074,16 +1325,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "Karaoke maker",
+      "recordKey": "home-index-cutter",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/pitch-changer.svg",
-      "subject": "Pitch changer",
+      "path": "/images/entities/home-index-converter.svg",
+      "subject": "Change format or bitrate",
       "purpose": "",
-      "alt": "Pitch changer",
+      "alt": "Change format or bitrate",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1092,16 +1343,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "Pitch changer",
+      "recordKey": "home-index-converter",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/song-key-finder.svg",
-      "subject": "Song key finder",
+      "path": "/images/entities/home-index-vocals.svg",
+      "subject": "Make vocals quieter",
       "purpose": "",
-      "alt": "Song key finder",
+      "alt": "Make vocals quieter",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1110,16 +1361,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "Song key finder",
+      "recordKey": "home-index-vocals",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/bpm-finder.svg",
-      "subject": "BPM finder",
+      "path": "/images/entities/home-index-invert.svg",
+      "subject": "Fix reversed polarity",
       "purpose": "",
-      "alt": "BPM finder",
+      "alt": "Fix reversed polarity",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1128,16 +1379,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "BPM finder",
+      "recordKey": "home-index-invert",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/mp3-cutter.svg",
-      "subject": "MP3 cutter",
+      "path": "/images/entities/mp3.svg",
+      "subject": "mp3",
       "purpose": "",
-      "alt": "MP3 cutter",
+      "alt": "mp3",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1146,16 +1397,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "MP3 cutter",
+      "recordKey": "mp3",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/audio-speed-changer.svg",
-      "subject": "Audio speed changer",
+      "path": "/images/entities/wav.svg",
+      "subject": "wav",
       "purpose": "",
-      "alt": "Audio speed changer",
+      "alt": "wav",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1164,16 +1415,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "Audio speed changer",
+      "recordKey": "wav",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/audio-invert.svg",
-      "subject": "Audio invert",
+      "path": "/images/entities/m4r.svg",
+      "subject": "m4r",
       "purpose": "",
-      "alt": "Audio invert",
+      "alt": "m4r",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1182,47 +1433,137 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "Audio invert",
+      "recordKey": "m4r",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/source-format.svg",
+      "subject": "Source format",
+      "purpose": "",
+      "alt": "Source format",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Source format",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/m4a.svg",
+      "subject": "m4a",
+      "purpose": "",
+      "alt": "m4a",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "m4a",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/flac.svg",
+      "subject": "flac",
+      "purpose": "",
+      "alt": "flac",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "flac",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/ogg.svg",
+      "subject": "ogg",
+      "purpose": "",
+      "alt": "ogg",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "ogg",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     }
   ],
-  "recipeCss": ":root{--background:#10242e;--surface:#1a3440;--surface-alt:#223e4b;--text:#f2ede1;--muted:#b7c3c6;--accent:#f2a33c;--on-accent:#241503;--secondary:#8ad2c4;--line:#2c4a57;--radius:12px}html{background:var(--background);color:var(--text);font-family:'Public Sans',system-ui,sans-serif;font-size:17px;line-height:1.6}h1,h2,h3{font-family:'Schibsted Grotesk','Public Sans',sans-serif;font-weight:700;letter-spacing:-0.01em;line-height:1.15;color:var(--text)}a{color:var(--secondary)}a:hover{text-decoration-thickness:2px}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.ss-tool{background:var(--surface);border-radius:var(--radius)}.ss-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:8px;min-height:48px;padding:0 28px;font-weight:700}.ss-primary:hover{background:#f7b558}.ss-primary:active{background:#d98d24}.ss-primary[aria-disabled='true'],.ss-primary:disabled{opacity:.4;cursor:not-allowed}.ss-secondary{background:var(--surface-alt);color:var(--text);border:0;border-radius:8px;min-height:48px;padding:0 22px}.ss-secondary:hover{background:#2a4a58}.ss-secondary:active{background:#314f5d}.ss-drop{border:2px dashed var(--line);border-radius:10px;background:var(--surface-alt);min-height:160px;transition:border-color .2s,background .2s}.ss-drop:hover,.ss-drop.dragover{border-color:var(--accent);background:#274654}.ss-drop .choose{background:var(--surface-alt);color:var(--text);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 18px}.ss-drop .choose:hover{border-color:var(--accent)}.ss-field label{display:block;font-weight:600;margin-bottom:6px}.ss-field input,.ss-field select{appearance:none;background:#10242e;border:1px solid var(--line);border-radius:8px;color:var(--text);min-height:44px;padding:0 12px;font:inherit;width:100%}.ss-field .select-wrap{position:relative}.ss-field .select-wrap::after{content:'';position:absolute;right:14px;top:50%;width:10px;height:10px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg);pointer-events:none}.ss-field select{padding-right:36px}.ss-field input:hover,.ss-field select:hover{border-color:#41606e}.ss-field input:focus,.ss-field select:focus{border-color:var(--accent);outline:none}.ss-field input:disabled,.ss-field select:disabled{opacity:.45;cursor:not-allowed}.ss-field input[type='range']{appearance:none;height:8px;border:0;border-radius:4px;background:var(--line);padding:0}.ss-field input[type='range']::-webkit-slider-thumb{appearance:none;width:24px;height:24px;border-radius:50%;background:var(--accent);border:2px solid var(--background)}.ss-field input[type='range']::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--accent);border:2px solid var(--background)}.meter-ticks{display:flex;gap:6px}.meter-ticks span{width:10px;height:18px;border-radius:2px;background:var(--line)}.meter-ticks span.lit{background:var(--accent)}.ss-tool[data-state='done'] .result-enter{animation:rise .45s cubic-bezier(0.3,0,0.2,1) both}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.ss-tool[data-state='done'] .result-enter{animation:none}}",
+  "recipeCss": ":root{\n  --background:#0d1a26; --surface:#17303d; --surface-alt:#1e3c4c;\n  --line:#2c4a5e; --text:#edf4f8; --muted:#a7bcc9;\n  --accent:#ffab4a; --on-accent:#201403; --secondary:#62d6c8;\n  --radius:12px;\n}\nhtml{background:var(--background);color:var(--text);font-family:'Hanken Grotesk',system-ui,sans-serif;line-height:1.6;}\nh1,h2,h3{font-family:'Hanken Grotesk',system-ui,sans-serif;font-weight:700;letter-spacing:-0.01em;line-height:1.2;text-wrap:balance;}\n \n.meter{display:flex;gap:3px;height:8px;}\n.meter span{flex:1;background:var(--surface-alt);border-radius:2px;}\n.meter[data-state=working] span{background:var(--accent);}\n.meter[data-state=done] span{background:var(--secondary);}\n@media (prefers-reduced-motion:no-preference){\n  .meter[data-state=working] span{transition:background 300ms ease;}\n  .ss-tool [data-waveform]{animation:wave-rise 400ms cubic-bezier(0.3,0,0.2,1);}\n  @keyframes wave-rise{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}\n}\n \n.ss-primary{background:var(--accent);color:var(--on-accent);border-radius:10px;min-height:48px;font-weight:600;}\n.ss-primary:hover{background:#ffbc6e;}\n.ss-primary:active{background:#f39a2b;}\n.ss-primary:disabled,.ss-primary[aria-disabled=true]{background:var(--surface-alt);color:var(--muted);cursor:not-allowed;}\n.ss-secondary{color:var(--text);text-decoration:underline;text-underline-offset:3px;}\n.ss-secondary:hover{color:var(--accent);}\n \ninput,select,output{font:inherit;color:var(--text);}\nselect,input:not([type=file]){background:var(--surface);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 12px;}\nselect:hover,input:not([type=file]):hover{border-color:var(--muted);}\nselect:focus-visible,input:not([type=file]):focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--secondary);outline-offset:2px;}\nselect{appearance:none;background-image:none;}\n::placeholder{color:var(--muted);}\n \n.ss-drop{border:2px dashed var(--line);border-radius:var(--radius);background:var(--surface);}\n.ss-drop:hover{border-color:var(--muted);}\n.ss-drop.is-dragover{border-color:var(--accent);background:var(--surface-alt);}\n \n.ss-section{background:transparent;}\n.faq summary:hover{color:var(--accent);}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
     "executableCapabilityIds": [
+      "audio-joiner",
+      "audio-cutter",
+      "mp3-converter",
       "vocal-remover",
-      "karaoke-maker",
-      "pitch-changer",
-      "audio-speed-changer",
-      "bpm-finder",
-      "song-key-finder",
-      "audio-invert"
+      "pitch-speed",
+      "noise-reduce"
     ],
     "authE2E": false,
     "billingE2E": false,
     "backendMode": "WORKER_REQUIRED"
   },
   "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700&display=swap"
+    "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap"
   ],
   "ogImage": "/images/how-it-works-desk.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
+    {
+      "title": "Tools",
+      "links": [
+        {
+          "label": "Audio Joiner",
+          "href": "/audio-joiner/"
+        },
+        {
+          "label": "Audio Cutter",
+          "href": "/audio-cutter/"
+        },
+        {
+          "label": "MP3 Converter",
+          "href": "/mp3-converter/"
+        },
+        {
+          "label": "Vocal Reducer",
+          "href": "/vocal-remover/"
+        },
+        {
+          "label": "Audio Inverter",
+          "href": "/audio-invert/"
+        }
+      ]
+    },
     {
       "title": "Site",
       "links": [
         {
           "label": "Contact",
           "href": "/contact/"
-        }
-      ]
-    },
-    {
-      "title": "Legal",
-      "links": [
+        },
         {
           "label": "Privacy",
           "href": "/privacy/"
@@ -1238,14 +1579,5 @@
       ]
     }
   ],
-  "footerNote": "Free browser tools: your files are processed on your own device and never uploaded. This site is independent and not affiliated with vocalremover.org, LALAL.AI or any other music service.",
-  "attribution": false,
-  "analyticsTags": {
-    "ga4": "G-N061TD7X2P",
-    "clarity": "zwaidij8fv",
-    "plausible": {
-      "src": "https://plausible.shipsolo.io/js/script.js",
-      "domain": "freemusictools.net"
-    }
-  }
+  "footerNote": "Music Tools is a free, independent site with no connection to any software maker or streaming service. Your audio is processed in your own browser and never uploaded."
 }

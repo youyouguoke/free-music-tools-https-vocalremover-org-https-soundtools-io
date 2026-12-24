@@ -18,7 +18,7 @@ _(none yet)_
 - 2026-12-20 · Owner positions this site as a music tools collection, not a single vocal remover site; collection framing lives in the footer line ("A collection of free music tools… the vocal remover is the first") and future tool pag — why: Owner 2026-12: 「我想做的是音乐工具集合站，不是单纯的vocal remover」 — approved copy keeps the vocal-remover routes, so the collection identity is carried by the site's own chrome copy. (from run_ba0603ef-05a)
 
 ## Open issues
-_(none yet)_
+- 2026-12-24 · 设计阶段 render_draft 因站长未开 Cloudflare 浏览器（cloud_browser_held）连续三次失败：首页首屏从未渲染验证。契约已过 check_design、草稿已过 self_check。下一轮（构建/修复）开工时先试一次 render_draft；可用则补验首屏三态（arrival/working/done）。 — why: 三次 owner_browser_unavailable 均为环境阻断非草稿缺陷；首屏视觉未经真机验证是唯一未闭环项。 (from run_3b2afa36-46d-design)
 
 ## Lessons
 - 2026-12-23 · Camelot codes follow the circle of fifths, not semitone order: MAJOR_CAMELOT by pc = ["8B","3B","10B","5B","12B","7B","2B","9B","4B","11B","6B","1B"], MINOR_CAMELOT = ["5A","12A","7A","2A","9A","4A","11A","6A","1A","8A", — why: Old tables in lib/audio-dsp.ts had 6 wrong majors and pc 9/11 swapped in minor, breaking the "To mix in" advice on the key-finder; verified against mixedinkey.com/harmonic-mixing-guide/ and /camelot-wheel/. (from run_1e142f76-10b)
