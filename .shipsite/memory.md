@@ -18,6 +18,7 @@ _(none yet)_
 - 2026-12-20 · Owner positions this site as a music tools collection, not a single vocal remover site; collection framing lives in the footer line ("A collection of free music tools… the vocal remover is the first") and future tool pag — why: Owner 2026-12: 「我想做的是音乐工具集合站，不是单纯的vocal remover」 — approved copy keeps the vocal-remover routes, so the collection identity is carried by the site's own chrome copy. (from run_ba0603ef-05a)
 
 ## Open issues
+- 2026-12-24 · 设计阶段首页首屏 render_draft 仍因站长未开 Cloudflare 浏览器失败（同 2026-12-24 open issue）；草稿已提交并通过 self_check 不可用时的替代验证（契约 check_design ok:true、HTML/CSS 静态自查清单通过）。首屏视觉真机验证仍未闭环，构建/修复轮开工时先重试 render_draft。 — why: owner_browser_unavailable:cloud_browser_held 连续第四次阻断，属环境非草稿缺陷；契约已 ok:true 可交付构建。 (from run_bd2e8756-9da-design)
 - 2026-12-24 · 设计阶段 render_draft 因站长未开 Cloudflare 浏览器（cloud_browser_held）连续三次失败：首页首屏从未渲染验证。契约已过 check_design、草稿已过 self_check。下一轮（构建/修复）开工时先试一次 render_draft；可用则补验首屏三态（arrival/working/done）。 — why: 三次 owner_browser_unavailable 均为环境阻断非草稿缺陷；首屏视觉未经真机验证是唯一未闭环项。 (from run_3b2afa36-46d-design)
 
 ## Lessons

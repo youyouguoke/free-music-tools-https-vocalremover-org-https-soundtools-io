@@ -1,81 +1,124 @@
 {
-  "title": "Vocal Remover Online Free – Lower Vocals in a Song",
-  "description": "Lower the vocals in any stereo song free, right in your browser. Music Tools' vocal remover runs phase cancellation locally and exports the result as an audio file.",
-  "h1": "Vocal Remover Online Free – Lower Vocals in a Song",
-  "heroText": "This vocal remover lowers the center-channel vocals of a stereo song by phase cancellation, and the file never leaves your device. Open a song, let the tool process it in your browser, and download the instrumental-leaning result. There is no sign-up and no upload, so nothing to get started costs you anything.",
+  "title": "Vocal Remover – Reduce Vocals Online Free | Music Tools",
+  "description": "Reduce vocals in a stereo song right in your browser with Music Tools. Free vocal remover with no upload and no sign-up, exporting the instrumental as WAV or MP3.",
+  "h1": "Vocal Remover",
+  "heroText": "Open a stereo song, and Music Tools reduces the vocals by cancelling the center channel where lead voices sit. Everything runs in your browser: the file never leaves your device, there is no sign-up, and the reduced-vocal result exports as MP3 or WAV. For deeper edits around it, the site's [MP3 converter](/mp3-converter/) handles format changes before or after.",
   "ctas": [
     {
-      "label": "Lower the vocals now",
+      "label": "Reduce the vocals now",
       "href": "/vocal-remover/",
       "primary": true
     },
     {
-      "label": "Clean background noise instead",
-      "href": "/noise-remover/",
+      "label": "Trim the instrumental",
+      "href": "/audio-cutter/",
       "primary": false
     }
   ],
   "sections": [
     {
       "id": "how-to",
-      "title": "How to lower vocals in a song",
-      "body": "Three steps, a couple of minutes, and you keep the file on your own machine the whole time.",
+      "title": "How to remove vocals from a song",
+      "body": "Three steps, and the whole job happens on this page.",
       "steps": [
         {
-          "title": "Open a stereo audio file",
-          "body": "Pick a stereo song from your device. The tool works on stereo files, because the vocals of most mixes sit in the center channel and that is what the cancellation targets."
+          "title": "Open your song",
+          "body": "Pick an MP3, WAV, FLAC, M4A or OGG file from your device. The waveform appears as soon as the file is decoded locally."
         },
         {
-          "title": "Let the tool process it",
-          "body": "Music Tools runs the phase-inverted center-channel cancellation in your browser. No upload bar to wait for: the processing happens on your device's own CPU."
+          "title": "Run the reduction",
+          "body": "The tool cancels the center channel by inverting one side's phase and mixing it back. Lead vocals, which are usually mixed dead-center, drop away; instruments panned left or right stay."
         },
         {
-          "title": "Listen and download",
-          "body": "Play the result before you save it. If the vocal level is not low enough, the [audio inverter](/audio-invert/) tool lets you flip a channel's polarity yourself and hear what a different cancellation setting does. Then export the result as a downloadable audio file."
+          "title": "Listen and compare",
+          "body": "Play the result next to the original. If the vocal is not centered, some of it remains, and a trace of bass can soften with it."
+        },
+        {
+          "title": "Export the result",
+          "body": "Save the reduced-vocal audio as MP3 or WAV. Big files process fine because nothing is uploaded anywhere."
         }
       ]
     },
     {
       "id": "free-vs-fast",
-      "title": "What free phase cancellation does and does not do",
-      "body": "This tool is free and instant because it uses a deterministic trick, not an AI model. Knowing where that trick works best saves you a bad export.",
+      "title": "What phase cancellation does and doesn't do",
+      "body": "This vocal remover is honest about its method. It uses phase-inverted center-channel cancellation, the classic free technique, not an AI stem-splitting model.",
       "items": [
         {
-          "title": "What it removes",
-          "body": "Center-panned content: lead vocals, and anything else mixed dead center, drops in level. On songs with sparse centers the result is close to a karaoke track."
+          "title": "Strong on wide mixes",
+          "body": "Rock, pop and older recordings often pan guitars, keys and drums wide, so the instrumental survives well and the center vocal drops noticeably."
         },
         {
-          "title": "What stays",
-          "body": "Reverb tails and stereo-wide effects around the vocal survive, so expect a quieter voice rather than silence. Mono files have no phase difference to cancel, so this method cannot treat them."
+          "title": "Weaker on modern loud masters",
+          "body": "When a producer mixes the voice with bass and kick dead-center, cancellation takes a share of those too, and the vocal rarely disappears completely."
         },
         {
-          "title": "How AI separators differ",
-          "body": "Services such as [Vocal Remover](https://vocalremover.org/) run trained models that split a song into stems, at a cost for heavy use (as of 2 Dec 2026). If you need fully separated stems, that class of tool is the fit; if you need a free karaoke-style reduction this one does it without an account."
+          "title": "The trade-off at a glance",
+          "body": "Free and instant on any device, with no account and no upload. AI separators isolate stems more cleanly, but they cost money or queue your file on someone else's server. Dedicated sites such as [Vocal Remover](https://vocalremover.org/) built whole suites around separation (read 2026-12-17); this page keeps the browser-side route that needs none of that."
         }
       ]
     },
     {
+      "id": "who-this-suits",
+      "title": "What people use it for",
+      "body": "The result is not a studio acapella, and it doesn't try to be. It is the quick instrumental most visitors actually need.",
+      "items": [
+        {
+          "title": "Karaoke tracks",
+          "body": "Turn a song into a sing-along backing track in seconds and check the result with headphones before a party."
+        },
+        {
+          "title": "Practice and transcription",
+          "body": "Guitarists and singers hear their part clearly once the lead vocal is pulled down."
+        },
+        {
+          "title": "Sample hunting",
+          "body": "Producers preview how a groove sounds without the voice, then cut the useful bar with the [audio cutter](/audio-cutter/) and pitch it with the pitch tool."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "Limits to expect",
+      "body": "Mono files have no center channel to cancel, so the result equals the input. A hard-panned vocal sits outside the method. The tool exports audio only; it does not split a song into separate vocal and instrumental stems."
+    },
+    {
       "id": "faq",
-      "title": "Vocal remover FAQ",
-      "body": "The questions below cover what the page above does not: export formats, mono recordings, and what a second pass can and cannot fix."
+      "title": "Questions visitors ask",
+      "body": "Short answers to the five things people most often want to know before running their first song through the tool below."
+    },
+    {
+      "id": "closing",
+      "title": "Try it on your own track",
+      "body": "One paragraph is enough: open a song and hear the difference for yourself.",
+      "steps": [
+        {
+          "title": "",
+          "body": "Load a stereo file above, run the reduction, and export the instrumental. Free, no upload, and the [audio inverter](/audio-invert/) page explains the phase trick in detail if you want to go further."
+        }
+      ]
     }
   ],
   "faq": [
     {
       "question": "Is this vocal remover really free?",
-      "answer": "Yes. The cancellation runs in your browser on your own device, so there is no server cost to pass on and no account to create. Every tool on Music Tools, from the MP3 converter to the noise remover, works the same way."
+      "answer": "Yes. The reduction runs on your device in the browser, so there is nothing for the site to pay a server for. No sign-up, no watermark, and no limit on how many songs you process."
     },
     {
-      "question": "Why do vocals stay faintly audible?",
-      "answer": "Phase cancellation removes only what is panned identically in both channels. Reverb, echo and stereo effects placed around the vocal do not cancel, so they remain. A second pass with slightly different processing can push the voice lower."
+      "question": "Why do some vocals survive the removal?",
+      "answer": "Center-channel cancellation only removes what is mixed equally into both channels. A vocal panned to one side, doubled with a wide effect, or stacked with centered bass keeps part of its energy. Try the track and judge with your own ears."
     },
     {
-      "question": "Does it work on mono files or YouTube downloads?",
-      "answer": "Mono files cannot be treated: with one channel there is no phase difference to exploit. For mono recordings, try the noise remover on hiss or hum instead. Any stereo audio file you have on your device works, whatever the source."
+      "question": "Does the instrumental lose quality?",
+      "answer": "The export is bit-exact resampling of what the cancellation produced: choose WAV for a lossless file or MP3 at your chosen bitrate. There is no added compression step beyond the format you pick."
     },
     {
-      "question": "What formats can I export?",
-      "answer": "The result downloads as a standard audio file you can drop straight into a video editor or DJ set. If you need a specific container or bitrate, run the export through the free MP3 converter, which handles mp3, wav, m4a, flac and ogg."
+      "question": "Can I remove vocals from a mono file?",
+      "answer": "No. A mono file has a single channel, so there is no left-right difference to cancel and the output sounds the same as the input. Convert or find a stereo version first."
+    },
+    {
+      "question": "Can I use the result in my own videos?",
+      "answer": "The tool only processes audio. Rights to the song stay with its owners, so use the instrumental where you have the licence to use the song."
     }
   ],
   "schema": {
@@ -83,15 +126,15 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "name": "Vocal Remover",
+        "name": "Vocal Remover – Music Tools",
         "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Any (browser-based)",
-        "url": "https://freemusictools.net/vocal-remover/",
+        "operatingSystem": "Any (browser)",
         "offers": {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD"
-        }
+        },
+        "url": "https://freemusictools.net/vocal-remover/"
       },
       {
         "@type": "FAQPage",
@@ -101,31 +144,39 @@
             "name": "Is this vocal remover really free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The cancellation runs in your browser on your own device, so there is no server cost to pass on and no account to create."
+              "text": "Yes. The reduction runs on your device in the browser, so there is nothing for the site to pay a server for. No sign-up, no watermark, and no limit on how many songs you process."
             }
           },
           {
             "@type": "Question",
-            "name": "Why do vocals stay faintly audible?",
+            "name": "Why do some vocals survive the removal?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Phase cancellation removes only what is panned identically in both channels. Reverb and stereo effects around the vocal do not cancel, so they remain."
+              "text": "Center-channel cancellation only removes what is mixed equally into both channels. A vocal panned to one side, doubled with a wide effect, or stacked with centered bass keeps part of its energy. Try the track and judge with your own ears."
             }
           },
           {
             "@type": "Question",
-            "name": "Does it work on mono files?",
+            "name": "Does the instrumental lose quality?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Mono files have no phase difference to exploit. For mono recordings, try the noise remover on hiss or hum instead."
+              "text": "The export is bit-exact resampling of what the cancellation produced: choose WAV for a lossless file or MP3 at your chosen bitrate. There is no added compression step beyond the format you pick."
             }
           },
           {
             "@type": "Question",
-            "name": "What formats can I export?",
+            "name": "Can I remove vocals from a mono file?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The result downloads as a standard audio file. If you need a specific container or bitrate, run the export through the free MP3 converter."
+              "text": "No. A mono file has a single channel, so there is no left-right difference to cancel and the output sounds the same as the input. Convert or find a stereo version first."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use the result in my own videos?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The tool only processes audio. Rights to the song stay with its owners, so use the instrumental where you have the licence to use the song."
             }
           }
         ]

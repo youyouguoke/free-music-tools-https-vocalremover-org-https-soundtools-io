@@ -1,45 +1,56 @@
 {
-  "title": "Privacy Policy — Music Tools",
-  "description": "Privacy Policy for Music Tools: data practices, commitments, and how to reach the operator.",
+  "title": "Privacy Policy – Music Tools",
+  "description": "Music Tools processes your audio in your own browser. This policy explains what we do and don't collect.",
   "h1": "Privacy Policy",
-  "heroText": "This page states the privacy policy for Music Tools. Practices change only after this page is updated.",
-  "ctas": [],
+  "heroText": "Your audio never leaves your device. Every tool on Music Tools, from the MP3 converter to the vocal remover, decodes and processes your files inside your browser.",
+  "ctas": [
+    {
+      "label": "Contact us about your data",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "data-categories",
-      "title": "Data Categories",
-      "body": "This site processes the following categories of data: What a visitor gives the tool (files, text, settings) (source: the visitor; purpose: to do the job the visitor asked for; retention: only for the request; not kept after it unless the visitor saves it; processor: the visitor's own browser; legal basis: contract). No personal data beyond what is listed here is collected. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "id": "what-we-collect",
+      "title": "What we collect",
+      "body": "Almost nothing. The site does not require an account and does not ask for your name or email to use any tool.",
+      "items": [
+        {
+          "title": "Your files",
+          "body": "Audio and video files you open in a tool are processed locally. They are not uploaded to our servers and are not stored anywhere by us."
+        },
+        {
+          "title": "Basic usage data",
+          "body": "Like most websites, the site may log standard technical information such as page views and browser type, used only to keep the site working and to count tool usage in aggregate."
+        }
+      ]
     },
     {
-      "id": "processors",
-      "title": "Processors",
-      "body": "Who processes this data: the visitor's own browser handles What a visitor gives the tool (files, text, settings). No other party receives it."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "The site keeps cookies to a minimum and describes them on the cookie policy page.",
+      "items": [
+        {
+          "title": "Essential only",
+          "body": "We use only cookies needed for the site to function. No advertising or cross-site tracking cookies are set by us."
+        }
+      ]
     },
     {
-      "id": "retention",
-      "title": "Retention",
-      "body": "How long each kind of data is kept: What a visitor gives the tool (files, text, settings): only for the request; not kept after it unless the visitor saves it. When that period ends, the data is deleted."
-    },
-    {
-      "id": "rights-contact",
-      "title": "Rights/Contact",
-      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
-    },
-    {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
-    },
-    {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "id": "contact",
+      "title": "Questions",
+      "body": "Write to us through the contact page if you have a question about this policy or want data removed. We answer every message we can act on."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Privacy Policy",
-    "dateModified": "2026-12-24"
+    "@type": "Article",
+    "headline": "Privacy Policy – Music Tools",
+    "url": "https://freemusictools.net/privacy/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Music Tools"
+    }
   }
 }

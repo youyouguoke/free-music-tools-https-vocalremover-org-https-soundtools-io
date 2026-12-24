@@ -1,38 +1,53 @@
 {
   "title": "Contact Music Tools",
-  "description": "Write to the Music Tools owner through the message form: report a wrong result, request a feature, or ask about privacy. Tell us what you opened and what you expected.",
+  "description": "Write to Music Tools about a tool result, a bug, or a question about your data. Every message reaches the site's owner.",
   "h1": "Contact Music Tools",
-  "heroText": "Music Tools is an independent site run by its owner, and messages come straight to that owner. Use the form on this page and include what you were doing when the problem appeared, so it can be acted on quickly.",
-  "ctas": [],
+  "heroText": "Music Tools is an independent site run by its owner. Use the form below and your message goes straight to that mailbox. A wrong result is the most useful report you can send: include the file type and settings you used, what you expected, and what you got instead.",
+  "ctas": [
+    {
+      "label": "Back to the tools",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
       "id": "what-to-write",
-      "title": "What to write about",
-      "body": "Every kind of message has its own note below. Whichever applies, write it in the form on this page.",
+      "title": "What each message should include",
+      "body": "One line per kind of message, so it can be acted on the first time.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Tell us which tool you used, what file you opened (format and roughly how long), and the result you expected. That is the minimum needed to reproduce and fix it."
+          "body": "Name the tool, the input format, the settings you chose, and the result you expected. A short description of the audio (a song, a voice memo) helps too."
         },
         {
-          "title": "A missing feature",
-          "body": "Say what job you were trying to finish and what the tool would need to do. Requests decide what gets built next, so be specific about your task."
+          "title": "A missing feature or bug",
+          "body": "Your browser and device, and what you clicked before the problem appeared."
         },
         {
-          "title": "A privacy or deletion request",
-          "body": "Files processed here never leave your browser, so there is nothing stored to delete from our side. Write anyway if you have a question about how the tools handle your data — the [privacy policy](/privacy/) has the details."
+          "title": "Privacy or deletion requests",
+          "body": "Say which tool and which visit if you can; note that files opened in a tool are never uploaded, so there is usually no copy to delete."
+        },
+        {
+          "title": "Business or licensing questions",
+          "body": "Include who you are and what you are proposing; messages without a concrete question get no reply."
         }
       ]
     },
     {
-      "id": "what-to-include",
-      "title": "How to get a fast answer",
-      "body": "A message that names the tool, the input and the expected output can usually be answered in one reply. Include your browser and device when the problem might be device-specific, since every tool runs locally and browsers differ."
-    },
-    {
-      "id": "limits",
-      "title": "What this site cannot help with",
-      "body": "Music Tools cannot recover a file you already lost: it processes and exports, it never stores your audio. It also cannot provide copyrighted material, advise on licensing a song you do not own, or remove protection from files you do not have the rights to use."
+      "id": "what-we-cannot-help",
+      "title": "What we cannot help with",
+      "body": "Two things sit outside this site.",
+      "items": [
+        {
+          "title": "Copyright permissions",
+          "body": "We cannot grant rights to any song you processed. Permission comes from the rights holder, never from us."
+        },
+        {
+          "title": "Other sites' tools",
+          "body": "Problems with other websites' audio tools belong to those sites."
+        }
+      ]
     }
   ],
   "schema": {

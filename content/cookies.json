@@ -1,38 +1,56 @@
 {
-  "title": "Cookie Policy | Music Tools",
-  "description": "How Music Tools uses cookies and browser storage: what is kept on your device, what is never stored, and how to control it.",
-  "h1": "Cookie Policy",
-  "heroText": "",
-  "ctas": [],
+  "title": "Cookie Policy – Music Tools",
+  "description": "How Music Tools uses cookies and browser storage: what is kept on your device, what is never collected, and how to control or clear it.",
+  "h1": "Cookies Policy",
+  "heroText": "This page explains what Music Tools stores in your browser and how you can control it.",
+  "ctas": [
+    {
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
-      "id": "how-the-site-handles-data",
-      "title": "What the site keeps and what it never touches",
-      "body": "The audio tools on Music Tools work entirely inside your browser. When you open a file to cut, join, convert or clean it, the file stays on your device while the tool processes it, and nothing is uploaded to us. That design means there is no upload record, no file copy on a server and no account holding your history."
+      "id": "what-we-store",
+      "title": "What this site stores",
+      "body": "Music Tools keeps no account system and asks for no sign-in, so it sets no login cookies. The tools themselves, including the audio cutter and the vocal remover, hold your file only in your browser's memory while a job runs; when you close or reload the tab, it is gone.",
+      "items": [
+        {
+          "title": "No tracking of your files",
+          "body": "Your uploads never leave your device, so no cookie or server record can describe them. This is the site's audio file upload privacy promise, and it extends to whatever storage the browser keeps."
+        }
+      ]
     },
     {
-      "id": "cookies-we-use",
-      "title": "Cookies we use",
-      "body": "We keep this site as light as it can be. Any cookie or browser storage entry on this page exists to remember a preference you set, such as the last settings you chose in a tool, or to keep the site working correctly. We do not run advertising cookies and we do not sell data about your visits."
+      "id": "browser-storage",
+      "title": "Browser storage",
+      "body": "Some pages may use small local entries, such as remembering that you dismissed a notice, so the page reads the same way on your next visit. These entries stay on your device and are readable only by this site.",
+      "items": [
+        {
+          "title": "Nothing personal",
+          "body": "We store no name, email, file content or usage history tied to you, because we never receive any of it."
+        }
+      ]
+    },
+    {
+      "id": "third-parties",
+      "title": "Third-party cookies",
+      "body": "Music Tools sets no advertising or analytics cookies of its own. If a third party embedded on a page ever sets one, this page will name it here before that happens."
     },
     {
       "id": "controlling-cookies",
       "title": "Controlling cookies",
-      "body": "Every browser lets you block or delete cookies in its settings, and clearing site data removes anything this site stored on your device. Because the tools process your audio locally, blocking storage does not stop them from working."
-    },
-    {
-      "id": "policy-changes",
-      "title": "Changes to this policy",
-      "body": "If our use of cookies changes, we will update this page to say so. Questions can go through the form on our [contact page](/contact/)."
+      "body": "Your browser controls cookies: you can block them, delete them, or browse in a private window without changing how the tools work. Clearing site data in your browser removes anything this site has stored."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookie Policy",
+    "name": "Cookies Policy",
     "url": "https://freemusictools.net/cookies/",
-    "isPartOf": {
-      "@type": "WebSite",
+    "publisher": {
+      "@type": "Organization",
       "name": "Music Tools",
       "url": "https://freemusictools.net/"
     }

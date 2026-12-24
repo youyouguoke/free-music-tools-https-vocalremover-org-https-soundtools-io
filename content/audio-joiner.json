@@ -1,16 +1,16 @@
 {
-  "title": "Audio Joiner Online Free - Merge Audio Files | Music Tools",
-  "description": "Merge two or more audio files into one, free and online. Arrange the order, join, download. Runs in your browser, so your files never leave your device.",
+  "title": "Audio Joiner – Merge Audio Files Online Free | Music Tools",
+  "description": "Merge two or more audio files into one track with this free online audio joiner. You choose the order, the files stay in your browser, and no sign-up is needed.",
   "h1": "Audio Joiner",
-  "heroText": "Open two or more audio files, arrange them in the order you want, and download them as one file. This free audio joiner does the merge in your browser: no upload, no account, no install.",
+  "heroText": "This audio joiner merges two or more audio files into one continuous track, in the exact order you arrange them. It runs free in your browser with no sign-up: your files are never uploaded, and you download the joined result when it is ready.",
   "ctas": [
     {
-      "label": "Choose files to join",
-      "href": "#tool",
+      "label": "Join my audio files",
+      "href": "/audio-joiner/",
       "primary": true
     },
     {
-      "label": "Need to trim first?",
+      "label": "Cut a clip from a file instead",
       "href": "/audio-cutter/",
       "primary": false
     }
@@ -18,109 +18,42 @@
   "sections": [
     {
       "id": "how-to",
-      "title": "How to join audio files",
-      "body": "A merge takes under a minute for most jobs. The tool decodes each file on your device and writes one continuous result, so a join of an mp3 voice memo and a wav recording still lines up as one track.",
+      "title": "How to merge audio files",
+      "body": "Three steps, and every one of them happens on your device.",
       "steps": [
         {
-          "title": "Open your files",
-          "body": "Pick two or more audio files from your device. Mixed formats are fine: each file is decoded before the join."
+          "title": "Add your files",
+          "body": "Open two or more audio files from your device. Each one appears in the list with its name and length, so you can see what you are working with."
         },
         {
           "title": "Arrange the order",
-          "body": "Drag the files into the order you want them to play. The result follows this order exactly, one file after another."
+          "body": "Reorder the list until it matches the sequence you want in the final track. The joiner plays the files back to back in exactly this order, with no gaps inserted between them."
         },
         {
-          "title": "Join and download",
-          "body": "Start the merge and download the finished audio file when it is ready. The whole job runs in your browser and nothing is uploaded."
+          "title": "Merge and download",
+          "body": "Start the merge. Your browser decodes each file, joins them end to end and hands you one finished audio file to download."
         }
       ]
     },
     {
       "id": "formats",
-      "title": "Formats the joiner handles",
-      "body": "The joiner works with the audio formats your browser can decode, and the table shows what each one is typically used for.",
-      "table": {
-        "caption": "Common input formats and their typical jobs",
-        "columns": [
-          "Format",
-          "What people use it for"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "mp3",
-              "Voice memos, podcasts, music downloads"
-            ],
-            "status": "working",
-            "recordKey": "fmt-mp3",
-            "observedAt": "2026-12-24"
-          },
-          {
-            "cells": [
-              "wav",
-              "Uncompressed recordings and editing sources"
-            ],
-            "status": "working",
-            "recordKey": "fmt-wav",
-            "observedAt": "2026-12-24"
-          },
-          {
-            "cells": [
-              "m4a",
-              "Phone recordings and app exports"
-            ],
-            "status": "working",
-            "recordKey": "fmt-m4a",
-            "observedAt": "2026-12-24"
-          },
-          {
-            "cells": [
-              "flac",
-              "Lossless music libraries"
-            ],
-            "status": "working",
-            "recordKey": "fmt-flac",
-            "observedAt": "2026-12-24"
-          },
-          {
-            "cells": [
-              "ogg",
-              "Game audio and open-source recordings"
-            ],
-            "status": "working",
-            "recordKey": "fmt-ogg",
-            "observedAt": "2026-12-24"
-          }
-        ],
-        "lastCheckedAt": "2026-12-24"
-      }
+      "title": "Formats and files",
+      "body": "The joiner works with the common audio formats, including MP3, WAV, M4A, FLAC and OGG files. Files with different formats and different quality levels can be joined in one pass: each is decoded in your browser and the merged track comes out as one continuous audio file. The decoding uses the sound standard built into every major browser (its [own documentation](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API) describes how web audio is processed), which is what keeps the whole job local. Because the joining happens on your device, the practical size limit is your device's memory rather than an upload cap. A laptop comfortably handles full-length albums and multi-hour podcast sessions; a phone is happiest with shorter jobs. There is also no queue: joining starts as soon as you press the button."
     },
     {
       "id": "faq",
-      "title": "Questions about joining audio",
-      "body": "What visitors ask before their first merge."
+      "title": "Audio joiner questions",
+      "body": "Questions visitors ask about joining tracks, with the details that decide a merge."
     }
   ],
   "faq": [
     {
-      "question": "Can I join files of different formats?",
-      "answer": "Yes. The joiner decodes each file before merging, so an mp3 and a wav join cleanly into one continuous result. The formats table above shows the common ones."
+      "question": "Will the tracks be re-encoded or lose quality?",
+      "answer": "Each file is decoded and the merged result is exported as one continuous audio file. For best results, join files that share the same sample rate and channel layout, such as a set of MP3s exported from the same session, or convert them to one format first with the [MP3 converter](/mp3-converter/)."
     },
     {
-      "question": "Does joining change the order of my files?",
-      "answer": "No. You arrange the files yourself before joining, and the merged result plays them in exactly that order, one after another."
-    },
-    {
-      "question": "How is this different from other online joiners?",
-      "answer": "Vocal Remover offers a comparable Audio Joiner Online tool (as of 2 Dec 2026, https://vocalremover.org/joiner). The difference here is where the work happens: this joiner merges entirely in your browser, so nothing is uploaded to a server."
-    },
-    {
-      "question": "Will there be gaps between the joined files?",
-      "answer": "No. The tool writes one continuous audio file: the end of one file is followed directly by the start of the next, in your chosen order."
-    },
-    {
-      "question": "Where does my audio go during a merge?",
-      "answer": "Nowhere. The merge runs on your own device in the browser, and nothing is kept after you download the result. If a result ever looks wrong, the contact page form takes a report with the files you used."
+      "question": "Is my audio uploaded to a server?",
+      "answer": "No. The merge runs entirely in your browser using local browser audio processing, so your files never leave your device. You can even keep working offline once the page has loaded, and every [tool in the collection](/) works the same way."
     }
   ],
   "schema": {
@@ -130,12 +63,17 @@
         "@type": "SoftwareApplication",
         "name": "Audio Joiner",
         "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Any (browser)",
+        "operatingSystem": "Any (runs in the browser)",
         "url": "https://freemusictools.net/audio-joiner/",
         "offers": {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Music Tools",
+          "url": "https://freemusictools.net/"
         }
       },
       {
@@ -143,18 +81,26 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Can I join files of different formats?",
+            "name": "How many files can I join at once?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The joiner decodes each file before merging, so an mp3 and a wav join cleanly into one continuous result."
+              "text": "Two or more. There is no fixed file count; the practical limit is your device's memory, since every file is decoded and held in your browser."
             }
           },
           {
             "@type": "Question",
-            "name": "Will there be gaps between the joined files?",
+            "name": "Will the tracks be re-encoded or lose quality?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The tool writes one continuous audio file: the end of one file is followed directly by the start of the next, in your chosen order."
+              "text": "Each file is decoded and the merged result is exported as one continuous audio file. For best results, join files that share the same sample rate and channel layout."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the joiner add silence or gaps between tracks?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The files play strictly back to back in the order you arranged."
             }
           }
         ]

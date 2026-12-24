@@ -1,19 +1,7 @@
 {
   "available": [
     "/images/how-it-works-desk.png",
-    "/images/vision-manifest.json",
-    "/images/entities/fmt-mp3.svg",
-    "/images/entities/fmt-wav.svg",
-    "/images/entities/fmt-m4a.svg",
-    "/images/entities/fmt-flac.svg",
-    "/images/entities/fmt-ogg.svg",
-    "/images/entities/mp3.svg",
-    "/images/entities/wav.svg",
-    "/images/entities/m4r.svg",
-    "/images/entities/source-format.svg",
-    "/images/entities/m4a.svg",
-    "/images/entities/flac.svg",
-    "/images/entities/ogg.svg"
+    "/images/vision-manifest.json"
   ],
   "missing": []
 }

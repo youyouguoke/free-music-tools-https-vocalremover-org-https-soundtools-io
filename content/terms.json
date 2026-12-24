@@ -1,58 +1,82 @@
 {
-  "title": "Terms of Use | Music Tools",
-  "description": "The rules for using the free browser audio tools on Music Tools: what you may process, who owns your files and what the site does not promise.",
-  "h1": "Terms of Use",
-  "heroText": "",
-  "ctas": [],
+  "title": "Terms of Service – Music Tools",
+  "description": "The rules for using Music Tools: what the free browser audio tools do, your rights to the files you process, and the limits of our responsibility.",
+  "h1": "Terms of Service",
+  "heroText": "These terms govern your use of Music Tools at freemusictools.net. By using the site you accept them.",
+  "ctas": [
+    {
+      "label": "Back to the tools",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "about-this-agreement",
-      "title": "Using Music Tools",
-      "body": "Music Tools offers free audio tools that run in your browser: an audio cutter, an audio joiner, an MP3 converter, a vocal remover, a noise remover and a phase inverter. By using any of them you accept these terms. The site is an independent site run by its owner. You do not need an account, and the audio files you open are processed on your own device, not uploaded to us.",
+      "id": "what-the-service-is",
+      "title": "What the service is",
+      "body": "Music Tools is a free set of browser-based audio utilities run independently by its owner: an audio joiner, an audio cutter, an MP3 converter, a vocal remover, a noise remover and an audio inverter. Every tool processes the file you open on your own device and returns the finished audio to you.",
       "items": [
         {
           "title": "Free to use",
-          "body": "Every tool on the site is free. There is no sign-up, subscription or payment step."
+          "body": "The tools cost nothing and require no account. There is no paid tier and no purchase on this site."
         },
         {
-          "title": "Your files stay yours",
-          "body": "Your audio file upload privacy is built in: files you open in a tool are processed locally in your browser and are never sent to or stored on our servers. You keep all rights to the material you process."
+          "title": "Runs in your browser",
+          "body": "Your file is decoded, edited and exported locally. Nothing you open in a tool is uploaded to our servers, which is also the site's approach to audio file upload privacy."
+        }
+      ]
+    },
+    {
+      "id": "your-content",
+      "title": "Your files stay yours",
+      "body": "You keep all rights to the audio and video files you open in any tool here. We claim no license over them, we never receive them, and we cannot access them. You are responsible for having the right to process the material you choose, for example when you use the vocal remover on a song you do not own.",
+      "items": [
+        {
+          "title": "Your responsibility",
+          "body": "Using the tools on material you have no right to modify or redistribute is on you, not on Music Tools. Respect copyright and the rights of the original creators."
         }
       ]
     },
     {
       "id": "acceptable-use",
       "title": "Acceptable use",
-      "body": "Use the tools on material you have the right to work with. Cutting your own recordings, converting files you own and reducing the vocals of a track for private practice or a karaoke night are normal uses. Local processing does not mean rights-free: do not use the tools to prepare material that infringes someone else's copyright, and check the licence before you publish or sell anything you make here."
+      "body": "Use the site for lawful personal work: trimming a recording with the audio cutter, joining takes, converting formats, or cleaning up a track. Do not attempt to disrupt, overload or reverse-engineer the site, and do not use automated means to abuse it.",
+      "items": [
+        {
+          "title": "Not allowed",
+          "body": "No unlawful processing, no attempts to break the site's security, and no misrepresentation of the site as your own service."
+        }
+      ]
     },
     {
       "id": "no-warranty",
       "title": "No warranty",
-      "body": "The tools are provided as is. We work to make every cut, join, conversion and vocal reduction accurate, but we do not promise a specific result for every file, format or browser. Verify anything important before you rely on it."
+      "body": "The tools are provided as they are, without any warranty of fitness for a particular purpose. Browser audio processing depends on your device, your browser and the file itself, so always check the exported result before you rely on it.",
+      "items": [
+        {
+          "title": "Check your exports",
+          "body": "Listen to the finished file before you publish, distribute or archive it. If a result looks wrong, you can write to us through the contact page."
+        }
+      ]
     },
     {
       "id": "liability",
       "title": "Limitation of liability",
-      "body": "To the extent the law allows, the owner of Music Tools is not liable for lost data, lost profits or other damages that follow from using or being unable to use the site or its tools. You are responsible for keeping your own backups of the files you process."
+      "body": "To the fullest extent the law allows, the site's owner is not liable for any loss or damage that comes from using or being unable to use the site or its tools, including damage to files or lost data. Keep your own backups."
     },
     {
       "id": "changes",
       "title": "Changes to these terms",
-      "body": "We may update these terms as the tool set changes; each update replaces this page in full. Continuing to use the site after a change means you accept the updated terms."
-    },
-    {
-      "id": "questions",
-      "title": "Questions",
-      "body": "If anything in these terms is unclear, or you believe a tool was used against them, write to us through the form on our [contact page](/contact/). Include the tool you used and what happened so we can answer properly."
+      "body": "We may update these terms as the tools change. The version on this page is the one that applies to your visit. Questions about the terms go through the message form on the contact page."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Terms of Use",
+    "name": "Terms of Service",
     "url": "https://freemusictools.net/terms/",
-    "isPartOf": {
-      "@type": "WebSite",
+    "publisher": {
+      "@type": "Organization",
       "name": "Music Tools",
       "url": "https://freemusictools.net/"
     }
