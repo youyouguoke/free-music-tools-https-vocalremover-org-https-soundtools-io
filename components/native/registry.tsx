@@ -11,6 +11,7 @@ import JoinerPage from "./JoinerPage";
 import ContactPage from "./ContactPage";
 import CookiesPage from "./CookiesPage";
 import ConverterPage from "./ConverterPage";
+import NoiseReducerPage from "./NoiseReducerPage";
 import PrivacyPage from "./PrivacyPage";
 import TermsPage from "./TermsPage";
 import VocalRemoverPage from "./VocalRemoverPage";
@@ -33,6 +34,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
   "/mp3-converter/": ConverterPage,
+  "/noise-remover/": NoiseReducerPage,
   "/privacy/": PrivacyPage,
   "/terms/": TermsPage,
   "/vocal-remover/": VocalRemoverPage,

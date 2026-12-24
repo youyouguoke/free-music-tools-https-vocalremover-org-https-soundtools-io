@@ -47,13 +47,20 @@ async function fetchBytes(url: string): Promise<Uint8Array> {
   return new Uint8Array(await res.arrayBuffer());
 }
 
-async function scriptBlobUrl(url: string, pin: string): Promise<string> {
+async function scriptBlobUrl(url: string, pin: string, preamble = ""): Promise<string> {
   const bytes = await fetchBytes(url);
   if ((await sha256Hex(bytes.buffer as ArrayBuffer)) !== pin) {
     throw new Error("sha256 mismatch");
   }
-  return URL.createObjectURL(new Blob([bytes as Uint8Array<ArrayBuffer>], { type: "application/javascript" }));
+  return URL.createObjectURL(new Blob([preamble + bytes as Uint8Array<ArrayBuffer>], { type: "application/javascript" }));
 }
+
+// The UMD class builds its worker with { type: "module" } when classWorkerURL is
+// given, but the UMD worker chunk calls importScripts(coreURL), which does not
+// exist in a module worker — load would always fail. A tiny shim restores it:
+// synchronous XHR plus a global eval of the UMD core script.
+const WORKER_PREAMBLE =
+  "self.importScripts=(u)=>{const x=new XMLHttpRequest();x.open('GET',u,false);x.overrideMimeType('text/javascript');x.send();(0,eval)(x.responseText);};\n";
 
 async function wasmBlobUrl(base: string, cdnBase: string): Promise<string> {
   const loadParts = async (b: string) => {
@@ -105,7 +112,8 @@ export function loadFfmpeg(): Promise<FFmpeg> {
       const classWorkerURL = await scriptBlobUrl(
         `${LOCAL}814.ffmpeg.js`,
         PINS.worker,
-      ).catch(() => scriptBlobUrl(`${CDN_WORKER}814.ffmpeg.js`, PINS.worker));
+        WORKER_PREAMBLE,
+      ).catch(() => scriptBlobUrl(`${CDN_WORKER}814.ffmpeg.js`, PINS.worker, WORKER_PREAMBLE));
       const wasmURL = await wasmBlobUrl(LOCAL, CDN_CORE);
       const classUrl = await scriptBlobUrl(
         `${LOCAL}ffmpeg.js`,

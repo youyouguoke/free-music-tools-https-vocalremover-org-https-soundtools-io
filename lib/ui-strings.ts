@@ -256,6 +256,7 @@ const primary = {
   converterConverting: "Converting…",
   converterFormat: "Convert to",
   converterBitrate: "Bitrate",
+  converterSampleRate: "Sample rate",
   converterRun: "Convert the file",
   converterNotReadyFile: "Open an audio file first",
   converterResultLabel: "Converted file",

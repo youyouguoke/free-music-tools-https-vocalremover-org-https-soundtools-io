@@ -45,7 +45,7 @@ export function SiteHeader({
           {config.brandName ?? "Music Tools"}
         </a>
         <nav className="site-nav" aria-label="Main">
-          {config.nav.filter((item) => item.href !== pathname).map((item) => (
+          {config.nav.filter((item) => item.href !== pathname && item.href !== "/").map((item) => (
             <a key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined}>
               {item.label}
             </a>

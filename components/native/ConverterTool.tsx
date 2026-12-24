@@ -3,7 +3,7 @@
 // MP3 / audio converter — transcode one file to MP3, WAV, M4A, FLAC or OGG at
 // a chosen bitrate, through the same pinned ffmpeg engine the other tools use.
 // Harness contract: data-capability="mp3-converter", file input
-// data-tool-input="xfile", format select xfmt, bitrate select xbitrate,
+// data-tool-input="vfile", format select vfmt, bitrate select vbr,
 // primary button in .capability-actions, result into [data-tool-output].
 
 import { useMemo, useRef, useState } from "react";
@@ -62,6 +62,7 @@ export default function ConverterTool({
   const [duration, setDuration] = useState<number | null>(null);
   const [fmt, setFmt] = useState<Fmt>("mp3");
   const [bitrate, setBitrate] = useState("192");
+  const [sampleRate, setSampleRate] = useState("Original");
   const [state, setState] = useState<ToolState>("idle");
   const [progress, setProgress] = useState(0);
   const [stage, setStage] = useState("");
@@ -120,6 +121,7 @@ export default function ConverterTool({
       await ffmpeg.writeFile(inName, new Uint8Array(await file.arrayBuffer()));
       const args = ["-i", inName, ...ENCODER[fmt]];
       if (LOSSY.includes(fmt)) args.push("-b:a", `${bitrate}k`);
+      if (sampleRate !== "Original") args.push("-ar", sampleRate);
       const outName = `out.${fmt}`;
       args.push("-y", outName);
       setStage(t.converterConverting);
@@ -141,7 +143,7 @@ export default function ConverterTool({
       await ffmpeg.deleteFile(outName).catch(() => {});
     } catch (err) {
       const message = String(err);
-      if (!/engine-unavailable|script failed|sha256/.test(message)) {
+      if (/engine-unavailable|script failed|sha256/.test(message)) {
         try {
           setStage(t.pcmFallback);
           const fb = await pcmFallback(file, { kind: "convert" });
@@ -176,7 +178,7 @@ export default function ConverterTool({
             <input
               type="file"
               accept="audio/*,.mp3,.wav,.flac,.ogg,.m4a,.aac,.wma,.aiff"
-              data-tool-input="xfile"
+              data-tool-input="vfile"
               onClick={(e) => {
                 e.currentTarget.value = "";
               }}
@@ -194,10 +196,10 @@ export default function ConverterTool({
 
         <div className="tool-fields">
           <div className="tool-field">
-            <label htmlFor="xfmt">{t.converterFormat}</label>
+            <label htmlFor="vfmt">{t.converterFormat}</label>
             <select
-              id="xfmt"
-              data-tool-input="xfmt"
+              id="vfmt"
+              data-tool-input="vfmt"
               value={fmt}
               onChange={(ev) => setFmt(ev.target.value as Fmt)}
             >
@@ -209,10 +211,10 @@ export default function ConverterTool({
             </select>
           </div>
           <div className="tool-field">
-            <label htmlFor="xbitrate">{t.converterBitrate}</label>
+            <label htmlFor="vbr">{t.converterBitrate}</label>
             <select
-              id="xbitrate"
-              data-tool-input="xbitrate"
+              id="vbr"
+              data-tool-input="vbr"
               value={bitrate}
               onChange={(ev) => setBitrate(ev.target.value)}
               disabled={!LOSSY.includes(fmt)}
@@ -221,6 +223,19 @@ export default function ConverterTool({
               <option value="192">192 kbps</option>
               <option value="256">256 kbps</option>
               <option value="320">320 kbps</option>
+            </select>
+          </div>
+          <div className="tool-field">
+            <label htmlFor="vsr">{t.converterSampleRate}</label>
+            <select
+              id="vsr"
+              data-tool-input="vsr"
+              value={sampleRate}
+              onChange={(ev) => setSampleRate(ev.target.value)}
+            >
+              <option value="Original">Original</option>
+              <option value="44100">44100 Hz</option>
+              <option value="48000">48000 Hz</option>
             </select>
           </div>
         </div>

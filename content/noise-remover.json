@@ -1,0 +1,126 @@
+{
+  "title": "Noise Remover Online Free – Remove Background Noise from Audio",
+  "description": "Remove steady hiss, hum and wind from recordings free in your browser. Music Tools' noise remover cleans audio on your device and exports the cleaned file.",
+  "h1": "Noise Remover Online Free – Remove Background Noise from Audio",
+  "heroText": "Clean steady background noise out of a recording without installing anything. This noise remover reduces hiss, electrical hum and wind with adjustable strength, processes the file in your browser, and hands you the cleaned audio to download. No account, no upload.",
+  "ctas": [
+    {
+      "label": "Remove the noise now",
+      "href": "/noise-remover/",
+      "primary": true
+    },
+    {
+      "label": "Convert the cleaned file",
+      "href": "/mp3-converter/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How the noise removal works",
+      "body": "The tool applies browser-based noise filters to the file you open, with a strength setting you control. Because everything runs locally, a long recording costs you nothing to clean.",
+      "items": [
+        {
+          "title": "What it removes",
+          "body": "Steady, constant noise: tape or preamp hiss, mains hum, air-conditioning rumble, wind rumble from an outdoor take."
+        },
+        {
+          "title": "What it leaves alone",
+          "body": "Sudden sounds and changing noise are not its job. A passing siren or clattering dishes need cutting rather than filtering — the [audio cutter](/audio-cutter/) can trim those moments out."
+        },
+        {
+          "title": "Adjustable strength",
+          "body": "You choose how hard the filters push. Low strength keeps more of the recording's character; high strength trades some tone for a cleaner floor."
+        }
+      ]
+    },
+    {
+      "id": "best-for",
+      "title": "Recordings this fits",
+      "body": "Cleaning is the boring half of a good recording. It fits the jobs where steady noise is the whole problem:",
+      "items": [
+        {
+          "title": "Voice recordings",
+          "body": "Podcast and interview tracks picked up on phones or cheap recorders usually carry one constant room noise. Clean it here, then use the [audio joiner](/audio-joiner/) to merge segments into one file for podcast merging."
+        },
+        {
+          "title": "Field audio",
+          "body": "Outdoor takes with wind or generator hum respond well to the strength setting. Clean first, cut second: it is easier to hear exactly where to trim on a quiet track."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is my recording uploaded anywhere?",
+      "answer": "No. The file is read and filtered by your browser on your own device and never leaves it, so recordings with private conversations or unpublished material stay yours."
+    },
+    {
+      "question": "Why does strong removal change the sound?",
+      "answer": "Aggressive noise filters also attenuate part of the program audio, especially high frequencies. Start low, raise the strength until the noise floor is acceptable, and stop there rather than chasing silence."
+    },
+    {
+      "question": "Can it remove background music or voices?",
+      "answer": "No. It targets steady noise like hiss, hum and wind. Overlapping music or other voices are not constant and need a different tool, such as a vocal-style reduction for centered content."
+    },
+    {
+      "question": "Does it work on video files?",
+      "answer": "It cleans audio files. If your noise problem lives in a video, extract the audio first with the [MP3 converter](/mp3-converter/), clean it here, and put the result back in your editor."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Noise Remover",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any (browser-based)",
+        "url": "https://freemusictools.net/noise-remover/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is my recording uploaded anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The file is read and filtered by your browser on your own device and never leaves it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does strong removal change the sound?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Aggressive noise filters also attenuate part of the program audio. Start low and raise the strength only until the noise floor is acceptable."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can it remove background music or voices?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It targets steady noise like hiss, hum and wind. Overlapping music or voices need a different tool."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work on video files?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It cleans audio files. Extract the audio first with the MP3 converter, clean it here, and put the result back in your editor."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

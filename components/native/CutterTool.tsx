@@ -88,8 +88,15 @@ export default function CutterTool({
       return;
     }
     setFile(f);
-    setStart("0");
-    setEnd("");
+    // Keep start/end the visitor (or a restored preset) already set;
+    // only fill the end with the full duration when nothing is set.
+    const hadStart = start.trim() !== "";
+    const hadEnd = end.trim() !== "";
+    if (!hadStart) setStart("0");
+    if (hadEnd) {
+      setState("ready");
+      return;
+    }
     setState("idle");
     void decodeAudioFile(f)
       .then((buf) => {

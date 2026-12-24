@@ -1,40 +1,45 @@
 {
-  "title": "Privacy Policy – Music Tools",
-  "description": "How Music Tools handles your data: files are processed in your browser and never uploaded; what the site itself collects and why.",
+  "title": "Privacy Policy — Music Tools",
+  "description": "Privacy Policy for Music Tools: data practices, commitments, and how to reach the operator.",
   "h1": "Privacy Policy",
-  "heroText": "Music Tools processes your files on your own device. This page states what the site collects, what it never receives, and how to reach the owner.",
+  "heroText": "This page states the privacy policy for Music Tools. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
+      "id": "data-categories",
+      "title": "Data Categories",
+      "body": "This site processes the following categories of data: What a visitor gives the tool (files, text, settings) (source: the visitor; purpose: to do the job the visitor asked for; retention: only for the request; not kept after it unless the visitor saves it; processor: the visitor's own browser; legal basis: contract). No personal data beyond what is listed here is collected. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+    },
+    {
+      "id": "processors",
+      "title": "Processors",
+      "body": "Who processes this data: the visitor's own browser handles What a visitor gives the tool (files, text, settings). No other party receives it."
+    },
+    {
+      "id": "retention",
+      "title": "Retention",
+      "body": "How long each kind of data is kept: What a visitor gives the tool (files, text, settings): only for the request; not kept after it unless the visitor saves it. When that period ends, the data is deleted."
+    },
+    {
+      "id": "rights-contact",
+      "title": "Rights/Contact",
+      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+    },
+    {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name. Every tool on this site — the joiner, cutter, converter, vocal reducer and inverter — opens and processes your files in your browser. Your audio is never uploaded to a server, never stored by us, and never seen by anyone but you. When you close the page, nothing remains."
-    },
-    {
-      "id": "collected",
-      "title": "What the site collects",
-      "body": "The site collects anonymous usage statistics (pages viewed and tools used, without file contents or personal identifiers) and, if you write through the [contact form](/contact/), the message and any contact details you choose to include in it. Those messages are kept only to answer you and are deleted on request."
-    },
-    {
-      "id": "third-parties",
-      "title": "Third parties and your choices",
-      "body": "Cookies and advertising, if any, are described in the [cookie policy](/cookies/). You can browse and use every tool with cookies blocked; only the statistics and the contact form depend on them."
-    },
-    {
-      "id": "contact",
-      "title": "Contact",
-      "body": "Questions about this policy go through the contact form on the contact page. The site is an independent site run by its owner."
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "name": "Privacy Policy – Music Tools",
-    "url": "https://freemusictools.net/privacy/",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Music Tools",
-      "url": "https://freemusictools.net/"
-    }
+    "@type": "WebPage",
+    "name": "Privacy Policy",
+    "dateModified": "2026-12-24"
   }
 }

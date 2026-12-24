@@ -1,44 +1,43 @@
 {
   "title": "Contact Music Tools",
-  "description": "Write to Music Tools: report a wrong result, ask for a missing tool, or request deletion of any data you left on the site.",
+  "description": "Write to the Music Tools owner through the message form: report a wrong result, request a feature, or ask about privacy. Tell us what you opened and what you expected.",
   "h1": "Contact Music Tools",
-  "heroText": "The site is run by its owner, and the form below is the fastest way to reach them. Write in English or Chinese; an answer usually comes within a few days.",
-  "ctas": [
-    {
-      "label": "Back to the tools",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "heroText": "Music Tools is an independent site run by its owner, and messages come straight to that owner. Use the form on this page and include what you were doing when the problem appeared, so it can be acted on quickly.",
+  "ctas": [],
   "sections": [
     {
       "id": "what-to-write",
       "title": "What to write about",
-      "body": "Three kinds of message are useful here.",
+      "body": "Every kind of message has its own note below. Whichever applies, write it in the form on this page.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Tell us the tool you used, the file you opened (format and rough length), the settings you chose, and the result you expected. That is what we need to reproduce the problem."
+          "body": "Tell us which tool you used, what file you opened (format and roughly how long), and the result you expected. That is the minimum needed to reproduce and fix it."
         },
         {
-          "title": "A missing tool or feature",
-          "body": "Say the job you wanted to finish and what stopped you. Requests decide what gets built next."
+          "title": "A missing feature",
+          "body": "Say what job you were trying to finish and what the tool would need to do. Requests decide what gets built next, so be specific about your task."
         },
         {
-          "title": "Privacy and deletion",
-          "body": "Files are processed on your own device and never uploaded, so there is normally nothing of yours stored here. If you believe otherwise, describe what to find and we will delete it and reply."
+          "title": "A privacy or deletion request",
+          "body": "Files processed here never leave your browser, so there is nothing stored to delete from our side. Write anyway if you have a question about how the tools handle your data — the [privacy policy](/privacy/) has the details."
         }
       ]
     },
     {
+      "id": "what-to-include",
+      "title": "How to get a fast answer",
+      "body": "A message that names the tool, the input and the expected output can usually be answered in one reply. Include your browser and device when the problem might be device-specific, since every tool runs locally and browsers differ."
+    },
+    {
       "id": "limits",
-      "title": "What we cannot help with",
-      "body": "We cannot remove copyright protection from music, help download songs from streaming services, or give legal advice about rights to a recording. Messages about those topics get no reply beyond this line."
+      "title": "What this site cannot help with",
+      "body": "Music Tools cannot recover a file you already lost: it processes and exports, it never stores your audio. It also cannot provide copyrighted material, advise on licensing a song you do not own, or remove protection from files you do not have the rights to use."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "ContactPage",
+    "@type": "WebPage",
     "name": "Contact Music Tools",
     "url": "https://freemusictools.net/contact/"
   }

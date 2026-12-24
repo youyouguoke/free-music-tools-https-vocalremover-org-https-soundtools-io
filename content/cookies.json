@@ -1,52 +1,38 @@
 {
-  "title": "Cookie Policy – Music Tools",
-  "description": "How Music Tools uses cookies and similar storage on your browser, what each type does, and how to control or delete them.",
+  "title": "Cookie Policy | Music Tools",
+  "description": "How Music Tools uses cookies and browser storage: what is kept on your device, what is never stored, and how to control it.",
   "h1": "Cookie Policy",
   "heroText": "",
   "ctas": [],
   "sections": [
     {
-      "id": "what-we-store",
-      "title": "What Music Tools stores in your browser",
-      "body": "Music Tools is an independent site run by its owner, offering free browser audio tools such as the audio cutter and vocal remover. Most of what the site does happens on your device, so it needs very little stored data. This page explains the only things we place in your browser and how to remove them.",
-      "items": [
-        {
-          "title": "Preference storage",
-          "body": "If you adjust a tool setting such as fade in on the audio cutter, we may remember that choice in your browser's local storage so the tool opens the way you left it. This stays on your device."
-        },
-        {
-          "title": "Essential cookies",
-          "body": "The site may set a small cookie needed for the pages to work, such as remembering that you closed a notice. These cookies carry no personal profile and are never used to follow you across other sites."
-        },
-        {
-          "title": "No advertising cookies",
-          "body": "Music Tools does not run advertising trackers. No third-party ad or analytics cookie is set to build a profile of you."
-        }
-      ]
+      "id": "how-the-site-handles-data",
+      "title": "What the site keeps and what it never touches",
+      "body": "The audio tools on Music Tools work entirely inside your browser. When you open a file to cut, join, convert or clean it, the file stays on your device while the tool processes it, and nothing is uploaded to us. That design means there is no upload record, no file copy on a server and no account holding your history."
     },
     {
-      "id": "audio-file-upload-privacy",
-      "title": "Your files stay on your device",
-      "body": "The tools here — the joiner, cutter, converter and vocal remover — process the audio file you open directly in your browser. Your audio file upload privacy does not depend on a server setting, because the file never leaves your computer. For the full explanation, read our [Privacy Policy](/privacy/)."
+      "id": "cookies-we-use",
+      "title": "Cookies we use",
+      "body": "We keep this site as light as it can be. Any cookie or browser storage entry on this page exists to remember a preference you set, such as the last settings you chose in a tool, or to keep the site working correctly. We do not run advertising cookies and we do not sell data about your visits."
     },
     {
       "id": "controlling-cookies",
-      "title": "How to control cookies",
-      "body": "You control cookies in your own browser settings. Clearing site data for freemusictools.net removes everything the site has stored, including remembered tool preferences, and the tools keep working; they simply open at their defaults again. Most browsers also let you block cookies from specific sites entirely."
+      "title": "Controlling cookies",
+      "body": "Every browser lets you block or delete cookies in its settings, and clearing site data removes anything this site stored on your device. Because the tools process your audio locally, blocking storage does not stop them from working."
     },
     {
-      "id": "changes",
+      "id": "policy-changes",
       "title": "Changes to this policy",
-      "body": "If the way this site uses browser storage changes, we will update this page and the date below. Questions about cookies or anything else on the site can be sent through the message form on our [Contact](/contact/) page."
+      "body": "If our use of cookies changes, we will update this page to say so. Questions can go through the form on our [contact page](/contact/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookie Policy – Music Tools",
+    "name": "Cookie Policy",
     "url": "https://freemusictools.net/cookies/",
-    "publisher": {
-      "@type": "Organization",
+    "isPartOf": {
+      "@type": "WebSite",
       "name": "Music Tools",
       "url": "https://freemusictools.net/"
     }

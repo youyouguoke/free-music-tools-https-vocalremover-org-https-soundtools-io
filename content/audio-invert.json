@@ -1,76 +1,76 @@
 {
   "title": "Audio Inverter Online – Invert Audio Phase Free | Music Tools",
-  "description": "Invert the phase of an audio file free in your browser. Flip a channel's polarity to fix recordings or cancel a stereo mix's center — no upload.",
-  "h1": "Audio Inverter: Invert Audio Phase in Your Browser",
-  "heroText": "This audio inverter flips the polarity of an audio file — one channel or the whole file — free, with no upload. Engineers call it inverting the phase; the effect is that the waveform is flipped upside down, which changes how the file sums against other tracks.",
+  "description": "Invert the polarity of one audio channel free in your browser. Music Tools' audio inverter flips phase locally and exports the flipped file.",
+  "h1": "Audio Inverter Online – Invert Audio Phase Free",
+  "heroText": "Flip the polarity of one channel of an audio file, in your browser, free. Phase inversion is the building block behind center-channel cancellation, and this tool does it on your device — no upload, no account.",
   "ctas": [
     {
-      "label": "Invert my audio",
+      "label": "Invert a channel now",
       "href": "/audio-invert/",
       "primary": true
     },
     {
-      "label": "Lower vocals in a song",
+      "label": "Try the vocal remover",
       "href": "/vocal-remover/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "what-it-does",
-      "title": "What inverting does and does not change",
-      "body": "Inverted on its own, a file sounds identical: the frequencies, timing and loudness all stay the same. The difference appears when it plays together with the original — the two cancel where they overlap. That is exactly what makes polarity flip useful for real work.",
+      "id": "what-inversion-does",
+      "title": "What phase inversion does",
+      "body": "Inverting a channel mirrors its waveform around zero. Played alone it sounds identical; played together with the original, everything the two have in common cancels out.",
       "items": [
         {
-          "title": "Fix a polarity problem",
-          "body": "Multitrack recordings sometimes arrive with one microphone or one track wired backwards. Flip that track's phase and the thin, hollow sum turns full again."
+          "title": "The karaoke trick",
+          "body": "Lead vocals usually sit in the center of a stereo mix, identical in both channels. Invert one channel and combine to mono, and the centered vocal drops while instruments panned left and right survive."
         },
         {
-          "title": "Cancel a center channel",
-          "body": "Inverting the left channel of a stereo song and summing it with the right cancels what is panned to the middle — the basis of the vocal reduction our [vocal reducer](/vocal-remover/) does automatically."
+          "title": "Fixing phase problems",
+          "body": "Recordings made with two microphones can end up out of phase, sounding thin and hollow. Inverting one channel restores the low end."
         },
         {
-          "title": "Check a mix",
-          "body": "Solo the sum of two tracks after inverting one: whatever remains audible is what differs between them. A quick way to hear reverb tails and timing offsets."
+          "title": "The full tool behind it",
+          "body": "If you want this cancellation done in one step, the site's [vocal remover](/vocal-remover/) applies the same polarity-inversion technique automatically and exports the reduced-vocal result."
         }
       ]
     },
     {
       "id": "how-to",
-      "title": "How to invert a file",
-      "body": "One file, one setting, one download.",
+      "title": "How to invert a channel",
+      "body": "One file, one decision, one download.",
       "steps": [
         {
-          "title": "Open your file",
-          "body": "Load an audio file from your device. Common formats including mp3, wav, flac and ogg work, and the audio track of a video file is converted for you."
+          "title": "Open your audio file",
+          "body": "Choose a stereo file from your device. The processing happens in your browser, so the file stays local."
         },
         {
-          "title": "Choose what to flip",
-          "body": "Invert the whole file, or just one channel of a stereo file. Preview the result before you commit."
+          "title": "Pick the channel and invert",
+          "body": "Choose which channel to flip and run the inversion. For karaoke-style cancellation, either channel works the same."
         },
         {
-          "title": "Save the result",
-          "body": "Export the inverted audio as a downloadable file. Need another format or a sample-rate change first? The free [mp3 converter](/mp3-converter/) handles that."
+          "title": "Export the result",
+          "body": "Download the flipped file to use in your own editor, or use the [audio cutter](/audio-cutter/) to trim it to length first."
         }
       ]
     }
   ],
   "faq": [
     {
-      "question": "Does inverting change how a file sounds on its own?",
-      "answer": "No. A polarity flip alone is inaudible: every sample's sign is reversed, but pitch, timing and level are unchanged. You only hear a difference when the inverted file plays alongside the original or another related track."
+      "question": "Does inverting a channel change how it sounds on its own?",
+      "answer": "No. A polarity-flipped channel is acoustically identical played solo. The difference only appears when you combine it with a non-inverted copy of the same signal."
     },
     {
-      "question": "Is my file uploaded anywhere?",
-      "answer": "No. Like every tool on Music Tools, the inverter processes the file on your own device, in your browser. Nothing is uploaded, stored or sent to a server."
+      "question": "How is this different from the vocal remover?",
+      "answer": "The inverter gives you the raw flipped file to combine or edit yourself. The vocal remover runs the center-channel cancellation for you and exports the reduced-vocal result directly."
     },
     {
-      "question": "Does it work on mono files?",
-      "answer": "Yes — you can invert a mono file's whole polarity. What you cannot do on a mono file is cancel a center channel, because that needs a stereo mix with a left and a right channel."
+      "question": "Why is my file quieter after inverting and combining to mono?",
+      "answer": "That is cancellation doing its work. Content identical in both channels sums to silence. It is the intended effect, not a bug — check by playing the channels separately."
     },
     {
-      "question": "What can I do after inverting?",
-      "answer": "Common next steps: add the inverted file back into a multitrack project, or pair the two channels of a stereo song to cancel the middle — the voice. If you edit spoken material, our [mp3 joiner](/audio-joiner/) merges episodes or takes into one file, a job people know as podcast merging."
+      "question": "Can I invert video audio?",
+      "answer": "Invert the audio file itself. Extract the track first with the [MP3 converter](/mp3-converter/), invert it here, then sync it back over your video in the editor."
     }
   ],
   "schema": {
@@ -78,11 +78,10 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "name": "Music Tools Audio Inverter",
+        "name": "Audio Inverter",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Any (browser-based)",
         "url": "https://freemusictools.net/audio-invert/",
-        "description": "Inverts the polarity of an audio file or a single stereo channel in the browser.",
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -94,18 +93,34 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Does inverting change how a file sounds on its own?",
+            "name": "Does inverting a channel change how it sounds alone?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. A polarity flip alone is inaudible; pitch, timing and level are unchanged."
+              "text": "No. A polarity-flipped channel is acoustically identical played solo. The difference appears only when combined with a non-inverted copy."
             }
           },
           {
             "@type": "Question",
-            "name": "Is my file uploaded anywhere?",
+            "name": "How is this different from the vocal remover?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The inverter processes the file on your own device, in your browser."
+              "text": "The inverter gives you the raw flipped file. The vocal remover runs the center-channel cancellation for you and exports the reduced-vocal result."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is my file quieter after inverting and combining?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "That is cancellation doing its work. Content identical in both channels sums to silence. It is the intended effect, not a bug."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I invert video audio?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Invert the audio file itself. Extract the track first with the MP3 converter, invert it, then sync it back over your video."
             }
           }
         ]

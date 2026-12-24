@@ -1,17 +1,17 @@
 {
   "title": "Audio Cutter Online Free – Trim Audio in Your Browser | Music Tools",
-  "description": "Free audio cutter that trims any song or video in your browser. Set start and end, add fades, and export as mp3, wav or m4r. No upload, no sign-up.",
+  "description": "Cut a clip from any audio or video file free in your browser. Set start and end, add fades, and download as mp3, wav or m4r. Nothing is uploaded.",
   "h1": "Audio Cutter: Trim Audio Online Free",
-  "heroText": "Cut the exact part you want out of any song, recording or video file, right in your browser. Music Tools' audio cutter keeps the whole file on your device: pick the range, add a fade in and fade out if you like, and export as mp3, wav, m4r or the original format. Free, no account needed.",
+  "heroText": "This audio cutter trims a clip out of any audio or video file you open, right in your browser. Pick the start and end, add a fade if you want one, and download the cut as mp3, wav, m4r or in the file's own format. It is free, there is no sign-up, and your file never leaves your device.",
   "ctas": [
     {
-      "label": "Trim my audio",
+      "label": "Trim a clip now",
       "href": "/audio-cutter/",
       "primary": true
     },
     {
-      "label": "Convert the cut to another format",
-      "href": "/mp3-converter/",
+      "label": "Merge audio files instead",
+      "href": "/audio-joiner/",
       "primary": false
     }
   ],
@@ -19,118 +19,123 @@
     {
       "id": "how-to",
       "title": "How to cut audio in four steps",
-      "body": "The whole job takes under a minute for a typical three-minute song. Your file never leaves the device, so there is no upload wait to sit through.",
+      "body": "The cut takes under a minute for most files. Here is the whole job, from opening the file to saving the finished clip.",
       "steps": [
         {
           "title": "Open your file",
-          "body": "Choose any audio or video file from your device. The tool reads it locally and draws its waveform so you can see where each part sits."
+          "body": "Choose an audio or video file from your device. MP3, WAV, M4A, FLAC, OGG and common video formats all work, and a video's sound track can be cut just like an audio file."
         },
         {
           "title": "Set the start and end",
-          "body": "Drag the range handles on the waveform, or type exact times if you know them. The selection plays back instantly so you can check the cut before exporting."
+          "body": "Move the selection over the waveform, or type exact start and end times if you know them. Only the selected time range is exported."
         },
         {
           "title": "Add fades (optional)",
-          "body": "Turn on fade in or fade out to soften hard edges, a common fix for clips that start or end mid-note."
+          "body": "Turn on fade in or fade out to soften the edges of the clip. A fade removes the click you otherwise hear at the start or end of a cut."
         },
         {
-          "title": "Export the cut",
-          "body": "Pick mp3, wav, m4r or keep the source format, then save the file. Nothing is uploaded, so the result arrives as fast as your device can process it."
+          "title": "Export and download",
+          "body": "Pick mp3, wav, m4r or the source format and export. The cut is processed on your device and saved straight to your download folder."
         }
       ]
     },
     {
       "id": "formats",
       "title": "Export formats",
-      "body": "Every export below is produced from the range you selected, at the quality of the source file.",
+      "body": "Each format fits a different job, and this is where you choose. If you need the cut in a format not listed here, the site's [audio converter](/mp3-converter/) changes files between mp3, wav, m4a, flac and ogg.",
       "table": {
-        "caption": "What each export format is for",
+        "caption": "What a cut can be saved as",
         "columns": [
           "Format",
-          "Best for"
+          "Best for",
+          "Note"
         ],
         "rows": [
           {
             "cells": [
-              "mp3",
-              "Sharing and messaging apps; the smallest files most players accept"
+              "MP3",
+              "Sharing, podcasts, web use",
+              "Small files that play everywhere."
             ],
             "status": "working"
           },
           {
             "cells": [
-              "wav",
-              "Lossless wav output for editing in a DAW or burning an archive copy"
+              "WAV",
+              "Editing and archiving",
+              "A wav output keeps the audio uncompressed, so it is the format to hand to an editor."
             ],
             "status": "working"
           },
           {
             "cells": [
-              "m4r",
-              "iPhone ringtones: Apple requires this exact format under 40 seconds"
+              "M4R",
+              "iPhone ringtones",
+              "The ringtone format iPhones use."
             ],
             "status": "working"
           },
           {
             "cells": [
               "Source format",
-              "Keeping the original codec and quality of the file you opened"
+              "Keeping the original quality",
+              "The cut is saved in the same format as the file you opened."
             ],
             "status": "working"
           }
-        ],
-        "lastCheckedAt": "2026-12-24"
+        ]
       }
     },
     {
-      "id": "why-browser",
-      "title": "Why cut audio in the browser",
-      "body": "Desktop editors are heavy for a one-cut job, and online cutters that upload your file ask you to wait twice: once to send, once to download. This one does the work on your own machine, so private recordings, voice memos and unreleased tracks stay yours.",
+      "id": "uses",
+      "title": "What people cut",
+      "body": "A time-range cut is the first step of more jobs than trimming. Three common ones, each one click from this page:",
       "items": [
         {
-          "title": "No upload",
-          "body": "Processing runs locally, which also means it works offline once the page has loaded."
+          "title": "Podcast clips",
+          "body": "Cut one quote out of a long episode to share it. If the clip carries hiss or wind, the [noise remover](/noise-remover/) cleans it before you publish."
         },
         {
-          "title": "Video files welcome",
-          "body": "Open an mp4 or mov and cut its audio without extracting anything first."
+          "title": "Practice loops",
+          "body": "Cut a verse or a solo out of a song and loop it while you learn it on your own instrument."
         },
         {
-          "title": "No limits on the page",
-          "body": "No watermark, no per-day cut count, no sign-up between you and the export."
+          "title": "Karaoke backing tracks",
+          "body": "Want to sing over a song? The [karaoke maker](/vocal-remover/) lowers the vocals of a stereo track, and a verse you cut here becomes the part you rehearse."
         }
       ]
     },
     {
+      "id": "cut-now",
+      "title": "Trim your audio",
+      "body": "Scroll back up, open a file, and your cut is a few seconds away."
+    },
+    {
       "id": "faq",
-      "title": "Frequently asked questions",
-      "body": "Short answers to what visitors ask about cutting audio here. Each question is answered once, on this page only."
+      "title": "Questions about cutting audio",
+      "body": "The questions below are the ones people ask before or after making a cut. If yours is not here, the contact page takes a message."
     }
   ],
   "faq": [
     {
-      "question": "Can I cut audio from a video file?",
-      "answer": "Yes. Open the mp4, mov or webm file the same way as an audio file; the cutter reads its sound track and exports the selected range as audio. The video itself is not kept or re-exported, so the result is a clean audio clip ready to use."
+      "question": "Does the cutter upload my file anywhere?",
+      "answer": "No. The cutting runs entirely in your browser, on your own device, so the file is never sent to a server. Once the page has loaded, an internet connection is not even needed."
     },
     {
-      "question": "How do I make an iPhone ringtone here?",
-      "answer": "Select 30 seconds or less of the song, then export as m4r and save. Apple uses the m4r format for ringtones, so this file can be dropped straight into your phone's ringtone list without renaming or converting it again."
+      "question": "Can I cut a section out of a video?",
+      "answer": "Yes. Open the video file the same way you would an audio file: the cutter works on its sound track, and you get the chosen time range as an audio file."
     },
     {
-      "question": "Does the fade in and fade out change quality?",
-      "answer": "No. A fade only lowers the volume at the start or end of the cut, so it removes clicks and abrupt endings without touching the rest of the audio. The export keeps the sample rate and quality of the source file."
+      "question": "How long can the file be?",
+      "answer": "There is no fixed length limit, but the whole file is handled in your browser's memory. Very long recordings on a device with little free memory can be slow or fail, so a shorter file always works best."
     },
     {
-      "question": "Is my file uploaded to a server?",
-      "answer": "No. The cutting runs entirely in your browser, which is why there is no upload progress bar. Your file stays on your device, and the exported clip is written straight to your downloads folder."
+      "question": "I cut a file and the export sounds wrong.",
+      "answer": "Check that the start and end times are where you meant them, and try exporting in the source format. If it still sounds wrong, [tell us](/contact/) what you opened, what you expected and what you got."
     },
     {
-      "question": "What if I want to join two cuts together instead?",
-      "answer": "Export each cut separately, then use the [audio joiner](/audio-joiner/) to merge audio files in any order. That tool works the same way in the browser, and you can also [convert](/mp3-converter/) the result if you need a different format."
-    },
-    {
-      "question": "Can I lower the vocals in the part I cut?",
-      "answer": "Yes. Export the clip, then open it in the [vocal reducer](/vocal-remover/), which works as a simple karaoke maker on stereo songs by lowering the center-channel vocals. All tools on this [free audio tools](/) site run in the browser too."
+      "question": "Can I join several cuts into one file?",
+      "answer": "Yes. Cut each part you need, then use the [audio joiner](/audio-joiner/) to merge audio files into one track, in the order you choose."
     }
   ],
   "schema": {
@@ -138,10 +143,10 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "name": "Audio Cutter – Music Tools",
-        "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Any (browser-based)",
+        "name": "Music Tools Audio Cutter",
         "url": "https://freemusictools.net/audio-cutter/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any modern web browser",
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -153,34 +158,42 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Can I cut audio from a video file?",
+            "name": "Does the cutter upload my file anywhere?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Open the mp4, mov or webm file the same way as an audio file; the cutter reads its sound track and exports the selected range as audio."
+              "text": "No. The cutting runs entirely in your browser, on your own device, so the file is never sent to a server. Once the page has loaded, an internet connection is not even needed."
             }
           },
           {
             "@type": "Question",
-            "name": "How do I make an iPhone ringtone here?",
+            "name": "Can I cut a section out of a video?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Select 30 seconds or less of the song, then export as m4r and save; Apple uses the m4r format for ringtones."
+              "text": "Yes. Open the video file the same way you would an audio file: the cutter works on its sound track, and you get the chosen time range as an audio file."
             }
           },
           {
             "@type": "Question",
-            "name": "Does the fade in and fade out change quality?",
+            "name": "How long can the file be?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. A fade only lowers the volume at the start or end of the cut. The export keeps the sample rate and quality of the source file."
+              "text": "There is no fixed length limit, but the whole file is handled in your browser's memory. Very long recordings on a device with little free memory can be slow or fail, so a shorter file always works best."
             }
           },
           {
             "@type": "Question",
-            "name": "Is my file uploaded to a server?",
+            "name": "I cut a file and the export sounds wrong.",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The cutting runs entirely in your browser. Your file stays on your device."
+              "text": "Check that the start and end times are where you meant them, and try exporting in the source format. If it still sounds wrong, tell us what you opened, what you expected and what you got."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I join several cuts into one file?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Cut each part you need, then use the audio joiner to merge audio files into one track, in the order you choose."
             }
           }
         ]
