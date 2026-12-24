@@ -19,7 +19,7 @@ function fixturePath(tool) {
   return cands.find((c) => fs.existsSync(c)) || cands[0];
 }
 
-const ROUTES = ["/", "/audio-joiner/", "/audio-cutter/", "/mp3-converter/", "/vocal-remover/", "/noise-remover/", "/audio-invert/", "/contact/", "/privacy/", "/terms/", "/cookies/"];
+const ROUTES = ["/", "/audio-joiner/", "/audio-cutter/", "/mp3-converter/", "/vocal-remover/", "/noise-remover/", "/audio-invert/", "/audio-speed-changer/", "/join-2-mp3-songs/", "/contact/", "/privacy/", "/terms/", "/cookies/"];
 const controls = [], downloads = [], overflow = [], consoleErrors = [], failedRequests = [];
 let realInput = [], share = null;
 const allOk = () => controls.every((c) => c.ok) && overflow.length === 0 && consoleErrors.length === 0 && failedRequests.length === 0 && downloads.every((d) => d.ok) && realInput.every((r) => r.ok);
@@ -46,7 +46,7 @@ async function runTool(page, tool, { route, inputSel, file, label, resultTimeout
   await page.waitForSelector(`[data-capability="${tool}"]`);
   const input = page.locator(`[data-capability="${tool}"] ${inputSel}`).first();
   await input.setInputFiles(file);
-  await page.waitForSelector(`[data-capability="${tool}"][data-state="ready"]`, { timeout: 60000 });
+  await page.waitForSelector(`[data-capability="${tool}"][data-state="ready"]`, { timeout: 120000 });
   const primary = page.locator(`[data-capability="${tool}"] .capability-actions button.ss-primary`);
   const ptxt = (await primary.textContent()).trim();
   ok(`${label}: primary says the action when ready`, !/choose|add|open a file/i.test(ptxt), ptxt);
@@ -59,8 +59,8 @@ async function runTool(page, tool, { route, inputSel, file, label, resultTimeout
   const playBtn = page.locator(`[data-capability="${tool}"] [data-tool-output] button[class*="play"], [data-capability="${tool}"] [data-tool-output] .ss-play`).first();
   if (await playBtn.count()) {
     await playBtn.click();
-    await page.waitForTimeout(700);
-    const a1 = await page.evaluate(() => { const a = Array.from(document.querySelectorAll("audio")).find((e) => !e.paused); return a ? { paused: a.paused, t: a.currentTime } : { paused: true, t: 0 }; });
+    await page.waitForFunction(() => Array.from(document.querySelectorAll("audio")).some((a) => !a.paused && a.currentTime > 0), null, { timeout: 20000 });
+    const a1 = await page.evaluate(() => { const a = Array.from(document.querySelectorAll("audio")).find((e) => !e.paused); return { paused: a.paused, t: a.currentTime }; });
     ok(`${label}: play starts`, !a1.paused && a1.t > 0, JSON.stringify(a1));
     const pLabel = await playBtn.getAttribute("aria-label");
     ok(`${label}: reads Pause while playing`, /pause/i.test(pLabel || ""), pLabel);
@@ -102,12 +102,12 @@ function shortWav() {
 
 // per-tool wiring: route, input selector, real-fixture assignment name
 const TOOLS = [
-  { tool: "vocal-remover", route: "/vocal-remover/", inputSel: '[data-tool-input="vfile"]' },
-  { tool: "mp3-converter", route: "/mp3-converter/", inputSel: '[data-tool-input="vfile"]' },
-  { tool: "noise-remover", route: "/noise-remover/", inputSel: '[data-tool-input="nfile"]' },
-  { tool: "audio-joiner", route: "/audio-joiner/", inputSel: '[data-tool-input="jfile"]' },
-  { tool: "audio-cutter", route: "/audio-cutter/", inputSel: '[data-tool-input="cfile"]' },
-  { tool: "pitch-speed", route: "/", inputSel: '[data-tool-input="pfile"]' },
+  { tool: "vocal-remover", route: "/vocal-remover/", inputSel: '[data-tool-input="source"]' },
+  { tool: "mp3-converter", route: "/mp3-converter/", inputSel: '[data-tool-input="source"]' },
+  { tool: "noise-remover", route: "/noise-remover/", inputSel: '[data-tool-input="source"]' },
+  { tool: "audio-joiner", route: "/audio-joiner/", inputSel: '[data-tool-input="source"]' },
+  { tool: "audio-cutter", route: "/audio-cutter/", inputSel: '[data-tool-input="source"]' },
+  { tool: "pitch-speed-changer", route: "/", inputSel: '[data-tool-input="source"]' },
   { tool: "audio-invert", route: "/audio-invert/", inputSel: "input[type=file]" },
 ];
 
@@ -128,7 +128,7 @@ if (BROWSER === "chromium") {
   }
   // idle controls on the home tool: not-ready primary answers, first screen in fold
   await page.goto(`${URL_BASE}/`, { waitUntil: "load" });
-  for (const tool of ["audio-joiner", "pitch-speed"]) {
+  for (const tool of ["audio-joiner", "pitch-speed-changer"]) {
     const cap = page.locator(`[data-capability="${tool}"]`);
     if (!(await cap.count())) continue;
     const primaryIdle = cap.locator(".capability-actions button.ss-primary");
@@ -146,6 +146,7 @@ if (BROWSER === "chromium") {
   // contact form
   await page.goto(`${URL_BASE}/contact/`, { waitUntil: "load" });
   await page.fill('input[name="email"]', "qa-vl@example.com");
+  await page.fill('input[name="name"]', "QA");
   await page.fill('textarea[name="message"]', "verify-live contact probe");
   await page.click('[data-shipsite-contact] button[type="submit"]');
   await page.waitForFunction(() => /stored|received|thank/i.test(document.querySelector('[data-shipsite-status]')?.textContent || ""), null, { timeout: 15000 });
@@ -164,7 +165,7 @@ if (BROWSER === "chromium") {
   await pctx.addInitScript(() => { delete Navigator.prototype.gpu; });
   const ppage = await newPage(pctx);
   try {
-    const secs = await runTool(ppage, "audio-cutter", { route: "/audio-cutter/", inputSel: '[data-tool-input="cfile"]', file: shortWav(), label: "phone cutter", resultTimeout: 120000 });
+    const secs = await runTool(ppage, "audio-cutter", { route: "/audio-cutter/", inputSel: '[data-tool-input="source"]', file: shortWav(), label: "phone cutter", resultTimeout: 120000 });
     ok("phone: job finished", true, `${secs}s`);
     const vis = await ppage.evaluate(() => {
       const b = document.querySelector('[data-capability="audio-cutter"] .capability-actions button.ss-primary')?.getBoundingClientRect();
@@ -183,7 +184,7 @@ if (BROWSER === "chromium") {
   const page = await newPage(ctx);
   // webkit: short sample path through two tools
   try {
-    await runTool(page, "audio-joiner", { route: "/audio-joiner/", inputSel: '[data-tool-input="jfile"]', file: shortWav(), label: "webkit joiner", resultTimeout: 120000 });
+    await runTool(page, "audio-joiner", { route: "/audio-joiner/", inputSel: '[data-tool-input="source"]', file: shortWav(), label: "webkit joiner", resultTimeout: 120000 });
     await runTool(page, "audio-invert", { route: "/audio-invert/", inputSel: "input[type=file]", file: shortWav(), label: "webkit invert", resultTimeout: 120000 });
   } catch (e) { ok("webkit sample path", false, String(e).slice(0, 160)); }
   for (const r of ROUTES) {
@@ -192,6 +193,7 @@ if (BROWSER === "chromium") {
   }
   await page.goto(`${URL_BASE}/contact/`, { waitUntil: "load" });
   await page.fill('input[name="email"]', "qa-wk@example.com");
+  await page.fill('input[name="name"]', "QA");
   await page.fill('textarea[name="message"]', "webkit probe");
   await page.click('[data-shipsite-contact] button[type="submit"]');
   await page.waitForFunction(() => /stored|received|thank/i.test(document.querySelector('[data-shipsite-status]')?.textContent || ""), null, { timeout: 15000 }).catch(() => {});

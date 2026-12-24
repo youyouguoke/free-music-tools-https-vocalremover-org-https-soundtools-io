@@ -210,7 +210,7 @@ export default function NoiseReduceTool({
           onRun={() => void clean()}
         />
 
-        {file === null ? <SampleExample t={t} onLoad={pick} /> : null}
+        <SampleExample t={t} onLoad={pick} />
         {state === "working" ? <WorkingPanel stage={stage} progress={progress} /> : null}
         <ToolAlert message={error} />
 

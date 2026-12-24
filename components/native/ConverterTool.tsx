@@ -217,9 +217,8 @@ export default function ConverterTool({
               id="vbr"
               data-tool-input="vbr"
               value={bitrate}
-              disabled={!LOSSY.includes(fmt)}
-              aria-disabled={!LOSSY.includes(fmt)}
               onChange={(ev) => setBitrate(ev.target.value)}
+              title={LOSSY.includes(fmt) ? undefined : "Bitrate applies to MP3, M4A and OGG"}
             >
               <option value="128">128 kbps</option>
               <option value="192">192 kbps</option>
@@ -251,7 +250,7 @@ export default function ConverterTool({
           onRun={() => void convert()}
         />
 
-        {file === null ? <SampleExample t={t} onLoad={pick} /> : null}
+        <SampleExample t={t} onLoad={pick} />
         {state === "working" ? <WorkingPanel stage={stage} progress={progress} /> : null}
         <ToolAlert message={error} />
 

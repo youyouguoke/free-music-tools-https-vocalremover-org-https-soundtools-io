@@ -236,7 +236,7 @@ export default function JoinerTool({
           onRun={() => void join()}
         />
 
-        {clips.length === 0 ? <SampleExample t={t} onLoad={(f) => addFiles([f])} twice /> : null}
+        <SampleExample t={t} onLoad={(f) => addFiles([f])} twice />
 
         {state === "working" ? <WorkingPanel stage={stage} progress={progress} /> : null}
         <ToolAlert message={error} />

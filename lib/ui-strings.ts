@@ -162,6 +162,9 @@ const primary = {
   volumeResult: "Result volume",
   exportWav: "Download WAV",
   downloadMerged: "Download merged.mp3",
+  exportTrackMp3: "Download MP3",
+  mp3Preparing: "Preparing MP3…",
+  errorMp3: "Could not make the MP3 in this browser — the WAV download still works.",
   // Pitch changer
   pitchTool: "Pitch changer",
   stageShifting: "Shifting the pitch…",
@@ -281,7 +284,7 @@ const primary = {
   pitchSpeedDone: "Done — play it back or download the WAV.",
   // Shared sample loader
   exampleLoad: "Try a sample clip",
-  exampleCredit: "Sample: a short demo tone generated on your device — nothing downloaded.",
+  exampleCredit: "Sample: \"Demo tone\", generated on your device by Music Tools — the site's own material, CC0 1.0 public domain. Free for any use, including commercial and adapted use; no attribution required. Nothing is downloaded.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

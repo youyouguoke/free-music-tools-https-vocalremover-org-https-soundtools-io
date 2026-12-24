@@ -15,8 +15,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { decodeAudioFile, encodeWav, peaksFrom } from "@/lib/audio-dsp";
+import { loadFfmpeg } from "@/lib/ffmpeg-client";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import { ExampleStrip, type ExamplePair } from "./ExampleStrip";
+import SampleExample from "./SampleExample";
 import {
   PickControl,
   RunButton,
@@ -94,6 +96,37 @@ function SplitterTool({
   const [error, setError] = useState("");
   const [playing, setPlaying] = useState<string | null>(null);
   const [volumes, setVolumes] = useState<Record<string, number>>({});
+  const [mp3, setMp3] = useState<Record<string, { url?: string; busy?: boolean }>>({});
+
+  const makeMp3 = useCallback(async (key: string, wavName: string) => {
+    if (state === "working") return;
+    setMp3((m) => ({ ...m, [key]: { busy: true } }));
+    try {
+      const track = tracks.find((tr) => tr.key === key);
+      if (!track?.url) throw new Error("no-track");
+      const ffmpeg = await loadFfmpeg();
+      await ffmpeg.writeFile("in.wav", new Uint8Array(await (await fetch(track.url)).arrayBuffer()));
+      await ffmpeg.exec(["-i", "in.wav", "-codec:a", "libmp3lame", "-b:a", "192k", "-y", "out.mp3"]);
+      const data = await ffmpeg.readFile("out.mp3");
+      const bytes = typeof data === "string" ? new TextEncoder().encode(data) : new Uint8Array(data);
+      const url = URL.createObjectURL(
+        new Blob([bytes as Uint8Array<ArrayBuffer>], { type: "audio/mpeg" }),
+      );
+      await ffmpeg.deleteFile("in.wav").catch(() => {});
+      await ffmpeg.deleteFile("out.mp3").catch(() => {});
+      const name = `${wavName.replace(/\.wav$/i, "")}.mp3`;
+      setMp3((m) => ({ ...m, [key]: { url } }));
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    } catch {
+      setMp3((m) => ({ ...m, [key]: {} }));
+      setError(t.errorMp3);
+    }
+  }, [state, tracks, t.errorMp3]);
 
   const inputRef = useRef<HTMLInputElement | null>(null);
   const outputRef = useRef<HTMLDivElement | null>(null);
@@ -363,6 +396,7 @@ function SplitterTool({
           busy={state === "working"}
           onRun={() => void run()}
         />
+        <SampleExample t={t} onLoad={(f) => void takeFile(f)} />
         {state === "working" ? <WorkingPanel stage={stage} progress={progress} /> : null}
         <div ref={outputRef} data-tool-output>
           {tracks.map((track) => {
@@ -385,6 +419,11 @@ function SplitterTool({
                 downloadHref={track.url}
                 downloadName={tc.file}
                 downloadLabel={tc.download}
+                mp3Label={t.exportTrackMp3}
+                mp3Name={tc.file.replace(/\.wav$/, ".mp3")}
+                mp3Href={mp3[track.key]?.url}
+                mp3Make={() => void makeMp3(track.key, tc.file)}
+                mp3Busy={mp3[track.key]?.busy}
                 volId={`vol-${copy.id}-${track.key}`}
                 audioRef={(el) => {
                   if (el) audioRefs.current.set(track.key, el);
@@ -404,7 +443,7 @@ function SplitterTool({
           </div>
         ) : null}
       </ToolSection>
-      {example && state === "idle" ? <ExampleStrip t={t} example={example} onUse={(f) => void takeFile(f)} /> : null}
+      {example ? <ExampleStrip t={t} example={example} onUse={(f) => void takeFile(f)} /> : null}
     </>
   );
 }

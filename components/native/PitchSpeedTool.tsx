@@ -3,7 +3,7 @@
 // Pitch & speed changer — shifts an opened track by a number of semitones
 // with the tempo left alone, or changes its playback speed by a factor
 // between 0.25x and 4x without touching the pitch, all in the browser.
-// Harness contract: data-capability="pitch-speed", file input
+// Harness contract: data-capability="pitch-speed-changer", file input
 // data-tool-input="source", number inputs psem and pspeed, primary button in
 // .capability-actions, result into [data-tool-output].
 
@@ -122,7 +122,7 @@ export default function PitchSpeedTool({ t }: { t: UiStrings }) {
   };
 
   const tool = (
-    <ToolSection id="pitch-speed" state={state} label={t.pitchSpeedTitle}>
+    <ToolSection id="pitch-speed-changer" state={state} label={t.pitchSpeedTitle}>
       <div className="ss-tool-inner">
         <div className="tool-file-row">
           <label className={file ? "ss-file ss-secondary pick-quiet" : "ss-file ss-primary pick-strong"}>
@@ -186,7 +186,7 @@ export default function PitchSpeedTool({ t }: { t: UiStrings }) {
           onRun={() => void run()}
         />
 
-        {file === null ? <SampleExample t={t} onLoad={pick} /> : null}
+        <SampleExample t={t} onLoad={pick} />
         {state === "working" ? <WorkingPanel stage={stage} progress={progress} /> : null}
         <ToolAlert message={error} />
 

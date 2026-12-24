@@ -213,6 +213,11 @@ export function TrackCard({
   downloadHref,
   downloadName,
   downloadLabel,
+  mp3Href,
+  mp3Name,
+  mp3Label,
+  mp3Make,
+  mp3Busy,
   audioRef,
   audioSrc,
   onAudioEnd,
@@ -233,6 +238,11 @@ export function TrackCard({
   downloadHref?: string;
   downloadName?: string;
   downloadLabel?: string;
+  mp3Href?: string;
+  mp3Name?: string;
+  mp3Label?: string;
+  mp3Make?: () => void;
+  mp3Busy?: boolean;
   audioRef?: (el: HTMLAudioElement | null) => void;
   audioSrc?: string;
   onAudioEnd?: () => void;
@@ -282,12 +292,26 @@ export function TrackCard({
             {downloadLabel}
           </a>
         ) : null}
+        {mp3Href && mp3Label ? (
+          <a className="ss-secondary tool-export" href={mp3Href} download={mp3Name ?? "result.mp3"}>
+            {mp3Label}
+          </a>
+        ) : mp3Make && mp3Label ? (
+          <button
+            type="button"
+            className="ss-secondary tool-export"
+            aria-busy={mp3Busy || undefined}
+            onClick={mp3Make}
+          >
+            {mp3Busy ? t.mp3Preparing : mp3Label}
+          </button>
+        ) : null}
       </div>
       {audioSrc ? (
         <audio
           ref={audioRef}
           src={audioSrc}
-          preload="none"
+          preload="metadata"
           onEnded={onAudioEnd}
           onPause={onAudioEnd}
         />

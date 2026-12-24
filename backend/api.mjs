@@ -193,9 +193,14 @@ async function eventSave(request, env) {
   const path = String(data?.path ?? "/").slice(0, 512);
   if (!name) return json({ error: "invalid_input" }, 400);
   const now = Math.floor(Date.now() / 1000);
-  await env.DB.prepare("INSERT INTO shipsite_events (name, path, props, created_at) VALUES (?, ?, ?, ?)").bind(
-    name, path, JSON.stringify(data?.props ?? {}), now,
-  ).run();
+  try {
+    await env.DB.prepare("INSERT INTO shipsite_events (name, path, props, created_at) VALUES (?, ?, ?, ?)").bind(
+      name, path, JSON.stringify(data?.props ?? {}), now,
+    ).run();
+  } catch {
+    // Aggregate events must never break a page: report accepted without storage.
+    return json({ ok: true, stored: false });
+  }
   return json({ ok: true });
 }
 
