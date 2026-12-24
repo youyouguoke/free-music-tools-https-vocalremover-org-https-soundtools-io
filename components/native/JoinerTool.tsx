@@ -261,7 +261,7 @@ export default function JoinerTool({
               }}
               downloadHref={result.url}
               downloadName={result.name}
-              downloadLabel={formatMessage(t.exportWav, { fmt: "WAV" })}
+              downloadLabel={t.downloadMerged}
               audioSrc={result.url}
               audioRef={(el) => {
                 audioRef.current = el;

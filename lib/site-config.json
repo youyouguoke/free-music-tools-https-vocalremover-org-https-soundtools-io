@@ -6,951 +6,496 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Music Tools Collection – 6 Free Online Audio Tools",
-    "description": "A collection of free online audio tools that run in your browser: merge tracks with the audio joiner, trim audio, convert formats, reduce vocals or noise. No sign-up, nothing uploaded.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Music Tools",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "399988c04407f3a7f827a8dcfca03322d49efade3328dee64f717a7090ef5385",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:a7ce92719750c409b6f515fd562910690114593a23cb7a8ea4f17dd824ab6a74",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  },
-  {
-    "path": "/audio-joiner/",
-    "contentKey": "audio-joiner",
-    "title": "Audio Joiner – Merge Audio Files Online Free | Music Tools",
-    "description": "Merge two or more audio files into one track with this free online audio joiner. You choose the order, the files stay in your browser, and no sign-up is needed.",
-    "index": true,
-    "canonical": "/audio-joiner/",
-    "navLabel": "Audio Joiner",
-    "role": "tool",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/audio-joiner/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "e29df3e7d756a64bafb0c39e6fb795ac79709c29fb2af1af6ca1608bcf20ac5d",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:e95856e77861d9b6936ec6c75c370dcdfd540a608f6c79fea08760e54de2f5ee",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  },
-  {
-    "path": "/audio-cutter/",
-    "contentKey": "audio-cutter",
-    "title": "Music Tools – Audio Cutter: Trim Audio Online Free",
-    "description": "Trim any song, podcast or video to the part you need with Music Tools' free audio cutter. Choose the exact range, add fade in and out, and export MP3, WAV or M4R right in your browser.",
-    "index": true,
-    "canonical": "/audio-cutter/",
-    "navLabel": "Audio Cutter",
-    "role": "tool",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/audio-cutter/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "3ca84bb97fbe03db85ba89b6b086c4fa3ce8e5b6a4cb3700985d186bc61a1735",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:9f8f1a1154483486a95e165e56e241af5ec1dd97318fd83299dd9295ef7725ae",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  },
-  {
-    "path": "/mp3-converter/",
-    "contentKey": "mp3-converter",
-    "title": "Music Tools – MP3 Converter: Free Online Audio Converter",
-    "description": "Convert any audio or video file to MP3, WAV, M4A, FLAC or OGG with Music Tools' free audio converter. Pick your bitrate and sample rate; everything converts in your browser.",
-    "index": true,
-    "canonical": "/mp3-converter/",
-    "navLabel": "MP3 Converter",
-    "role": "tool",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/mp3-converter/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "7783ba22a929ca580074cb4cd400d71746b97e81c3d12511c2864f4a5b1f1c52",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:b8ab1fa81a2f0e243a8a15c5facc396a1b2f12798c61db47648b30147315a4a6",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  },
-  {
-    "path": "/vocal-remover/",
-    "contentKey": "vocal-remover",
-    "title": "Vocal Remover – Reduce Vocals Online Free | Music Tools",
-    "description": "Reduce vocals in a stereo song right in your browser with Music Tools. Free vocal remover with no upload and no sign-up, exporting the instrumental as WAV or MP3.",
-    "index": true,
-    "canonical": "/vocal-remover/",
-    "navLabel": "Vocal Remover",
-    "role": "tool",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/vocal-remover/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "abcab83cefe5187d0dd8458686bf2d55c00b8f18c3627515128ad2a7dd4a6090",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:557bcefa6b9c489a3f29aa0319d05b5197f85a90fcd7e36ebbba522876e767dd",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy – Music Tools",
-    "description": "Music Tools processes your audio in your own browser. This policy explains what we do and don't collect.",
-    "index": true,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "2c3ed76276bb839e02fae43882906c6cf6316af9a321107f755f32961214b306",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:35bcde85ac9a81b8af2d4dc9101760fceceec4cddec38d59bfb75001a0136160",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  },
-  {
-    "path": "/noise-remover/",
-    "contentKey": "noise-remover",
-    "title": "Noise Remover – Remove Background Noise Online Free | Music Tools",
-    "description": "Remove steady background noise like hiss, hum and wind from any audio file in your browser. Free, no upload, adjustable strength.",
-    "index": true,
-    "canonical": "/noise-remover/",
-    "navLabel": "Noise Remover",
-    "role": "tool",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/noise-remover/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "977cd747ea36ef13dc9501a59f96bf3b0ce32eb2def6d2c17d318de7b0eb13b0",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:156f2ec4a63983cf6cb72b919b164ee35245c2d913ab5c967693e12a20f8036e",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  },
-  {
-    "path": "/audio-invert/",
-    "contentKey": "audio-invert",
-    "title": "Audio Inverter – Invert a Channel Online Free | Music Tools",
-    "description": "Flip the polarity of one or both channels of an audio file in your browser. Free, no upload, exports WAV or MP3.",
-    "index": true,
-    "canonical": "/audio-invert/",
-    "navLabel": "Audio Invert",
-    "role": "tool",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/audio-invert/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "bed9c4937c199d17bd03ade139abe4d3be62c1b13547ddfeee520ebdde3a32bd",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:7ead80a9c2a93b58050ce26f92305a43b009d52002f784aba04c5783adca13ec",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact Music Tools",
-    "description": "Write to Music Tools about a tool result, a bug, or a question about your data. Every message reaches the site's owner.",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "02ade546a46e3af539fdd72fd98eb397217f2d68727ed4ced00cf079c6ece478",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:c676177fc6471e98f1df50322838be347c8d0772596870d1b18a7f622a463a11",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Service – Music Tools",
-    "description": "The rules for using Music Tools: what the free browser audio tools do, your rights to the files you process, and the limits of our responsibility.",
-    "index": true,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "55d3af2e98a334db0acbb3cbe6112ed9a31942b0ffb5671502787b31e3790fa0",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:4ce71ff1028057191118efe6b89608d6e175b9ed0135224d6445cbcbaef6ac14",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookie Policy – Music Tools",
-    "description": "How Music Tools uses cookies and browser storage: what is kept on your device, what is never collected, and how to control or clear it.",
-    "index": true,
-    "canonical": "/cookies/",
-    "navLabel": "Cookies",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "71faabc9ff5bdd0916ed5a072ce6c0fde0a639a1dc593e5492ef97128ca04961",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:8cbd5004438a21c99560bb1c8f7bdbdb5d630fe93fa2734c2d41d3e08faa393b",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Music Tools Collection – 6 Free Online Audio Tools",
+      "description": "A collection of free online audio tools that run in your browser: merge tracks with the audio joiner, trim audio, convert formats, reduce vocals or noise. No sign-up, nothing uploaded.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Music Tools",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "399988c04407f3a7f827a8dcfca03322d49efade3328dee64f717a7090ef5385",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:a7ce92719750c409b6f515fd562910690114593a23cb7a8ea4f17dd824ab6a74",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/audio-joiner/",
+      "contentKey": "audio-joiner",
+      "title": "Audio Joiner – Merge Audio Files Online Free | Music Tools",
+      "description": "Merge two or more audio files into one track with this free online audio joiner. You choose the order, the files stay in your browser, and no sign-up is needed.",
+      "index": true,
+      "canonical": "/audio-joiner/",
+      "navLabel": "Audio Joiner",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/audio-joiner/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "e29df3e7d756a64bafb0c39e6fb795ac79709c29fb2af1af6ca1608bcf20ac5d",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:e95856e77861d9b6936ec6c75c370dcdfd540a608f6c79fea08760e54de2f5ee",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/audio-cutter/",
+      "contentKey": "audio-cutter",
+      "title": "Music Tools – Audio Cutter: Trim Audio Online Free",
+      "description": "Trim any song, podcast or video to the part you need with Music Tools' free audio cutter. Choose the exact range, add fade in and out, and export MP3, WAV or M4R right in your browser.",
+      "index": true,
+      "canonical": "/audio-cutter/",
+      "navLabel": "Audio Cutter",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/audio-cutter/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "3ca84bb97fbe03db85ba89b6b086c4fa3ce8e5b6a4cb3700985d186bc61a1735",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:9f8f1a1154483486a95e165e56e241af5ec1dd97318fd83299dd9295ef7725ae",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/mp3-converter/",
+      "contentKey": "mp3-converter",
+      "title": "Music Tools – MP3 Converter: Free Online Audio Converter",
+      "description": "Convert any audio or video file to MP3, WAV, M4A, FLAC or OGG with Music Tools' free audio converter. Pick your bitrate and sample rate; everything converts in your browser.",
+      "index": true,
+      "canonical": "/mp3-converter/",
+      "navLabel": "MP3 Converter",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/mp3-converter/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "7783ba22a929ca580074cb4cd400d71746b97e81c3d12511c2864f4a5b1f1c52",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:b8ab1fa81a2f0e243a8a15c5facc396a1b2f12798c61db47648b30147315a4a6",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/vocal-remover/",
+      "contentKey": "vocal-remover",
+      "title": "Vocal Remover – Reduce Vocals Online Free | Music Tools",
+      "description": "Reduce vocals in a stereo song right in your browser with Music Tools. Free vocal remover with no upload and no sign-up, exporting the instrumental as WAV or MP3.",
+      "index": true,
+      "canonical": "/vocal-remover/",
+      "navLabel": "Vocal Remover",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/vocal-remover/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "abcab83cefe5187d0dd8458686bf2d55c00b8f18c3627515128ad2a7dd4a6090",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:557bcefa6b9c489a3f29aa0319d05b5197f85a90fcd7e36ebbba522876e767dd",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy – Music Tools",
+      "description": "Music Tools processes your audio in your own browser. This policy explains what we do and don't collect.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "2c3ed76276bb839e02fae43882906c6cf6316af9a321107f755f32961214b306",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:35bcde85ac9a81b8af2d4dc9101760fceceec4cddec38d59bfb75001a0136160",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/noise-remover/",
+      "contentKey": "noise-remover",
+      "title": "Noise Remover – Remove Background Noise Online Free | Music Tools",
+      "description": "Remove steady background noise like hiss, hum and wind from any audio file in your browser. Free, no upload, adjustable strength.",
+      "index": true,
+      "canonical": "/noise-remover/",
+      "navLabel": "Noise Remover",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/noise-remover/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "977cd747ea36ef13dc9501a59f96bf3b0ce32eb2def6d2c17d318de7b0eb13b0",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:156f2ec4a63983cf6cb72b919b164ee35245c2d913ab5c967693e12a20f8036e",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/audio-invert/",
+      "contentKey": "audio-invert",
+      "title": "Audio Inverter – Invert a Channel Online Free | Music Tools",
+      "description": "Flip the polarity of one or both channels of an audio file in your browser. Free, no upload, exports WAV or MP3.",
+      "index": true,
+      "canonical": "/audio-invert/",
+      "navLabel": "Audio Invert",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/audio-invert/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "bed9c4937c199d17bd03ade139abe4d3be62c1b13547ddfeee520ebdde3a32bd",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:7ead80a9c2a93b58050ce26f92305a43b009d52002f784aba04c5783adca13ec",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/audio-speed-changer/",
+      "contentKey": "audio-speed-changer",
+      "title": "Audio Speed Changer – Change Song Speed & Pitch Online Free | Music Tools",
+      "description": "Change the speed or pitch of any audio file online, free and without uploading. Slow down or speed up a song in your browser.",
+      "index": true,
+      "canonical": "/audio-invert/",
+      "navLabel": "Speed changer",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/audio-speed-changer/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "bed9c4937c199d17bd03ade139abe4d3be62c1b13547ddfeee520ebdde3a32bd",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:7ead80a9c2a93b58050ce26f92305a43b009d52002f784aba04c5783adca13ec",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/join-2-mp3-songs/",
+      "contentKey": "join-2-mp3-songs",
+      "title": "Join 2 MP3 Songs Online Free – Merge Two Tracks | Music Tools",
+      "description": "Merge two MP3 songs into one file online, free, in your browser. Nothing is uploaded.",
+      "index": true,
+      "canonical": "/audio-invert/",
+      "navLabel": "Join 2 songs",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/join-2-mp3-songs/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "bed9c4937c199d17bd03ade139abe4d3be62c1b13547ddfeee520ebdde3a32bd",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:7ead80a9c2a93b58050ce26f92305a43b009d52002f784aba04c5783adca13ec",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Music Tools",
+      "description": "Write to Music Tools about a tool result, a bug, or a question about your data. Every message reaches the site's owner.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "02ade546a46e3af539fdd72fd98eb397217f2d68727ed4ced00cf079c6ece478",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:c676177fc6471e98f1df50322838be347c8d0772596870d1b18a7f622a463a11",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service – Music Tools",
+      "description": "The rules for using Music Tools: what the free browser audio tools do, your rights to the files you process, and the limits of our responsibility.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "55d3af2e98a334db0acbb3cbe6112ed9a31942b0ffb5671502787b31e3790fa0",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:4ce71ff1028057191118efe6b89608d6e175b9ed0135224d6445cbcbaef6ac14",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy – Music Tools",
+      "description": "How Music Tools uses cookies and browser storage: what is kept on your device, what is never collected, and how to control or clear it.",
+      "index": true,
+      "canonical": "/cookies/",
+      "navLabel": "Cookies",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "71faabc9ff5bdd0916ed5a072ce6c0fde0a639a1dc593e5492ef97128ca04961",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:8cbd5004438a21c99560bb1c8f7bdbdb5d630fe93fa2734c2d41d3e08faa393b",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    }
+  ],
   "nav": [
-  {
-    "label": "Music Tools",
-    "href": "/"
-  }
-],
+    {
+      "label": "Music Tools",
+      "href": "/"
+    }
+  ],
   "navGroups": [
-  {
-    "label": "Guides",
-    "items": [
-      {
-        "label": "MP3 Converter",
-        "href": "/mp3-converter/"
-      },
-      {
-        "label": "Audio Joiner",
-        "href": "/audio-joiner/"
-      },
-      {
-        "label": "Audio Cutter",
-        "href": "/audio-cutter/"
-      }
-    ]
-  }
-],
+    {
+      "label": "Guides",
+      "items": [
+        {
+          "label": "MP3 Converter",
+          "href": "/mp3-converter/"
+        },
+        {
+          "label": "Audio Joiner",
+          "href": "/audio-joiner/"
+        },
+        {
+          "label": "Audio Cutter",
+          "href": "/audio-cutter/"
+        }
+      ]
+    }
+  ],
   "navMore": [],
   "design": {
-  "background": "#101d1f",
-  "surface": "#1a2e31",
-  "text": "#edf3f0",
-  "accent": "#ff6b5e",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "one committed dark ground; every page is a single content ed",
-  "navigationModel": "header with the waveform mark and wordmark left, three task",
-  "heroComposition": "one compact centred title line, then the tool card filling t",
-  "radiusFamily": "14px on cards and the drop zone, 10px on buttons and fields;",
-  "buttonGeometry": "flat solid coral fills, 48px minimum height, no gradients or",
-  "surfaceTreatment": "panels are one lightness step above the ground, no outlines,",
-  "backgroundTexture": "none: the deep petrol ground stays clean so the coral wavefo",
-  "dataDisplay": "results as code-drawn waveforms with big labelled figures (d",
-  "iconLanguage": "no decorative icon set: the waveform tick is the only drawn",
-  "sectionSequence": [
-    "title",
-    "tool",
-    "short-answer",
-    "tool-index",
-    "privacy-explanation",
-    "faq",
-    "closing-action"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "result waveform bars rise from the baseline when the file is",
-    "the progress bar fills as coral ticks",
-    "A–B compare crossfades the two waveforms"
-  ],
-  "typeScale": 1.4,
-  "headingWeight": 700,
-  "headingCase": "none",
-  "contentMeasure": 68,
-  "maxWidth": 1160,
-  "colors": {
     "background": "#101d1f",
     "surface": "#1a2e31",
     "text": "#edf3f0",
     "accent": "#ff6b5e",
-    "secondary": "#7fc7bd",
-    "gradient": {
-      "angle": 150,
-      "from": "#2d2627",
-      "to": "#583432"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "one committed dark ground; every page is a single content ed",
+    "navigationModel": "header with the waveform mark and wordmark left, three task",
+    "heroComposition": "one compact centred title line, then the tool card filling t",
+    "radiusFamily": "14px on cards and the drop zone, 10px on buttons and fields;",
+    "buttonGeometry": "flat solid coral fills, 48px minimum height, no gradients or",
+    "surfaceTreatment": "panels are one lightness step above the ground, no outlines,",
+    "backgroundTexture": "none: the deep petrol ground stays clean so the coral wavefo",
+    "dataDisplay": "results as code-drawn waveforms with big labelled figures (d",
+    "iconLanguage": "no decorative icon set: the waveform tick is the only drawn",
+    "sectionSequence": [
+      "title",
+      "tool",
+      "short-answer",
+      "tool-index",
+      "privacy-explanation",
+      "faq",
+      "closing-action"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "result waveform bars rise from the baseline when the file is",
+      "the progress bar fills as coral ticks",
+      "A–B compare crossfades the two waveforms"
+    ],
+    "typeScale": 1.4,
+    "headingWeight": 700,
+    "headingCase": "none",
+    "contentMeasure": 68,
+    "maxWidth": 1160,
+    "colors": {
+      "background": "#101d1f",
+      "surface": "#1a2e31",
+      "text": "#edf3f0",
+      "accent": "#ff6b5e",
+      "secondary": "#7fc7bd",
+      "gradient": {
+        "angle": 150,
+        "from": "#2d2627",
+        "to": "#583432"
+      },
+      "font": "\"Onest\", system-ui, sans-serif",
+      "headingFont": "\"Gabarito\", \"Onest\", sans-serif"
     },
-    "font": "\"Onest\", system-ui, sans-serif",
-    "headingFont": "\"Gabarito\", \"Onest\", sans-serif"
-  },
-  "variantDefaults": {
-    "hero": "one compact centred line reading as the page's title, nothin",
-    "tool": "the desk card: full-width drop zone with a waveform-tick top",
-    "actions": "one quiet closing band whose single action says the tool's o",
-    "cards": "plain titled rows with a one-line description and a short wa",
-    "primaryButton": "solid coral #ff6b5e fill, 48px tall, 10px radius, dark ink #",
-    "secondaryButton": "quiet underlined text link in the near-white text colour, 24",
-    "textInput": "field surface #1a2e31, 10px radius, 1px edge #3d5a5e at 3:1",
-    "select": "same surface, edge and radius as the text input, with the na",
-    "slider": "coral-filled track to the thumb, deep petrol remainder, a 16",
-    "dropzone": "full-width area with a visible 1px dashed #3d5a5e edge on th"
-  },
-  "aestheticDirection": "",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1,
-      "section": 1
+    "variantDefaults": {
+      "hero": "one compact centred line reading as the page's title, nothin",
+      "tool": "the desk card: full-width drop zone with a waveform-tick top",
+      "actions": "one quiet closing band whose single action says the tool's o",
+      "cards": "plain titled rows with a one-line description and a short wa",
+      "primaryButton": "solid coral #ff6b5e fill, 48px tall, 10px radius, dark ink #",
+      "secondaryButton": "quiet underlined text link in the near-white text colour, 24",
+      "textInput": "field surface #1a2e31, 10px radius, 1px edge #3d5a5e at 3:1",
+      "select": "same surface, edge and radius as the text input, with the na",
+      "slider": "coral-filled track to the thumb, deep petrol remainder, a 16",
+      "dropzone": "full-width area with a visible 1px dashed #3d5a5e edge on th"
     },
-    "headingTracking": "-0.01em",
-    "displayFloorBoost": 1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 1,
-      "distance": 1,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Your files never leave the tab.",
-    "lede": "A free collection of browser audio tools — merge, cut, convert, invert, denoise and soften vocals without a sign-up or an upload."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1,
+        "section": 1
       },
-      {
-        "type": "hero",
-        "variant": "one compact centred line that reads as the site's name, noth",
-        "emphasis": "lead"
-      },
-      {
-        "type": "tool",
-        "variant": "the desk card: one full-width drop zone with a waveform-tick",
-        "label": "Audio Joiner",
-        "capability": "audio-joiner",
-        "motion": "the result waveform's bars rise from the baseline when the m"
-      },
-      {
-        "type": "prose",
-        "variant": "the short answer set as one lede directly under the tool",
-        "source": "about-tools",
-        "emphasis": "normal"
-      },
-      {
-        "type": "cards",
-        "variant": "six plain titled rows, each with a one-line job description",
-        "source": "tool-index",
-        "collapse": "stack"
-      },
-      {
-        "type": "group",
-        "variant": "two columns: privacy explanation beside the desk photograph",
-        "children": [
-          {
-            "type": "media",
-            "variant": "the desk photograph set to the column width with rounded cor",
-            "source": "about-tools"
-          }
-        ]
-      },
-      {
-        "type": "faq",
-        "source": "faq"
-      },
-      {
-        "type": "actions",
-        "variant": "one quiet closing band whose single action says the tool's o",
-        "label": "Merge audio files now"
-      },
-      {
-        "type": "footer"
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 1,
+        "distance": 1,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/audio-joiner/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one compact centred line reading as this page's tool title",
-          "emphasis": "lead"
-        },
-        {
-          "type": "tool",
-          "variant": "the desk card, preset for joining",
-          "label": "Audio Joiner",
-          "capability": "audio-joiner",
-          "motion": "result waveform bars rise on completion"
-        },
-        {
-          "type": "steps",
-          "variant": "numbered at text size, one heading and one sentence each",
-          "source": "how-to"
-        },
-        {
-          "type": "prose",
-          "source": "formats"
-        },
-        {
-          "type": "faq",
-          "source": "faq"
-        },
-        {
-          "type": "actions",
-          "variant": "one quiet closing band whose single action scrolls to the to",
-          "label": "Join your files now"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Your files never leave the tab.",
+      "lede": "A free collection of browser audio tools — merge, cut, convert, invert, denoise and soften vocals without a sign-up or an upload."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/audio-cutter/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one compact centred line reading as this page's tool title",
-          "emphasis": "lead"
-        },
-        {
-          "type": "tool",
-          "variant": "the desk card with range handles on the waveform",
-          "label": "Audio Cutter",
-          "capability": "audio-cutter",
-          "motion": "the selected range tint deepens as the handles move"
-        },
-        {
-          "type": "steps",
-          "source": "how-to"
-        },
-        {
-          "type": "cards",
-          "variant": "plain titled rows for the export formats",
-          "source": "formats"
-        },
-        {
-          "type": "cards",
-          "variant": "plain titled rows, the use as the heading",
-          "source": "uses"
-        },
-        {
-          "type": "faq",
-          "source": "faq"
-        },
-        {
-          "type": "actions",
-          "variant": "one quiet closing band whose single action scrolls to the to",
-          "label": "Cut your audio now"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/mp3-converter/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one compact centred line reading as this page's tool title",
-          "emphasis": "lead"
-        },
-        {
-          "type": "tool",
-          "variant": "the desk card with the format select inline",
-          "label": "MP3 Converter",
-          "capability": "mp3-converter",
-          "motion": "the result row enters with a short opacity rise"
-        },
-        {
-          "type": "steps",
-          "source": "how-to"
-        },
-        {
-          "type": "prose",
-          "source": "formats"
-        },
-        {
-          "type": "prose",
-          "source": "video-extract"
-        },
-        {
-          "type": "faq",
-          "source": "faq"
-        },
-        {
-          "type": "actions",
-          "variant": "one quiet closing band whose single action scrolls to the to",
-          "label": "Convert your file now"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/vocal-remover/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one compact centred line reading as this page's tool title",
-          "emphasis": "lead"
-        },
-        {
-          "type": "tool",
-          "variant": "the desk card; the result carries an A–B compare against the",
-          "label": "Vocal Remover",
-          "capability": "vocal-remover",
-          "motion": "the reduced-vocal waveform draws over the faded original"
-        },
-        {
-          "type": "steps",
-          "source": "how-to"
-        },
-        {
-          "type": "cards",
-          "variant": "plain titled rows, the trade-off as the heading",
-          "source": "free-vs-fast"
-        },
-        {
-          "type": "cards",
-          "source": "who-this-suits"
-        },
-        {
-          "type": "prose",
-          "source": "limits"
-        },
-        {
-          "type": "faq",
-          "source": "faq"
-        },
-        {
-          "type": "prose",
-          "source": "closing"
-        },
-        {
-          "type": "actions",
-          "variant": "one quiet closing band whose single action scrolls to the to",
-          "label": "Reduce the vocals now"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/noise-remover/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one compact centred line reading as this page's tool title",
-          "emphasis": "lead"
-        },
-        {
-          "type": "tool",
-          "variant": "the desk card with the strength slider under More options",
-          "label": "Noise Remover",
-          "capability": "noise-remover",
-          "motion": "the cleaned waveform draws beside the faded original"
-        },
-        {
-          "type": "steps",
-          "source": "how-to"
-        },
-        {
-          "type": "cards",
-          "variant": "plain titled rows, the noise type as the heading",
-          "source": "what-it-handles"
-        },
-        {
-          "type": "cards",
-          "source": "use-cases"
-        },
-        {
-          "type": "prose",
-          "source": "closing"
-        },
-        {
-          "type": "actions",
-          "variant": "one quiet closing band whose single action scrolls to the to",
-          "label": "Clean your audio now"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/audio-invert/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one compact centred line reading as this page's tool title",
-          "emphasis": "lead"
-        },
-        {
-          "type": "tool",
-          "variant": "the desk card preset for this page's job: the polarity-inver",
-          "label": "Audio Invert",
-          "capability": "vocal-remover",
-          "motion": "the inverted waveform mirrors over the original"
-        },
-        {
-          "type": "prose",
-          "source": "why-invert"
-        },
-        {
-          "type": "steps",
-          "source": "how-to"
-        },
-        {
-          "type": "prose",
-          "source": "closing"
-        },
-        {
-          "type": "actions",
-          "variant": "one quiet closing band whose single action scrolls to the to",
-          "label": "Invert a channel now"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one compact centred line reading as the page's title",
-          "emphasis": "lead"
-        },
-        {
-          "type": "prose",
-          "source": "what-we-collect"
-        },
-        {
-          "type": "prose",
-          "source": "cookies"
-        },
-        {
-          "type": "prose",
-          "source": "contact"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one compact centred line reading as the page's title",
-          "emphasis": "lead"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "form",
-              "variant": "three labelled fields and one solid send action, the status",
-              "span": 7,
-              "capability": "contact-message",
-              "children": [
-                {
-                  "type": "input",
-                  "label": "Your name",
-                  "name": "name",
-                  "required": true,
-                  "inputType": "text"
-                },
-                {
-                  "type": "input",
-                  "label": "Your email",
-                  "name": "email",
-                  "required": true,
-                  "inputType": "email"
-                },
-                {
-                  "type": "textarea",
-                  "label": "Your message",
-                  "name": "message",
-                  "required": true
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 5,
-              "collapse": "stack",
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "what-to-write"
-                },
-                {
-                  "type": "prose",
-                  "source": "what-we-cannot-help"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one compact centred line reading as the page's title",
-          "emphasis": "lead"
-        },
-        {
-          "type": "prose",
-          "source": "what-the-service-is"
-        },
-        {
-          "type": "prose",
-          "source": "your-content"
-        },
-        {
-          "type": "prose",
-          "source": "acceptable-use"
-        },
-        {
-          "type": "prose",
-          "source": "no-warranty"
-        },
-        {
-          "type": "prose",
-          "source": "liability"
-        },
-        {
-          "type": "prose",
-          "source": "changes"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one compact centred line reading as the page's title",
-          "emphasis": "lead"
-        },
-        {
-          "type": "prose",
-          "source": "what-we-store"
-        },
-        {
-          "type": "prose",
-          "source": "browser-storage"
-        },
-        {
-          "type": "prose",
-          "source": "third-parties"
-        },
-        {
-          "type": "prose",
-          "source": "controlling-cookies"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -1006,514 +551,1138 @@
         }
       ]
     }
-  }
-},
-  "capabilities": [
-  {
-    "id": "contact-message",
-    "title": "Contact Music Tools",
-    "summary": "Composes the visitor's message into the site's contact form and confirms it was sent with an inline status line.",
-    "operation": "text-transform",
-    "params": {
-      "pipeline": [
-        "strip-html"
-      ],
-      "sourceInput": "message"
-    },
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Only what the visitor types is sent; it reaches the site's owner.",
-    "inputs": [
-      {
-        "id": "name",
-        "kind": "text",
-        "label": "Your name",
-        "required": true
-      },
-      {
-        "id": "message",
-        "kind": "text",
-        "label": "Your message",
-        "required": true
-      }
-    ],
-    "outputs": [
-      {
-        "kind": "text",
-        "label": "Sent confirmation"
-      }
-    ],
-    "states": {
-      "idle": "Three labelled fields with the send action reading 'Write your message' at lower",
-      "working": "Sending…",
-      "success": "An inline success status line naming when to expect a reply",
-      "error": "An inline error line by the field that is missing",
-      "empty": "No status line before sending"
-    },
-    "validation": [
-      {
-        "id": "email",
-        "rule": "a valid email address",
-        "message": "Add your email so we can reply"
-      }
-    ],
-    "limits": {
-      "maxInputBytes": 20000,
-      "notes": "The message travels through the site's own contact endpoint"
-    },
-    "telemetry": [
-      "cta-click"
-    ]
-  }
-],
-  "toolSpecs": [
-  {
-    "id": "audio-joiner",
-    "title": "Audio Joiner",
-    "jtbd": "Joins two or more audio files the visitor opens, in the order chosen, into one exported audio file, processed in-browser with ffmpeg or Web Audio decode-and-concatenate.",
-    "inputs": [
-      {
-        "id": "source",
-        "kind": "file",
-        "label": "Audio files",
-        "required": true,
-        "multiple": true,
-        "typical": {
-          "kind": "speech",
-          "profile": "two or three short mp3 or wav clips the visitor has on hand"
-        }
-      }
-    ],
-    "output": {
-      "label": "Merged audio",
-      "description": "One continuous audio file the visitor downloads, with its total duration shown beside the waveform"
-    },
-    "acceptance": [
-      {
-        "id": "basic-join",
-        "given": {},
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "merged.mp3"
-          },
-          {
-            "kind": "contains",
-            "value": "Download"
-          }
-        ],
-        "files": {
-          "source": {
-            "name": "shipsite-test-music.wav",
-            "mimeType": "audio/wav",
-            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
-          }
-        }
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Files are decoded and joined in the browser; nothing is uploaded."
   },
-  {
-    "id": "audio-cutter",
-    "title": "Audio Cutter",
-    "jtbd": "Cuts a selected time range out of an audio or video file the visitor opens, using in-browser ffmpeg, with optional fade in and fade out, and exports the cut as mp3, wav, m4r or the source format.",
-    "inputs": [
-      {
-        "id": "source",
-        "kind": "file",
-        "label": "Audio or video file",
-        "required": true,
-        "typical": {
-          "kind": "song",
-          "profile": "a song or video a few minutes long"
-        }
-      }
-    ],
-    "output": {
-      "label": "Cut audio",
-      "description": "The chosen range as a downloadable file, with its range and duration shown on the waveform"
-    },
-    "acceptance": [
-      {
-        "id": "basic-cut",
-        "given": {},
-        "expect": [
+  "routeCompositions": {
+    "/audio-joiner/": {
+      "root": {
+        "type": "shell",
+        "children": [
           {
-            "kind": "contains",
-            "value": "Download"
-          }
-        ],
-        "files": {
-          "source": {
-            "name": "shipsite-test-music.wav",
-            "mimeType": "audio/wav",
-            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
-          }
-        }
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The file is cut in the browser; nothing is uploaded."
-  },
-  {
-    "id": "mp3-converter",
-    "title": "MP3 Converter",
-    "jtbd": "Converts an audio file the visitor opens between mp3, wav, m4a, flac and ogg at a chosen bitrate or sample rate, including extracting the audio track of a video file the visitor opens as the chosen format, processed in-browser with ffmpeg.",
-    "inputs": [
-      {
-        "id": "source",
-        "kind": "file",
-        "label": "Audio or video file",
-        "required": true,
-        "typical": {
-          "kind": "song",
-          "profile": "an audio or video file in any common format"
-        }
-      },
-      {
-        "id": "format",
-        "kind": "select",
-        "label": "Convert to",
-        "required": true,
-        "options": [
-          {
-            "value": "mp3",
-            "label": "MP3"
+            "type": "nav"
           },
           {
-            "value": "wav",
-            "label": "WAV"
+            "type": "hero",
+            "variant": "one compact centred line reading as this page's tool title",
+            "emphasis": "lead"
           },
           {
-            "value": "m4a",
-            "label": "M4A"
+            "type": "tool",
+            "variant": "the desk card, preset for joining",
+            "label": "Audio Joiner",
+            "capability": "audio-joiner",
+            "motion": "result waveform bars rise on completion"
           },
           {
-            "value": "flac",
-            "label": "FLAC"
+            "type": "steps",
+            "variant": "numbered at text size, one heading and one sentence each",
+            "source": "how-to"
           },
           {
-            "value": "ogg",
-            "label": "OGG"
+            "type": "prose",
+            "source": "formats"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "one quiet closing band whose single action scrolls to the to",
+            "label": "Join your files now"
+          },
+          {
+            "type": "footer"
           }
         ]
       }
-    ],
-    "output": {
-      "label": "Converted audio",
-      "description": "The file in the chosen format with its new size shown, ready to download"
     },
-    "acceptance": [
-      {
-        "id": "basic-convert",
-        "given": {
-          "format": "mp3"
-        },
-        "expect": [
+    "/audio-cutter/": {
+      "root": {
+        "type": "shell",
+        "children": [
           {
-            "kind": "contains",
-            "value": "Download"
-          }
-        ],
-        "files": {
-          "source": {
-            "name": "shipsite-test-music.wav",
-            "mimeType": "audio/wav",
-            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
-          }
-        }
-      },
-      {
-        "id": "video-track",
-        "given": {
-          "format": "mp3"
-        },
-        "expect": [
+            "type": "nav"
+          },
           {
-            "kind": "contains",
-            "value": "Download"
+            "type": "hero",
+            "variant": "one compact centred line reading as this page's tool title",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "the desk card with range handles on the waveform",
+            "label": "Audio Cutter",
+            "capability": "audio-cutter",
+            "motion": "the selected range tint deepens as the handles move"
+          },
+          {
+            "type": "steps",
+            "source": "how-to"
+          },
+          {
+            "type": "cards",
+            "variant": "plain titled rows for the export formats",
+            "source": "formats"
+          },
+          {
+            "type": "cards",
+            "variant": "plain titled rows, the use as the heading",
+            "source": "uses"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "one quiet closing band whose single action scrolls to the to",
+            "label": "Cut your audio now"
+          },
+          {
+            "type": "footer"
           }
-        ],
-        "files": {
-          "source": {
-            "name": "screen-recording.mp4",
-            "mimeType": "video/mp4",
-            "base64": "AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDE="
-          }
-        }
+        ]
       }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Conversion runs in the browser; the file never leaves the device."
+    },
+    "/mp3-converter/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact centred line reading as this page's tool title",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "the desk card with the format select inline",
+            "label": "MP3 Converter",
+            "capability": "mp3-converter",
+            "motion": "the result row enters with a short opacity rise"
+          },
+          {
+            "type": "steps",
+            "source": "how-to"
+          },
+          {
+            "type": "prose",
+            "source": "formats"
+          },
+          {
+            "type": "prose",
+            "source": "video-extract"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "one quiet closing band whose single action scrolls to the to",
+            "label": "Convert your file now"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/vocal-remover/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact centred line reading as this page's tool title",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "the desk card; the result carries an A–B compare against the",
+            "label": "Vocal Remover",
+            "capability": "vocal-remover",
+            "motion": "the reduced-vocal waveform draws over the faded original"
+          },
+          {
+            "type": "steps",
+            "source": "how-to"
+          },
+          {
+            "type": "cards",
+            "variant": "plain titled rows, the trade-off as the heading",
+            "source": "free-vs-fast"
+          },
+          {
+            "type": "cards",
+            "source": "who-this-suits"
+          },
+          {
+            "type": "prose",
+            "source": "limits"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "prose",
+            "source": "closing"
+          },
+          {
+            "type": "actions",
+            "variant": "one quiet closing band whose single action scrolls to the to",
+            "label": "Reduce the vocals now"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/noise-remover/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact centred line reading as this page's tool title",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "the desk card with the strength slider under More options",
+            "label": "Noise Remover",
+            "capability": "noise-remover",
+            "motion": "the cleaned waveform draws beside the faded original"
+          },
+          {
+            "type": "steps",
+            "source": "how-to"
+          },
+          {
+            "type": "cards",
+            "variant": "plain titled rows, the noise type as the heading",
+            "source": "what-it-handles"
+          },
+          {
+            "type": "cards",
+            "source": "use-cases"
+          },
+          {
+            "type": "prose",
+            "source": "closing"
+          },
+          {
+            "type": "actions",
+            "variant": "one quiet closing band whose single action scrolls to the to",
+            "label": "Clean your audio now"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/audio-invert/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact centred line reading as this page's tool title",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "the desk card preset for this page's job: the polarity-inver",
+            "label": "Audio Invert",
+            "capability": "vocal-remover",
+            "motion": "the inverted waveform mirrors over the original"
+          },
+          {
+            "type": "prose",
+            "source": "why-invert"
+          },
+          {
+            "type": "steps",
+            "source": "how-to"
+          },
+          {
+            "type": "prose",
+            "source": "closing"
+          },
+          {
+            "type": "actions",
+            "variant": "one quiet closing band whose single action scrolls to the to",
+            "label": "Invert a channel now"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact centred line reading as the page's title",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "what-we-collect"
+          },
+          {
+            "type": "prose",
+            "source": "cookies"
+          },
+          {
+            "type": "prose",
+            "source": "contact"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact centred line reading as the page's title",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "form",
+                "variant": "three labelled fields and one solid send action, the status",
+                "span": 7,
+                "capability": "contact-message",
+                "children": [
+                  {
+                    "type": "input",
+                    "label": "Your name",
+                    "name": "name",
+                    "required": true,
+                    "inputType": "text"
+                  },
+                  {
+                    "type": "input",
+                    "label": "Your email",
+                    "name": "email",
+                    "required": true,
+                    "inputType": "email"
+                  },
+                  {
+                    "type": "textarea",
+                    "label": "Your message",
+                    "name": "message",
+                    "required": true
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "collapse": "stack",
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "what-to-write"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "what-we-cannot-help"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact centred line reading as the page's title",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "what-the-service-is"
+          },
+          {
+            "type": "prose",
+            "source": "your-content"
+          },
+          {
+            "type": "prose",
+            "source": "acceptable-use"
+          },
+          {
+            "type": "prose",
+            "source": "no-warranty"
+          },
+          {
+            "type": "prose",
+            "source": "liability"
+          },
+          {
+            "type": "prose",
+            "source": "changes"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact centred line reading as the page's title",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "what-we-store"
+          },
+          {
+            "type": "prose",
+            "source": "browser-storage"
+          },
+          {
+            "type": "prose",
+            "source": "third-parties"
+          },
+          {
+            "type": "prose",
+            "source": "controlling-cookies"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact centred line that reads as the site's name, noth",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "the desk card: one full-width drop zone with a waveform-tick",
+            "label": "Audio Joiner",
+            "capability": "audio-joiner",
+            "motion": "the result waveform's bars rise from the baseline when the m"
+          },
+          {
+            "type": "prose",
+            "variant": "the short answer set as one lede directly under the tool",
+            "source": "about-tools",
+            "emphasis": "normal"
+          },
+          {
+            "type": "cards",
+            "variant": "six plain titled rows, each with a one-line job description",
+            "source": "tool-index",
+            "collapse": "stack"
+          },
+          {
+            "type": "group",
+            "variant": "two columns: privacy explanation beside the desk photograph",
+            "children": [
+              {
+                "type": "media",
+                "variant": "the desk photograph set to the column width with rounded cor",
+                "source": "about-tools"
+              }
+            ]
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "one quiet closing band whose single action says the tool's o",
+            "label": "Merge audio files now"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/audio-speed-changer/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact centred line reading as this page's tool title",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "the desk card preset for this page's job: the speed-and-pitch desk",
+            "label": "Speed Changer",
+            "capability": "pitch-speed-changer",
+            "motion": "the tempo readout counts up as the slider moves"
+          },
+          {
+            "type": "prose",
+            "source": "why-invert"
+          },
+          {
+            "type": "steps",
+            "source": "how-to"
+          },
+          {
+            "type": "prose",
+            "source": "closing"
+          },
+          {
+            "type": "actions",
+            "variant": "one quiet closing band whose single action scrolls to the to",
+            "label": "Invert a channel now"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/join-2-mp3-songs/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact centred line reading as this page's tool title",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "the desk card preset for this page's job: the two-file join desk",
+            "label": "Join 2 Songs",
+            "capability": "audio-joiner",
+            "motion": "the merged waveform draws on completion"
+          },
+          {
+            "type": "prose",
+            "source": "why-invert"
+          },
+          {
+            "type": "steps",
+            "source": "how-to"
+          },
+          {
+            "type": "prose",
+            "source": "closing"
+          },
+          {
+            "type": "actions",
+            "variant": "one quiet closing band whose single action scrolls to the to",
+            "label": "Invert a channel now"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
   },
-  {
-    "id": "vocal-remover",
-    "title": "Vocal Remover",
-    "jtbd": "Reduces the center-channel vocals of a stereo song file the visitor opens, in the browser, by phase-inverted center-channel cancellation (including polarity inversion of a channel as on the site's /audio-invert/ tool), and exports the resul",
-    "inputs": [
-      {
-        "id": "source",
-        "kind": "file",
-        "label": "Stereo song file",
-        "required": true,
-        "typical": {
-          "kind": "song",
-          "profile": "a stereo song file"
-        }
-      }
-    ],
-    "output": {
-      "label": "Reduced-vocal audio",
-      "description": "The instrumental-leaning result as WAV or MP3, judged by an A-B play against the original"
-    },
-    "acceptance": [
-      {
-        "id": "basic-reduce",
-        "given": {},
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Download"
-          }
+  "capabilities": [
+    {
+      "id": "contact-message",
+      "title": "Contact Music Tools",
+      "summary": "Composes the visitor's message into the site's contact form and confirms it was sent with an inline status line.",
+      "operation": "text-transform",
+      "params": {
+        "pipeline": [
+          "strip-html"
         ],
-        "files": {
-          "source": {
-            "name": "shipsite-test-music.wav",
-            "mimeType": "audio/wav",
-            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
-          }
-        }
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The reduction runs on the device; nothing is uploaded."
-  },
-  {
-    "id": "pitch-speed-changer",
-    "title": "Pitch and Speed Changer",
-    "jtbd": "Changes the musical pitch of an audio file the visitor opens by a chosen number of semitones without changing its tempo, or its playback speed by a factor between 0.25x and 4x without changing pitch, processed in the visitor's browser.",
-    "inputs": [
-      {
-        "id": "source",
-        "kind": "file",
-        "label": "Audio file",
-        "required": true,
-        "typical": {
-          "kind": "song",
-          "profile": "an audio file the visitor wants retuned or retimed"
-        }
+        "sourceInput": "message"
       },
-      {
-        "id": "semitones",
-        "kind": "number",
-        "label": "Semitones"
-      },
-      {
-        "id": "speed",
-        "kind": "number",
-        "label": "Speed factor"
-      }
-    ],
-    "output": {
-      "label": "Adjusted audio",
-      "description": "The retuned or retimed file with the applied semitones or speed factor shown, ready to download"
-    },
-    "acceptance": [
-      {
-        "id": "basic-speed",
-        "given": {
-          "speed": "1.5"
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Only what the visitor types is sent; it reaches the site's owner.",
+      "inputs": [
+        {
+          "id": "name",
+          "kind": "text",
+          "label": "Your name",
+          "required": true
         },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Download"
-          }
-        ],
-        "files": {
-          "source": {
-            "name": "shipsite-test-music.wav",
-            "mimeType": "audio/wav",
-            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
-          }
+        {
+          "id": "message",
+          "kind": "text",
+          "label": "Your message",
+          "required": true
         }
+      ],
+      "outputs": [
+        {
+          "kind": "text",
+          "label": "Sent confirmation"
+        }
+      ],
+      "states": {
+        "idle": "Three labelled fields with the send action reading 'Write your message' at lower",
+        "working": "Sending…",
+        "success": "An inline success status line naming when to expect a reply",
+        "error": "An inline error line by the field that is missing",
+        "empty": "No status line before sending"
       },
-      {
-        "id": "basic-pitch",
-        "given": {
-          "semitones": "2"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Download"
-          }
-        ],
-        "files": {
-          "source": {
-            "name": "shipsite-test-music.wav",
-            "mimeType": "audio/wav",
-            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+      "validation": [
+        {
+          "id": "email",
+          "rule": "a valid email address",
+          "message": "Add your email so we can reply"
+        }
+      ],
+      "limits": {
+        "maxInputBytes": 20000,
+        "notes": "The message travels through the site's own contact endpoint"
+      },
+      "telemetry": [
+        "cta-click"
+      ]
+    }
+  ],
+  "toolSpecs": [
+    {
+      "id": "audio-joiner",
+      "title": "Audio Joiner",
+      "jtbd": "Joins two or more audio files the visitor opens, in the order chosen, into one exported audio file, processed in-browser with ffmpeg or Web Audio decode-and-concatenate.",
+      "inputs": [
+        {
+          "id": "source",
+          "kind": "file",
+          "label": "Audio files",
+          "required": true,
+          "multiple": true,
+          "typical": {
+            "kind": "speech",
+            "profile": "two or three short mp3 or wav clips the visitor has on hand"
           }
         }
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The change runs in the visitor's browser; nothing is uploaded."
-  },
-  {
-    "id": "noise-remover",
-    "title": "Noise Remover",
-    "jtbd": "Reduces steady background noise such as hiss, hum and wind in an audio file the visitor opens using in-browser ffmpeg noise filters with adjustable strength, and exports the cleaned audio.",
-    "inputs": [
-      {
-        "id": "source",
-        "kind": "file",
-        "label": "Audio file",
-        "required": true,
-        "typical": {
-          "kind": "speech",
-          "profile": "a voice recording with steady background hiss, hum or wind"
+      ],
+      "output": {
+        "label": "Merged audio",
+        "description": "One continuous audio file the visitor downloads, with its total duration shown beside the waveform"
+      },
+      "acceptance": [
+        {
+          "id": "basic-join",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "merged.mp3"
+            },
+            {
+              "kind": "contains",
+              "value": "Download"
+            }
+          ],
+          "files": {
+            "source": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
+          }
         }
-      }
-    ],
-    "output": {
-      "label": "Cleaned audio",
-      "description": "The cleaned file, judged by a before/after A-B play, ready to download"
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Files are decoded and joined in the browser; nothing is uploaded."
     },
-    "acceptance": [
-      {
-        "id": "basic-clean",
-        "given": {},
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Download"
-          }
-        ],
-        "files": {
-          "source": {
-            "name": "shipsite-test-music.wav",
-            "mimeType": "audio/wav",
-            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+    {
+      "id": "audio-cutter",
+      "title": "Audio Cutter",
+      "jtbd": "Cuts a selected time range out of an audio or video file the visitor opens, using in-browser ffmpeg, with optional fade in and fade out, and exports the cut as mp3, wav, m4r or the source format.",
+      "inputs": [
+        {
+          "id": "source",
+          "kind": "file",
+          "label": "Audio or video file",
+          "required": true,
+          "typical": {
+            "kind": "song",
+            "profile": "a song or video a few minutes long"
           }
         }
-      }
+      ],
+      "output": {
+        "label": "Cut audio",
+        "description": "The chosen range as a downloadable file, with its range and duration shown on the waveform"
+      },
+      "acceptance": [
+        {
+          "id": "basic-cut",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Download"
+            }
+          ],
+          "files": {
+            "source": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
+          }
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The file is cut in the browser; nothing is uploaded."
+    },
+    {
+      "id": "mp3-converter",
+      "title": "MP3 Converter",
+      "jtbd": "Converts an audio file the visitor opens between mp3, wav, m4a, flac and ogg at a chosen bitrate or sample rate, including extracting the audio track of a video file the visitor opens as the chosen format, processed in-browser with ffmpeg.",
+      "inputs": [
+        {
+          "id": "source",
+          "kind": "file",
+          "label": "Audio or video file",
+          "required": true,
+          "typical": {
+            "kind": "song",
+            "profile": "an audio or video file in any common format"
+          }
+        },
+        {
+          "id": "format",
+          "kind": "select",
+          "label": "Convert to",
+          "required": true,
+          "options": [
+            {
+              "value": "mp3",
+              "label": "MP3"
+            },
+            {
+              "value": "wav",
+              "label": "WAV"
+            },
+            {
+              "value": "m4a",
+              "label": "M4A"
+            },
+            {
+              "value": "flac",
+              "label": "FLAC"
+            },
+            {
+              "value": "ogg",
+              "label": "OGG"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "Converted audio",
+        "description": "The file in the chosen format with its new size shown, ready to download"
+      },
+      "acceptance": [
+        {
+          "id": "basic-convert",
+          "given": {
+            "format": "mp3"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Download"
+            }
+          ],
+          "files": {
+            "source": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
+          }
+        },
+        {
+          "id": "video-track",
+          "given": {
+            "format": "mp3"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Download"
+            }
+          ],
+          "files": {
+            "source": {
+              "name": "screen-recording.mp4",
+              "mimeType": "video/mp4",
+              "base64": "AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDE="
+            }
+          }
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Conversion runs in the browser; the file never leaves the device."
+    },
+    {
+      "id": "vocal-remover",
+      "title": "Vocal Remover",
+      "jtbd": "Reduces the center-channel vocals of a stereo song file the visitor opens, in the browser, by phase-inverted center-channel cancellation (including polarity inversion of a channel as on the site's /audio-invert/ tool), and exports the resul",
+      "inputs": [
+        {
+          "id": "source",
+          "kind": "file",
+          "label": "Stereo song file",
+          "required": true,
+          "typical": {
+            "kind": "song",
+            "profile": "a stereo song file"
+          }
+        }
+      ],
+      "output": {
+        "label": "Reduced-vocal audio",
+        "description": "The instrumental-leaning result as WAV or MP3, judged by an A-B play against the original"
+      },
+      "acceptance": [
+        {
+          "id": "basic-reduce",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Download"
+            }
+          ],
+          "files": {
+            "source": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
+          }
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The reduction runs on the device; nothing is uploaded."
+    },
+    {
+      "id": "pitch-speed-changer",
+      "title": "Pitch and Speed Changer",
+      "jtbd": "Changes the musical pitch of an audio file the visitor opens by a chosen number of semitones without changing its tempo, or its playback speed by a factor between 0.25x and 4x without changing pitch, processed in the visitor's browser.",
+      "inputs": [
+        {
+          "id": "source",
+          "kind": "file",
+          "label": "Audio file",
+          "required": true,
+          "typical": {
+            "kind": "song",
+            "profile": "an audio file the visitor wants retuned or retimed"
+          }
+        },
+        {
+          "id": "semitones",
+          "kind": "number",
+          "label": "Semitones"
+        },
+        {
+          "id": "speed",
+          "kind": "number",
+          "label": "Speed factor"
+        }
+      ],
+      "output": {
+        "label": "Adjusted audio",
+        "description": "The retuned or retimed file with the applied semitones or speed factor shown, ready to download"
+      },
+      "acceptance": [
+        {
+          "id": "basic-speed",
+          "given": {
+            "speed": "1.5"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Download"
+            }
+          ],
+          "files": {
+            "source": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
+          }
+        },
+        {
+          "id": "basic-pitch",
+          "given": {
+            "semitones": "2"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Download"
+            }
+          ],
+          "files": {
+            "source": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
+          }
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The change runs in the visitor's browser; nothing is uploaded."
+    },
+    {
+      "id": "noise-remover",
+      "title": "Noise Remover",
+      "jtbd": "Reduces steady background noise such as hiss, hum and wind in an audio file the visitor opens using in-browser ffmpeg noise filters with adjustable strength, and exports the cleaned audio.",
+      "inputs": [
+        {
+          "id": "source",
+          "kind": "file",
+          "label": "Audio file",
+          "required": true,
+          "typical": {
+            "kind": "speech",
+            "profile": "a voice recording with steady background hiss, hum or wind"
+          }
+        }
+      ],
+      "output": {
+        "label": "Cleaned audio",
+        "description": "The cleaned file, judged by a before/after A-B play, ready to download"
+      },
+      "acceptance": [
+        {
+          "id": "basic-clean",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Download"
+            }
+          ],
+          "files": {
+            "source": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
+          }
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The file is filtered on the device; nothing is uploaded."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [
+      "file-transform"
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The file is filtered on the device; nothing is uploaded."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["file-transform"],"toolPromises":["Joins two or more audio files the visitor opens, in the order chosen, into one exported audio file, processed in-browser with ffmpeg or Web Audio decode-and-concatenate.","Cuts a selected time range out of an audio or video file the visitor opens, using in-browser ffmpeg, with optional fade in and fade out, and exports the cut as mp3, wav, m4r or the source format.","Converts an audio file the visitor opens between mp3, wav, m4a, flac and ogg at a chosen bitrate or sample rate, including extracting the audio track of a video file the visitor opens as the chosen format, processed in-browser with ffmpeg.","Reduces the center-channel vocals of a stereo song file the visitor opens, in the browser, by phase-inverted center-channel cancellation (including polarity inversion of a channel as on the site's /audio-invert/ tool), and exports the result.","Changes the musical pitch of an audio file the visitor opens by a chosen number of semitones without changing its tempo, or its playback speed by a factor between 0.25x and 4x without changing pitch, processed in the visitor's browser.","Reduces steady background noise such as hiss, hum and wind in an audio file the visitor opens using in-browser ffmpeg noise filters with adjustable strength, and exports the cleaned audio."],"requiresAuth":false,"requiresBilling":false},
+    "toolPromises": [
+      "Joins two or more audio files the visitor opens, in the order chosen, into one exported audio file, processed in-browser with ffmpeg or Web Audio decode-and-concatenate.",
+      "Cuts a selected time range out of an audio or video file the visitor opens, using in-browser ffmpeg, with optional fade in and fade out, and exports the cut as mp3, wav, m4r or the source format.",
+      "Converts an audio file the visitor opens between mp3, wav, m4a, flac and ogg at a chosen bitrate or sample rate, including extracting the audio track of a video file the visitor opens as the chosen format, processed in-browser with ffmpeg.",
+      "Reduces the center-channel vocals of a stereo song file the visitor opens, in the browser, by phase-inverted center-channel cancellation (including polarity inversion of a channel as on the site's /audio-invert/ tool), and exports the result.",
+      "Changes the musical pitch of an audio file the visitor opens by a chosen number of semitones without changing its tempo, or its playback speed by a factor between 0.25x and 4x without changing pitch, processed in the visitor's browser.",
+      "Reduces steady background noise such as hiss, hum and wind in an audio file the visitor opens using in-browser ffmpeg noise filters with adjustable strength, and exports the cleaned audio."
+    ],
+    "requiresAuth": false,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
   "freeFirstLaunch": null,
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "3bbfd12ce5975ad638ddaf9dc1e03ed6ce07c7c5a7cd218d9b0805780fd34248",
   "assetPlan": [
-  {
-    "path": "/images/how-it-works-desk.png",
-    "subject": "A person wearing headphones works at a laptop showing an audio editing timeline, in a dim room",
-    "purpose": "",
-    "alt": "A person wearing headphones works at a laptop showing an audio editing timeline in a dim room",
-    "source": "https://images.pexels.com/photos/14413111/pexels-photo-14413111.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/man-in-headphones-using-laptop-14413111/",
-    "license": "pexels-license",
-    "attribution": "Nina zeynep güler 🦕 zz via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "about-tools",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "set beside the privacy prose at the column's width, cut into a wide slab with the card radius so it reads as part of the desk card family, no frame line",
-    "shape": "wide 3:2 slab with 14px rounded corners",
-    "caption": "Working late with headphones on and an audio timeline on screen — the room most visitors run these tools from."
-  }
-],
+    {
+      "path": "/images/how-it-works-desk.png",
+      "subject": "A person wearing headphones works at a laptop showing an audio editing timeline, in a dim room",
+      "purpose": "",
+      "alt": "A person wearing headphones works at a laptop showing an audio editing timeline in a dim room",
+      "source": "https://images.pexels.com/photos/14413111/pexels-photo-14413111.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/man-in-headphones-using-laptop-14413111/",
+      "license": "pexels-license",
+      "attribution": "Nina zeynep güler 🦕 zz via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "about-tools",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "set beside the privacy prose at the column's width, cut into a wide slab with the card radius so it reads as part of the desk card family, no frame line",
+      "shape": "wide 3:2 slab with 14px rounded corners",
+      "caption": "Working late with headphones on and an audio timeline on screen — the room most visitors run these tools from."
+    }
+  ],
   "recipeCss": ":root{--background:#101d1f;--surface:#1a2e31;--surface-alt:#213a3d;--text:#edf3f0;--text-soft:#9db8b2;--accent:#ff6b5e;--on-accent:#201011;--line:#2c464a;--radius:14px;--radius-btn:10px;--bg:var(--background);--fg:var(--text);}body{background:var(--background);color:var(--text);font-family:'Onest','Helvetica Neue',Arial,sans-serif;line-height:1.6;}h1,h2,h3{font-family:'Gabarito','Trebuchet MS',sans-serif;font-weight:700;letter-spacing:-0.01em;line-height:1.15;}a{color:var(--accent);}::selection{background:var(--accent);color:var(--on-accent);}:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}button.ss-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--radius-btn);min-height:48px;padding:12px 24px;font-weight:600;font-size:17px;cursor:pointer;transition:filter 150ms ease,transform 100ms ease;}button.ss-primary:hover{filter:brightness(1.08);}button.ss-primary:active{filter:brightness(0.92);transform:translateY(1px);}button.ss-primary[aria-disabled='true']{filter:contrast(0.62) brightness(0.82);cursor:not-allowed;transform:none;}button.ss-secondary, a.ss-secondary{background:transparent;color:var(--text);text-decoration:underline;text-underline-offset:3px;border-radius:var(--radius-btn);min-height:44px;}.ss-drop{background:var(--surface);border:2px dashed var(--line);border-radius:var(--radius);transition:border-color 150ms ease,background 150ms ease;}.ss-drop:hover{border-color:var(--accent);}.ss-drop.is-dragover{border-color:var(--accent);background:var(--surface-alt);}.ss-field input,.ss-field select,.ss-field textarea{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:var(--radius-btn);min-height:48px;padding:10px 14px;}input[type='range']{accent-color:var(--accent);min-height:44px;}.wave-tick{display:inline-block;width:22px;height:12px;background:linear-gradient(90deg,var(--accent) 0 3px,transparent 3px 6px,var(--text-soft) 6px 9px,transparent 9px 12px,var(--accent) 12px 15px,transparent 15px 18px,var(--text-soft) 18px 21px,transparent 21px);background-size:3px 100%;background-repeat:no-repeat;opacity:0.9;}.wave-progress{height:8px;border-radius:4px;background:var(--surface-alt);position:relative;overflow:hidden;}.wave-progress>i{position:absolute;inset:0 auto 0 0;background:repeating-linear-gradient(90deg,var(--accent) 0 3px,transparent 3px 7px);width:0;transition:width 300ms ease;}@media (prefers-reduced-motion: reduce){*{transition-duration:0.01ms !important;animation-duration:0.01ms !important;}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "contact-message",
-    "audio-joiner",
-    "audio-cutter",
-    "mp3-converter",
-    "vocal-remover",
-    "pitch-speed-changer",
-    "noise-remover"
+    "executableCapabilityIds": [
+      "contact-message",
+      "audio-joiner",
+      "audio-cutter",
+      "mp3-converter",
+      "vocal-remover",
+      "pitch-speed-changer",
+      "noise-remover"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Onest:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Gabarito:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Onest:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Gabarito:wght@400;700&display=swap"],
   "ogImage": "/images/how-it-works-desk.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Tools",
-    "links": [
-      {
-        "label": "Audio Joiner",
-        "href": "/audio-joiner/"
-      },
-      {
-        "label": "Audio Cutter",
-        "href": "/audio-cutter/"
-      },
-      {
-        "label": "MP3 Converter",
-        "href": "/mp3-converter/"
-      },
-      {
-        "label": "Vocal Remover",
-        "href": "/vocal-remover/"
-      },
-      {
-        "label": "Noise Remover",
-        "href": "/noise-remover/"
-      },
-      {
-        "label": "Audio Invert",
-        "href": "/audio-invert/"
-      }
-    ]
-  },
-  {
-    "title": "Site",
-    "links": [
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "Legal",
-    "links": [
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookies",
-        "href": "/cookies/"
-      }
-    ]
-  }
-],
+    {
+      "title": "Tools",
+      "links": [
+        {
+          "label": "Audio Joiner",
+          "href": "/audio-joiner/"
+        },
+        {
+          "label": "Audio Cutter",
+          "href": "/audio-cutter/"
+        },
+        {
+          "label": "MP3 Converter",
+          "href": "/mp3-converter/"
+        },
+        {
+          "label": "Vocal Remover",
+          "href": "/vocal-remover/"
+        },
+        {
+          "label": "Noise Remover",
+          "href": "/noise-remover/"
+        },
+        {
+          "label": "Audio Invert",
+          "href": "/audio-invert/"
+        },
+        {
+          "label": "Speed Changer",
+          "href": "/audio-speed-changer/"
+        },
+        {
+          "label": "Join 2 Songs",
+          "href": "/join-2-mp3-songs/"
+        }
+      ]
+    },
+    {
+      "title": "Site",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
   "footerNote": "Music Tools is an independent, free collection; your files are processed in your own browser and never uploaded. It is not affiliated with vocalremover.org or any other tool site. In-page ads keep the tools free."
 }

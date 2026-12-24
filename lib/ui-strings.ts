@@ -149,18 +149,19 @@ const primary = {
   playKaraoke: "Play karaoke",
   pauseKaraoke: "Pause karaoke",
   volumeKaraoke: "Karaoke volume",
-  exportKaraokeWav: "Export karaoke WAV",
+  exportKaraokeWav: "Download karaoke WAV",
   startOverKaraoke: "Make another karaoke track",
   karaokeHint: "The lead vocal steps back, the band stays — press play and sing along.",
   // Splitter exports (the download labels the tools show)
-  exportInstrumentalWav: "Export instrumental WAV",
-  exportVocalsWav: "Export vocals WAV",
+  exportInstrumentalWav: "Download instrumental WAV",
+  exportVocalsWav: "Download vocals WAV",
   // Single-track result (pitch and speed tools)
   resultTrack: "Result",
   playResult: "Play result",
   pauseResult: "Pause result",
   volumeResult: "Result volume",
-  exportWav: "Export WAV",
+  exportWav: "Download WAV",
+  downloadMerged: "Download merged.mp3",
   // Pitch changer
   pitchTool: "Pitch changer",
   stageShifting: "Shifting the pitch…",

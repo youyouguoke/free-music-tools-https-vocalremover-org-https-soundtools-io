@@ -2,7 +2,7 @@
   "title": "Music Tools Collection – 6 Free Online Audio Tools",
   "description": "A collection of free online audio tools that run in your browser: merge tracks with the audio joiner, trim audio, convert formats, reduce vocals or noise. No sign-up, nothing uploaded.",
   "h1": "Music Tools Collection",
-  "heroText": "Music Tools is a collection of six free online audio tools for the jobs that come up around sound files: joining tracks into one file, trimming a clip out of a longer recording, converting between formats, reducing vocals or background noise. Every tool runs entirely in your browser, so your files never leave your device, and none of them asks you to sign up.",
+  "heroText": "Music Tools is a collection of eight free online audio tools for the jobs that come up around sound files: joining tracks into one file, trimming a clip out of a longer recording, converting between formats, reducing vocals or background noise. Every tool runs entirely in your browser, so your files never leave your device, and none of them asks you to sign up.",
   "ctas": [
     {
       "label": "Merge audio files now",
@@ -73,7 +73,7 @@
   "faq": [
     {
       "question": "What is Music Tools?",
-      "answer": "A collection of six free online audio tools: an audio joiner, an audio cutter, an MP3 converter, a vocal remover, a noise remover and an audio inverter. Each one handles a single job with a file you open, and the whole site runs in your browser."
+      "answer": "A collection of eight free online audio tools: an audio joiner, an audio cutter, an MP3 converter, a vocal remover, a noise remover, an audio inverter, an audio speed changer and a two-song joiner. Each one handles a single job with a file you open, and the whole site runs in your browser."
     },
     {
       "question": "Are these audio tools really free?",
@@ -117,7 +117,7 @@
             "name": "What is Music Tools?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A collection of six free online audio tools: an audio joiner, an audio cutter, an MP3 converter, a vocal remover, a noise remover and an audio inverter. Each one handles a single job with a file you open, and the whole site runs in your browser."
+              "text": "A collection of eight free online audio tools: an audio joiner, an audio cutter, an MP3 converter, a vocal remover, a noise remover, an audio inverter, an audio speed changer and a two-song joiner. Each one handles a single job with a file you open, and the whole site runs in your browser."
             }
           },
           {

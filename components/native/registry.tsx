@@ -15,6 +15,8 @@ import NoiseReducerPage from "./NoiseReducerPage";
 import PrivacyPage from "./PrivacyPage";
 import TermsPage from "./TermsPage";
 import VocalRemoverPage from "./VocalRemoverPage";
+import SpeedChangerPage from "./SpeedChangerPage";
+import JoinTwoSongsPage from "./JoinTwoSongsPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -38,5 +40,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/privacy/": PrivacyPage,
   "/terms/": TermsPage,
   "/vocal-remover/": VocalRemoverPage,
+  "/audio-speed-changer/": SpeedChangerPage,
+  "/join-2-mp3-songs/": JoinTwoSongsPage,
 };
 

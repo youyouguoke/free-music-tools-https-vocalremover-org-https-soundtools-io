@@ -1,0 +1,69 @@
+{
+  "title": "Join 2 MP3 Songs Online Free – Merge Two Tracks | Music Tools",
+  "description": "Join two MP3 songs into one file in your browser, in order, with no upload and no sign-up. Free, exports WAV or MP3.",
+  "h1": "Join 2 MP3 songs online — into one file, in order",
+  "heroText": "Drop two songs in, and this page merges them back to back into a single file you can download. Both stay at their own tempo — nothing is stretched, faded or re-mixed.",
+  "ctas": [{ "label": "Join two songs now", "href": "/join-2-mp3-songs/", "primary": true }],
+  "sections": [
+    {
+      "id": "why-join",
+      "title": "What joining two songs gives you",
+      "body": "A join is the simplest thing you can do to two audio files, and often exactly what a playlist, a DJ warm-up set, a spoken intro before a track or a single continuous mix file needs: song A plays through, then song B starts, saved as one file. Nothing between them — no crossfade, no gap fill — so what you hear joined is what you get.\n\nFiles of different formats, sample rates and channel counts are fine: the joiner decodes each one and renders the pair to a common output, so an MP3 next to a WAV joins cleanly. The order you place them in is the order they play."
+    },
+    {
+      "id": "how-to",
+      "title": "How to join two songs",
+      "body": "1. **Add the first song.** Drop your first MP3 (or WAV, M4A, FLAC, OGG) onto the first panel.\n2. **Add the second song.** Same on the second panel. The swap button reverses the order if you drop them the wrong way round.\n3. **Join them.** One button merges the pair; a waveform shows the joined result so you can see where one ends and the other begins.\n4. **Download.** Export as MP3 (named from your first file) or WAV. Nothing was uploaded at any point — the merge happens in your browser."
+    },
+    {
+      "id": "closing",
+      "title": "Two files in, one file out",
+      "body": "The joiner handles more than two files too — add tracks one by one and it merges the whole list in order. For trimming before you join, the audio cutter on this site does it in the same browser, with the same no-upload rule."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will the joined file be an MP3?",
+      "answer": "Yes — the default export is an MP3 named after your first file, and WAV is there too if you want an uncompressed copy. Both formats keep the full audio of both songs with nothing in between."
+    },
+    {
+      "question": "What happens if the two songs have different bitrates or sample rates?",
+      "answer": "That is fine. Each file is decoded independently and rendered to one common output format, so a 128 kbps MP3 next to a 320 kbps MP3, or an MP3 next to a WAV, joins cleanly."
+    },
+    {
+      "question": "Can I add more than two songs?",
+      "answer": "Yes. The tool takes files one by one and merges the whole list in the order shown. Two is the common case, not the limit."
+    },
+    {
+      "question": "Is there a gap or crossfade between the songs?",
+      "answer": "No. The join is straight back to back: song A's last sample is followed directly by song B's first. If you want a fade or a gap, trim each track first in the audio cutter."
+    },
+    {
+      "question": "Do my songs get uploaded?",
+      "answer": "No. Decoding and merging run entirely in your browser, so neither file leaves your device."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "MP3 Song Joiner – Music Tools",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any (browser)",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock" },
+        "url": "https://freemusictools.net/join-2-mp3-songs/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "Will the joined file be an MP3?", "acceptedAnswer": { "@type": "Answer", "text": "Yes — the default export is an MP3 named after your first file, and WAV is there too if you want an uncompressed copy. Both formats keep the full audio of both songs with nothing in between." } },
+          { "@type": "Question", "name": "What happens if the two songs have different bitrates or sample rates?", "acceptedAnswer": { "@type": "Answer", "text": "That is fine. Each file is decoded independently and rendered to one common output format, so a 128 kbps MP3 next to a 320 kbps MP3, or an MP3 next to a WAV, joins cleanly." } },
+          { "@type": "Question", "name": "Can I add more than two songs?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The tool takes files one by one and merges the whole list in the order shown. Two is the common case, not the limit." } },
+          { "@type": "Question", "name": "Is there a gap or crossfade between the songs?", "acceptedAnswer": { "@type": "Answer", "text": "No. The join is straight back to back: song A's last sample is followed directly by song B's first. If you want a fade or a gap, trim each track first in the audio cutter." } },
+          { "@type": "Question", "name": "Do my songs get uploaded?", "acceptedAnswer": { "@type": "Answer", "text": "No. Decoding and merging run entirely in your browser, so neither file leaves your device." } }
+        ]
+      }
+    ]
+  }
+}
