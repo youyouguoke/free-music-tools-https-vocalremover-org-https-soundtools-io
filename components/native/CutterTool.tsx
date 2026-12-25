@@ -307,6 +307,10 @@ export default function CutterTool({
               placeholder={duration !== null ? fmtDuration(duration) : ""}
             />
           </div>
+
+          <details className="ss-tool-more">
+            <summary>{t.moreOptions}</summary>
+            <div className="tool-fields">
           <div className="tool-field">
             <label htmlFor="cfi">{t.cutterFadeIn}</label>
             <input
@@ -346,6 +350,8 @@ export default function CutterTool({
               <option value="source">{t.cutterSourceFmt}</option>
             </select>
           </div>
+            </div>
+          </details>
         </div>
 
         <RunButton
@@ -362,8 +368,7 @@ export default function CutterTool({
           busy={state === "working"}
           onRun={() => void cut()}
         />
-        <SampleExample t={t} onLoad={pick} />
-        {state === "working" ? <WorkingPanel stage={stage} progress={progress} /> : null}
+
         <ToolAlert message={error} />
 
         {result ? (
@@ -402,9 +407,15 @@ export default function CutterTool({
             />
           </div>
         ) : null}
+        {state === "working" ? <WorkingPanel stage={stage} progress={progress} /> : null}
       </div>
     </ToolSection>
   );
 
-  return embedded ? tool : tool;
+  return (
+    <>
+      {tool}
+      <SampleExample t={t} onLoad={pick} />
+    </>
+  );
 }

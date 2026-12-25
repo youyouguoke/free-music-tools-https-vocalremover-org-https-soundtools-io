@@ -158,7 +158,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
               </div>
               <p className="home-end">
                 <a className="text-link" href="#tool">
-                  {t.endAction}
+                  {t.endActionJoiner}
                 </a>
               </p>
             </div>

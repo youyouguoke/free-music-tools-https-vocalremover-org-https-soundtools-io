@@ -25,6 +25,7 @@ const primary = {
   startBody:
     "Everything runs in your browser — the file never leaves your device. Pick a song above and the result is yours in seconds.",
   endAction: "Split a song now",
+  endActionJoiner: "Merge the files now",
   openTool: "Open the {tool}",
   keyHint: "Next-door keys on the Camelot wheel — and the same number across letters — usually sit well together.",
   separateWorking: "Separating…",
@@ -283,6 +284,11 @@ const primary = {
   pitchSpeedRangeError: "Speed factor must be between 0.25 and 4.",
   pitchSpeedDone: "Done — play it back or download the WAV.",
   // Shared sample loader
+  moreOptions: "More options",
+  // Guide pages hand the reader to the tool's own page instead of embedding it
+  guideCtaBody:
+    "The joiner itself lives on the audio joiner page: drop two or more files there, put them in order and merge them right in your browser — nothing is uploaded.",
+  guideCtaAction: "Merge the files on the audio joiner page",
   exampleLoad: "Try a sample clip",
   exampleCredit: "Sample: \"Demo tone\", generated on your device by Music Tools — the site's own material, CC0 1.0 public domain. Free for any use, including commercial and adapted use; no attribution required. Nothing is downloaded.",
 } satisfies Record<string, string>;

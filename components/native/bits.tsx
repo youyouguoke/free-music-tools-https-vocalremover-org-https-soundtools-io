@@ -154,7 +154,7 @@ export function RunButton({
     <div className="capability-actions tool-run">
       <button
         type="button"
-        className="ss-primary primary"
+        className={!ready && !busy ? "ss-secondary" : "ss-primary primary"}
         aria-disabled={!ready || busy ? "true" : undefined}
         onClick={onRun}
       >

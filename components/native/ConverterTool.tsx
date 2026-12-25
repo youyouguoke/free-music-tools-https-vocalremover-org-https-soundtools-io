@@ -211,6 +211,9 @@ export default function ConverterTool({
               <option value="ogg">OGG</option>
             </select>
           </div>
+          <details className="ss-tool-more">
+            <summary>{t.moreOptions}</summary>
+            <div className="tool-fields">
           <div className="tool-field">
             <label htmlFor="vbr">{t.converterBitrate}</label>
             <select
@@ -239,6 +242,8 @@ export default function ConverterTool({
               <option value="48000">48000 Hz</option>
             </select>
           </div>
+          </div>
+          </details>
         </div>
 
         <RunButton
