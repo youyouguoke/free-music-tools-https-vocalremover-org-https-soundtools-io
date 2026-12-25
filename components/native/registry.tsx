@@ -40,7 +40,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/privacy/": PrivacyPage,
   "/terms/": TermsPage,
   "/vocal-remover/": VocalRemoverPage,
-  "/audio-speed-changer/": SpeedChangerPage,
+  "/speed-changer/": SpeedChangerPage,
   "/join-2-mp3-songs/": JoinTwoSongsPage,
 };
 

@@ -19,7 +19,7 @@ function fixturePath(tool) {
   return cands.find((c) => fs.existsSync(c)) || cands[0];
 }
 
-const ROUTES = ["/", "/audio-joiner/", "/audio-cutter/", "/mp3-converter/", "/vocal-remover/", "/noise-remover/", "/audio-invert/", "/audio-speed-changer/", "/join-2-mp3-songs/", "/contact/", "/privacy/", "/terms/", "/cookies/"];
+const ROUTES = ["/", "/audio-joiner/", "/audio-cutter/", "/mp3-converter/", "/vocal-remover/", "/noise-remover/", "/audio-invert/", "/speed-changer/", "/join-2-mp3-songs/", "/contact/", "/privacy/", "/terms/", "/cookies/"];
 const controls = [], downloads = [], overflow = [], consoleErrors = [], failedRequests = [];
 let realInput = [], share = null;
 const allOk = () => controls.every((c) => c.ok) && overflow.length === 0 && consoleErrors.length === 0 && failedRequests.length === 0 && downloads.every((d) => d.ok) && realInput.every((r) => r.ok);

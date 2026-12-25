@@ -204,8 +204,7 @@ import { handleApi } from "./backend/api.mjs";
 // onto one of the home page's tool sections, else the home page itself).
 const RETIRED_ROUTES = {
   "/pitch-changer": { pathname: "/", hash: "#pitch-changer" },
-  "/speed-changer": { pathname: "/", hash: "#audio-speed-changer" },
-  "/audio-speed-changer": { pathname: "/", hash: "#audio-speed-changer" },
+  "/audio-speed-changer": { pathname: "/speed-changer", hash: "" },
   "/karaoke-maker": { pathname: "/", hash: "#karaoke-maker" },
   "/bpm-finder": { pathname: "/", hash: "#bpm-finder" },
   "/song-key-finder": { pathname: "/", hash: "#song-key-finder" },

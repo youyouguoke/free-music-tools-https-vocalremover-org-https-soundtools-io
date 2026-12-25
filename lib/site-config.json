@@ -241,19 +241,19 @@
       "lastModified": "2026-12-24"
     },
     {
-      "path": "/audio-speed-changer/",
-      "contentKey": "audio-speed-changer",
+      "path": "/speed-changer/",
+      "contentKey": "speed-changer",
       "title": "Audio Speed Changer – Change Song Speed & Pitch Online Free | Music Tools",
       "description": "Change the speed or pitch of any audio file online, free and without uploading. Slow down or speed up a song in your browser.",
       "index": true,
-      "canonical": "/audio-invert/",
+      "canonical": "/speed-changer/",
       "navLabel": "Speed changer",
       "role": "tool",
       "routeArchetype": "article_guide",
       "indexPolicy": "index",
       "publicExposure": true,
       "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/audio-speed-changer/",
+      "compositionIdOrTemplateFamily": "route:/speed-changer/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
       "designIrHash": "bed9c4937c199d17bd03ade139abe4d3be62c1b13547ddfeee520ebdde3a32bd",
@@ -1063,7 +1063,7 @@
         ]
       }
     },
-    "/audio-speed-changer/": {
+    "/speed-changer/": {
       "root": {
         "type": "shell",
         "children": [
@@ -1648,7 +1648,7 @@
         },
         {
           "label": "Speed Changer",
-          "href": "/audio-speed-changer/"
+          "href": "/speed-changer/"
         },
         {
           "label": "Join 2 Songs",
@@ -1688,6 +1688,7 @@
   "analyticsTags": {
     "ga4": "G-N061TD7X2P",
     "clarity": "zwaidij8fv",
+    "gtm": "GTM-5FS8JXKT",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "freemusictools.net"

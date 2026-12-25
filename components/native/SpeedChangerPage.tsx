@@ -1,4 +1,4 @@
-// /audio-speed-changer/ — the pitch & speed changer owns the first screen.
+// /speed-changer/ — the pitch & speed changer owns the first screen.
 
 import { uiStringsFor } from "@/lib/ui-strings";
 import PitchSpeedTool from "./PitchSpeedTool";
