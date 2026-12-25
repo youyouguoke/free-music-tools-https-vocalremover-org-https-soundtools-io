@@ -14,11 +14,14 @@ export default function SampleExample({
   onLoad,
   name = "sample-clip.wav",
   twice = false,
+  credit,
 }: {
   t: UiStrings;
   onLoad: (file: File) => void;
   name?: string;
   twice?: boolean;
+  /** Override for the credit line, e.g. a short form when the full credit already shows on the page. */
+  credit?: string;
 }) {
   const [failed, setFailed] = useState(false);
   const load = useCallback(() => {
@@ -40,7 +43,7 @@ export default function SampleExample({
         {t.exampleLoad}
       </button>
       <p className="sample-credit" data-shipsite-example-credit>
-        {t.exampleCredit}
+        {credit ?? t.exampleCredit}
       </p>
       {failed ? (
         <p className="tool-alert" role="alert">

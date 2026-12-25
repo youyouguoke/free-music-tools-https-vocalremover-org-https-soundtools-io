@@ -32,6 +32,7 @@ export function SiteHeader({
     <header className="site-header">
       <SiteEvents />
       <div className="ss-container site-header-inner">
+        <a className="skip-link" href="#main">Skip to content</a>
         <a className="brand" href="/" aria-label="Music Tools home">
           {config.brandLogo ? (
             <img className="brand-logo" src={config.brandLogo} alt="" width={26} height={26} />

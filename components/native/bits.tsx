@@ -7,6 +7,7 @@
 import { type ReactNode, type RefObject } from "react";
 
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
+import { track } from "@/lib/shipsite-events";
 
 export type ToolState = "idle" | "ready" | "working" | "done" | "error";
 
@@ -288,12 +289,22 @@ export function TrackCard({
           </span>
         ) : null}
         {downloadHref && downloadLabel ? (
-          <a className="ss-secondary tool-export" href={downloadHref} download={downloadName ?? "result.wav"}>
+          <a
+            className="ss-secondary tool-export"
+            href={downloadHref}
+            download={downloadName ?? "result.wav"}
+            onClick={() => track("export", { format: (downloadName ?? "result.wav").split(".").pop() })}
+          >
             {downloadLabel}
           </a>
         ) : null}
         {mp3Href && mp3Label ? (
-          <a className="ss-secondary tool-export" href={mp3Href} download={mp3Name ?? "result.mp3"}>
+          <a
+            className="ss-secondary tool-export"
+            href={mp3Href}
+            download={mp3Name ?? "result.mp3"}
+            onClick={() => track("export", { format: (mp3Name ?? "result.mp3").split(".").pop() })}
+          >
             {mp3Label}
           </a>
         ) : mp3Make && mp3Label ? (
@@ -301,7 +312,10 @@ export function TrackCard({
             type="button"
             className="ss-secondary tool-export"
             aria-busy={mp3Busy || undefined}
-            onClick={mp3Make}
+            onClick={() => {
+              track("export", { format: "mp3" });
+              mp3Make();
+            }}
           >
             {mp3Busy ? t.mp3Preparing : mp3Label}
           </button>

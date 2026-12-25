@@ -54,6 +54,12 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                     <h2 id={headingId}>{section.title}</h2>
                     <p className="section-lede">{inlineMd(section.body)}</p>
                     {table ? <p className="tool-matrix-caption">{table.caption}</p> : null}
+                    {content.lastCheckedAt ? (
+                      <p className="table-checked">
+                        Last updated{" "}
+                        <time dateTime={content.lastCheckedAt}>{content.lastCheckedAt}</time>
+                      </p>
+                    ) : null}
                   </div>
                   {table ? (
                     <div className="tool-matrix">
@@ -86,7 +92,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                   ) : null}
                   {/* The noise reducer runs live on this page, under the matrix. */}
                   <div className="tool-bench">
-                    <PitchSpeedTool t={t} />
+                    <PitchSpeedTool t={t} credit={t.exampleCreditShort} />
                   </div>
                 </div>
               </section>

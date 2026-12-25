@@ -77,6 +77,8 @@ export type PageContent = {
   ctas: PageCta[];
   sections: PageSection[];
   faq?: { question: string; answer: string }[];
+  /** The date the page's facts were last checked, rendered as a visible marker where the page shows its tools. */
+  lastCheckedAt?: string;
   schema?: Record<string, unknown>;
   hero?: PageImage;
   gallery?: PageImage[];

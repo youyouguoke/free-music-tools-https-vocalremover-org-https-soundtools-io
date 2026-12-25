@@ -285,6 +285,7 @@ const primary = {
   // Shared sample loader
   exampleLoad: "Try a sample clip",
   exampleCredit: "Sample: \"Demo tone\", generated on your device by Music Tools — the site's own material, CC0 1.0 public domain. Free for any use, including commercial and adapted use; no attribution required. Nothing is downloaded.",
+  exampleCreditShort: "Sample: the same demo tone and CC0 terms as above.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

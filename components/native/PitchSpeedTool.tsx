@@ -24,7 +24,7 @@ import { RunButton, ToolAlert, ToolSection, TrackCard, WorkingPanel } from "./bi
 const MIN_SPEED = 0.25;
 const MAX_SPEED = 4;
 
-export default function PitchSpeedTool({ t }: { t: UiStrings }) {
+export default function PitchSpeedTool({ t, credit }: { t: UiStrings; credit?: string }) {
   const [file, setFile] = useState<File | null>(null);
   const [duration, setDuration] = useState<number | null>(null);
   const [semitones, setSemitones] = useState("0");
@@ -186,7 +186,7 @@ export default function PitchSpeedTool({ t }: { t: UiStrings }) {
           onRun={() => void run()}
         />
 
-        <SampleExample t={t} onLoad={pick} />
+        <SampleExample t={t} onLoad={pick} credit={credit} />
         {state === "working" ? <WorkingPanel stage={stage} progress={progress} /> : null}
         <ToolAlert message={error} />
 

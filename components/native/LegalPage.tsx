@@ -16,6 +16,9 @@ export default function LegalPage({ content, config }: NativeRouteProps) {
           {content.sections.map((section) => (
             <section className="legal-section" id={section.id} key={section.id}>
               <h2>{section.title}</h2>
+              {"body" in section && section.body ? (
+                <p>{inlineMd(section.body)}</p>
+              ) : null}
               {"items" in section && section.items ? (
                 <ul className="legal-list">
                   {section.items.map((item) => (
@@ -24,9 +27,7 @@ export default function LegalPage({ content, config }: NativeRouteProps) {
                     </li>
                   ))}
                 </ul>
-              ) : (
-                <p>{inlineMd(section.body)}</p>
-              )}
+              ) : null}
             </section>
           ))}
           {content.faq && content.faq.length > 0 ? (
