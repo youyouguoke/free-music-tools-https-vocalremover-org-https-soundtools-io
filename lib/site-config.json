@@ -1568,7 +1568,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": null,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1684,5 +1683,14 @@
       ]
     }
   ],
-  "footerNote": "Music Tools is an independent, free collection; your files are processed in your own browser and never uploaded. It is not affiliated with vocalremover.org or any other tool site. In-page ads keep the tools free."
+  "footerNote": "Music Tools is an independent, free collection; your files are processed in your own browser and never uploaded. It is not affiliated with vocalremover.org or any other tool site. In-page ads keep the tools free.",
+  "attribution": false,
+  "analyticsTags": {
+    "ga4": "G-N061TD7X2P",
+    "clarity": "zwaidij8fv",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "freemusictools.net"
+    }
+  }
 }
