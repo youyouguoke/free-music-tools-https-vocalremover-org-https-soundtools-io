@@ -6,6 +6,7 @@ import type { PageContent } from "../../lib/content";
 
 import HomePage from "./HomePage";
 import CutterPage from "./CutterPage";
+import HowToMergeAudioPage from "./HowToMergeAudioPage";
 import { AudioInvertToolPage } from "./AudioInvertTool";
 import JoinerPage from "./JoinerPage";
 import ContactPage from "./ContactPage";
@@ -42,5 +43,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/vocal-remover/": VocalRemoverPage,
   "/speed-changer/": SpeedChangerPage,
   "/join-2-mp3-songs/": JoinTwoSongsPage,
+  "/how-to-merge-audio-files/": HowToMergeAudioPage,
 };
 

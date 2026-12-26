@@ -1,0 +1,87 @@
+{
+  "title": "How to Merge Audio Files: Step-by-Step Guide (Free Browser Tool)",
+  "description": "Learn how to merge audio files step by step with a free online audio joiner that runs in your browser. Arrange your tracks, pick MP3 or WAV and download one merged file.",
+  "h1": "How to Merge Audio Files: Step-by-Step Guide",
+  "heroText": "Merging audio files means joining two or more recordings into one continuous track, in the exact order you choose. This guide walks you through the whole job, from picking the right files to checking the finished result. Every step happens with the free [audio joiner](/audio-joiner/), which runs in your browser: nothing to install, no account to create, and your files never leave your device.",
+  "ctas": [
+    {
+      "label": "Merge my audio files now",
+      "href": "/audio-joiner/",
+      "primary": true
+    },
+    {
+      "label": "Trim a file first instead",
+      "href": "/audio-cutter/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "who-needs-it",
+      "title": "Who merges audio files, and why a browser joiner fits",
+      "body": "Merging is one of the most common small audio jobs, and it shows up in a surprising number of workflows. If you recognize yours below, the four steps that follow will take you to a finished file in a few minutes.",
+      "items": [
+        {
+          "title": "Podcast episodes",
+          "body": "Stitch an intro, the main recording and an outro into a single publishable episode, so listeners get one file instead of three."
+        },
+        {
+          "title": "DJ sets and mixes",
+          "body": "Join finished tracks back to back into one continuous mix. The joiner inserts no gaps between files, which is exactly what a seamless set needs."
+        },
+        {
+          "title": "Voice memos and recordings",
+          "body": "Combine a day's memos, interview segments or lecture recordings into one ordered file that is easy to store, share or transcribe."
+        }
+      ]
+    },
+    {
+      "id": "step-1",
+      "title": "Step 1: Choose your files and decide the playing order",
+      "body": "Before you touch the tool, gather the two or more audio files you want to merge and decide the order they should play in the final track. This sounds obvious, but it is the step that saves you a redo later: the joiner plays the files back to back in exactly the order you arrange them, with nothing automatically re-sequenced.\n\nA practical way to plan: rename your files with leading numbers — `01-intro.mp3`, `02-interview.mp3`, `03-outro.mp3` — so the intended sequence is visible at a glance. If a recording has dead air or a false start at its edge, cut it off first with the [audio cutter](/audio-cutter/); merging clean edges is far easier than fixing a clumsy transition afterwards."
+    },
+    {
+      "id": "step-2",
+      "title": "Step 2: Open the joiner, drag the files in and arrange them",
+      "body": "Open the free [audio joiner](/audio-joiner/) and drag your files from your folder straight onto the page, or pick them with the file selector. Each file appears in the list with its name and length, so you can confirm everything made it in.\n\nNow arrange the list until it matches the order you decided in step 1. Read the list top to bottom — that is the exact sequence the merged track will play. If something is out of place, reorder it in the list before merging; it is much faster than discovering the mistake in the finished file."
+    },
+    {
+      "id": "step-3",
+      "title": "Step 3: Pick the output format and export",
+      "body": "Choose the output format for the merged file: MP3 for everyday sharing, uploading and listening, or WAV for an uncompressed result when you plan to edit the merged file further. Then start the merge.\n\nYour browser decodes each file, joins them end to end and hands you one finished audio file to download. There is no queue and no waiting room — the job starts the moment you press the button, because the processing runs on your own device rather than on a remote server."
+    },
+    {
+      "id": "step-4",
+      "title": "Step 4: Play the result back and check it",
+      "body": "A merge is not finished until you have verified it. Play the downloaded file and check two things:\n\n1. **The order.** The track should move through your files in the sequence you arranged. Listen to each boundary — the moment one file ends and the next begins — and confirm it lands where you planned.\n2. **The transitions.** The joiner inserts no gaps or silence between files, so a hard cut between recordings is normal. Decide whether that sounds right for your use, or whether you want to smooth it.\n\nIf the order is off, fix the source files and run the merge again — a second pass costs you only a minute, since there is no queue or waiting room. If a transition sounds wrong rather than merely abrupt, trim the edge of the file before it with the [audio cutter](/audio-cutter/) and merge again."
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example: three files in, one episode out",
+      "body": "Here is the whole job end to end with a small podcast episode.\n\n**Input.** Three files on the desktop: `intro.mp3` (0:15), `interview.mp3` (32:40) and `outro.mp3` (0:45).\n\n**Step 1.** The intended order is obvious — intro, interview, outro — so no renaming is needed.\n\n**Step 2.** All three files are dragged into the [audio joiner](/audio-joiner/). The list shows all three with their names and lengths, already in the right order, so no rearranging is needed.\n\n**Step 3.** MP3 is chosen, since the episode is for everyday publishing. The merge runs in the browser and produces one file to download: roughly 33 minutes and 40 seconds of continuous audio.\n\n**Step 4 (verification).** The downloaded file is played back. The intro flows into the interview at the right moment, and the interview into the outro. The joiner has added no gaps, so the boundaries are clean hard cuts — exactly what was wanted. The episode is finished and publishable.\n\nThat is the full loop: three files in, one checked file out, all without leaving the browser."
+    },
+    {
+      "id": "tips",
+      "title": "Tips for the cleanest result",
+      "body": "A merge is only as clean as the files you feed it. Two habits make the difference between a join you can hear and one you cannot.\n\nFirst, match sample rates where you can. Files recorded or exported at the same sample rate and channel layout join most smoothly — for example, a set of MP3s exported from the same session. When the source files were recorded in different places on different devices, the safest route is to convert them all to one format first with the [MP3 converter](/mp3-converter/), then merge.\n\nSecond, clean the edges before joining. Trim dead air, false starts or stray noise from the start and end of each file with the [audio cutter](/audio-cutter/). Since the joiner plays files strictly back to back with no gaps, whatever is at the edge of a file sits directly against the next one in the merged track."
+    },
+    {
+      "id": "mistakes",
+      "title": "Fixing common mistakes",
+      "body": "Most failed merges come down to one of a few small things, and each has a quick fix.\n\n- **The order came out wrong.** The merged track plays the list exactly as it was arranged, so the mistake happened in step 2. Reorder the list and run the merge again.\n- **A transition sounds jarring.** The joiner adds no silence, so an abrupt edge is usually a property of the source file. Trim that file's edge with the [audio cutter](/audio-cutter/), or add your own fades in an editor if you need a gentle blend.\n- **The result sounds different from the sources.** The files likely had different sample rates or formats. Convert them all to one format with the [MP3 converter](/mp3-converter/) first, then merge.\n- **A large merge stalls on a phone.** All processing happens in your device's memory, so very long jobs are happiest on a laptop. Move the job to a computer, or merge in smaller batches."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Which audio formats does the joiner support?",
+      "answer": "The joiner works with the common audio formats, including MP3, WAV, M4A, FLAC and OGG files. Files in different formats can be joined in one pass — each is decoded in your browser before joining — and the merged track is exported as MP3 or WAV, whichever you pick."
+    },
+    {
+      "question": "Is there a file size limit?",
+      "answer": "No upload cap applies, because your files are never uploaded. The practical limit is your device's memory, since every file is decoded and held in your browser: a laptop comfortably handles full-length albums and multi-hour sessions, while a phone is happiest with shorter jobs."
+    },
+    {
+      "question": "Are my files uploaded to a server?",
+      "answer": "No. The merge runs entirely in your browser using local audio processing, so your files never leave your device. You can keep working offline once the page has loaded, and every [tool in the collection](/) works the same way."
+    }
+  ]
+}

@@ -379,6 +379,17 @@
       "copyContractRef": "copy:8cbd5004438a21c99560bb1c8f7bdbdb5d630fe93fa2734c2d41d3e08faa393b",
       "verdict": "not_applicable",
       "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/how-to-merge-audio-files/",
+      "contentKey": "how-to-merge-audio-files",
+      "role": "guide",
+      "title": "How to Merge Audio Files: Step-by-Step Guide (Free Browser Tool)",
+      "description": "Learn how to merge audio files step by step with a free online audio joiner that runs in your browser. Arrange your tracks, pick MP3 or WAV and download one merged file.",
+      "index": true,
+      "navLabel": "How to Merge Audio",
+      "lastModified": "2026-12-26",
+      "canonical": "/how-to-merge-audio-files/"
     }
   ],
   "nav": [
@@ -402,6 +413,10 @@
         {
           "label": "Audio Cutter",
           "href": "/audio-cutter/"
+        },
+        {
+          "label": "How to Merge Audio",
+          "href": "/how-to-merge-audio-files/"
         }
       ]
     }
@@ -1653,6 +1668,10 @@
         {
           "label": "Join 2 Songs",
           "href": "/join-2-mp3-songs/"
+        },
+        {
+          "label": "How to Merge Audio",
+          "href": "/how-to-merge-audio-files/"
         }
       ]
     },
