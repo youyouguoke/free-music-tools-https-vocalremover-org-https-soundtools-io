@@ -40,6 +40,10 @@ export default function ToolPage({
           const steps = "steps" in section ? section.steps : undefined;
           const headingId = `${section.id}-title`;
 
+          // The FAQ section is rendered once, below, from content.faq; a
+          // content section with the same id would duplicate its heading ID.
+          if (section.id === "faq") return null;
+
           return (
             <section
               className="page-section"
@@ -115,7 +119,14 @@ export default function ToolPage({
           <section className="page-section" id="faq" aria-labelledby="faq-title">
             <div className="ss-container">
               <div className="section-inner">
-                <h2 id="faq-title">{t.faqTitle}</h2>
+                <h2 id="faq-title">
+                  {content.sections.find((s) => s.id === "faq")?.title ?? t.faqTitle}
+                </h2>
+                {content.sections.find((s) => s.id === "faq")?.body ? (
+                  <p className="section-lede">
+                    {content.sections.find((s) => s.id === "faq")?.body}
+                  </p>
+                ) : null}
                 <div className="faq-list">
                   {faq.map((item) => (
                     <details key={item.question}>
