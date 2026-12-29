@@ -217,9 +217,12 @@ h1, h2, h3 {
   border: 1px solid transparent;
   transition: background var(--dur), color var(--dur), border-color var(--dur);
 }
-.ss-primary {
+.ss-primary,
+.ss-tool :where(label.ss-primary, button.ss-primary),
+.ss-tool .ss-drop label.ss-primary {
   background: var(--accent);
   color: var(--on-accent);
+  border-color: transparent;
   padding: 12px 26px;
   font-size: 17px;
 }
@@ -227,16 +230,16 @@ h1, h2, h3 {
 .ss-primary:active { background: #d98d24; }
 .ss-primary:where(:disabled, [aria-disabled="true"]),
 .ss-tool .ss-primary:where(:disabled, [aria-disabled="true"]) {
-  background: transparent;
-  color: var(--text-muted);
-  border: 1px solid var(--line);
-  opacity: 1;
+  background: var(--accent);
+  color: var(--on-accent);
+  border: 1px solid transparent;
+  opacity: 0.72;
   font-size: 15.5px;
   padding: 10px 18px;
   min-block-size: 40px;
   cursor: not-allowed;
 }
-.ss-primary:where(:disabled, [aria-disabled="true"]):hover { background: transparent; }
+.ss-primary:where(:disabled, [aria-disabled="true"]):hover { background: var(--accent); }
 .ss-secondary {
   background: var(--surface-alt);
   color: var(--text);

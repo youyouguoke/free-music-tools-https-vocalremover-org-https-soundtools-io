@@ -112,7 +112,7 @@ export function PickControl({
   inputId?: string;
 }) {
   return (
-    <label className={idle ? "ss-file ss-primary pick-strong" : "ss-file ss-secondary pick-quiet"}>
+    <label className={idle ? "ss-file ss-primary pick-strong" : "ss-file ss-secondary pick-quiet"} role="button">
       {idle ? t.openAudioFile : t.changeFile}
       <input
         ref={inputRef}
@@ -154,7 +154,7 @@ export function RunButton({
     <div className="capability-actions tool-run">
       <button
         type="button"
-        className={ready || busy ? "ss-primary primary" : "ss-secondary ss-disabled"}
+        className="ss-primary primary"
         disabled={!ready || busy}
         onClick={onRun}
       >
