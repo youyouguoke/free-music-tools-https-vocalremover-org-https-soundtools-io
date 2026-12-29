@@ -204,6 +204,7 @@ const primary = {
   sampleRateLabel: "Sample rate",
   // Audio invert (phase inversion)
   invertTool: "Audio invert",
+  invertHint: "Pick left, right or both, then export WAV or MP3 and compare on headphones.",
   actionInvert: "Invert the audio",
   actionInvertNotReady: "Open a song first",
   stageInverting: "Inverting the phase…",

@@ -23,7 +23,7 @@
       "steps": [
         {
           "title": "Open your song",
-          "body": "Pick an MP3, WAV, FLAC, M4A or OGG file from your device. The waveform appears as soon as the file is decoded locally."
+          "body": "Open the file on this page. Decoding happens in the tab, and the waveform shows as soon as it finishes."
         },
         {
           "title": "Run the reduction",
