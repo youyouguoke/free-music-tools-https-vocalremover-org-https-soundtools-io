@@ -228,6 +228,7 @@ const primary = {
   moveDown: "Move {name} down in the order",
   removeClip: "Remove {name} from the list",
   joinerRun: "Merge the files",
+  moreOptions: "More options",
   joinerNotReady: "Add at least two files",
   joinerDecoding: "Decoding {name}…",
   joinerStitching: "Joining the tracks in order…",

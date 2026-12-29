@@ -154,8 +154,8 @@ export function RunButton({
     <div className="capability-actions tool-run">
       <button
         type="button"
-        className="ss-primary primary"
-        aria-disabled={!ready || busy ? "true" : undefined}
+        className={ready || busy ? "ss-primary primary" : "ss-secondary ss-disabled"}
+        disabled={!ready || busy}
         onClick={onRun}
       >
         {busy ? working : ready ? label : notReady}
@@ -343,4 +343,22 @@ export function BigReadout({
 /** "＋2" / "−3" for the pitch readout, the site's sign convention. */
 export function signedSemitones(n: number): string {
   return formatMessage(n > 0 ? "+{n}" : "{n}", { n });
+}
+
+/** Fine tuning that waits behind a closed, labelled disclosure until needed. */
+export function MoreOptions({
+  label,
+  open,
+  children,
+}: {
+  label: string;
+  open: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <details className="ss-tool-more" open={open}>
+      <summary>{label}</summary>
+      {children}
+    </details>
+  );
 }

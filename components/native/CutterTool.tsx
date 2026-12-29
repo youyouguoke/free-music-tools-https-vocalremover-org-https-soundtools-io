@@ -15,6 +15,7 @@ import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import SampleExample from "./SampleExample";
 import { loadFfmpeg } from "@/lib/ffmpeg-client";
 import {
+  MoreOptions,
   RunButton,
   ToolAlert,
   ToolSection,
@@ -98,18 +99,19 @@ export default function CutterTool({
       setState("ready");
       return;
     }
-    setState("idle");
+    // Ready as soon as a file exists: the end defaults to the file's own end
+    // (filled in once the length is known), so the run never waits on decode.
+    setEnd("");
+    setState("ready");
     void decodeAudioFile(f)
       .then((buf) => {
         setDuration(buf.duration);
         setEnd(buf.duration.toFixed(2));
         setSourcePeaks(peaksFrom([buf.getChannelData(0)], 140));
-        setState("ready");
       })
       .catch(() => {
         // Length unknown until ffmpeg runs; the run itself will report.
         setDuration(null);
-        setState("ready");
       });
   };
 
@@ -118,7 +120,11 @@ export default function CutterTool({
     return Number.isFinite(n) && n > 0 ? n : 0;
   };
 
-  const ready = file !== null && state !== "working" && num(end) > num(start);
+  const ready =
+    file !== null &&
+    state !== "working" &&
+    // An empty end means "to the end of the file" and is always runnable.
+    (end.trim() === "" || num(end) > num(start));
 
   const sourceName = useMemo(
     () => (file ? file.name.replace(/\.[^.]+$/, "") : "clip"),
@@ -141,6 +147,7 @@ export default function CutterTool({
       await ffmpeg.writeFile(inName, new Uint8Array(await file.arrayBuffer()));
       const s = num(start);
       const e = num(end) || 0;
+      const ranged = e > s;
       const fi = num(fadeIn);
       const fo = num(fadeOut);
       const filters: string[] = [];
@@ -148,7 +155,8 @@ export default function CutterTool({
       if (fo > 0) filters.push(`afade=t=out:st=${Math.max(0, e - s - fo)}:d=${fo}`);
       const outName =
         fmt === "wav" ? "out.wav" : fmt === "m4r" ? "out.m4r" : `out.${extOf(file.name)}`;
-      const args = ["-ss", String(s), "-to", String(e), "-i", inName];
+      const args = ranged ? ["-ss", String(s), "-to", String(e)] : ["-ss", String(s)];
+      args.push("-i", inName);
       if (filters.length) args.push("-af", filters.join(","));
       if (fmt === "m4r") args.push("-c:a", "aac", "-b:a", "192k");
       else if (fmt === "source") {
@@ -307,46 +315,53 @@ export default function CutterTool({
               placeholder={duration !== null ? fmtDuration(duration) : ""}
             />
           </div>
-          <div className="tool-field">
-            <label htmlFor="cfi">{t.cutterFadeIn}</label>
-            <input
-              id="cfi"
-              data-tool-input="cfi"
-              type="number"
-              min="0"
-              step="0.1"
-              value={fadeIn}
-              onChange={(ev) => setFadeIn(ev.target.value)}
-              inputMode="decimal"
-            />
-          </div>
-          <div className="tool-field">
-            <label htmlFor="cfo">{t.cutterFadeOut}</label>
-            <input
-              id="cfo"
-              data-tool-input="cfo"
-              type="number"
-              min="0"
-              step="0.1"
-              value={fadeOut}
-              onChange={(ev) => setFadeOut(ev.target.value)}
-              inputMode="decimal"
-            />
-          </div>
-          <div className="tool-field">
-            <label htmlFor="cfmt">{t.cutterFormat}</label>
-            <select
-              id="cfmt"
-              data-tool-input="cfmt"
-              value={fmt}
-              onChange={(ev) => setFmt(ev.target.value as Fmt)}
-            >
-              <option value="wav">WAV</option>
-              <option value="m4r">M4R (ringtone)</option>
-              <option value="source">{t.cutterSourceFmt}</option>
-            </select>
-          </div>
         </div>
+
+        <MoreOptions label={t.moreOptions} open={file !== null}>
+          <div className="ss-tool-part">
+            <div className="tool-fields">
+              <div className="tool-field">
+                <label htmlFor="cfi">{t.cutterFadeIn}</label>
+                <input
+                  id="cfi"
+                  data-tool-input="cfi"
+                  type="number"
+                  min="0"
+                  step="0.1"
+                  value={fadeIn}
+                  onChange={(ev) => setFadeIn(ev.target.value)}
+                  inputMode="decimal"
+                />
+              </div>
+              <div className="tool-field">
+                <label htmlFor="cfo">{t.cutterFadeOut}</label>
+                <input
+                  id="cfo"
+                  data-tool-input="cfo"
+                  type="number"
+                  min="0"
+                  step="0.1"
+                  value={fadeOut}
+                  onChange={(ev) => setFadeOut(ev.target.value)}
+                  inputMode="decimal"
+                />
+              </div>
+              <div className="tool-field">
+                <label htmlFor="cfmt">{t.cutterFormat}</label>
+                <select
+                  id="cfmt"
+                  data-tool-input="cfmt"
+                  value={fmt}
+                  onChange={(ev) => setFmt(ev.target.value as Fmt)}
+                >
+                  <option value="wav">WAV</option>
+                  <option value="m4r">M4R (ringtone)</option>
+                  <option value="source">{t.cutterSourceFmt}</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </MoreOptions>
 
         <RunButton
           label={t.cutterRun}
