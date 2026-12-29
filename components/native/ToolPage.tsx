@@ -15,7 +15,7 @@ export default function ToolPage({
   content,
   config,
   tool,
-}: Omit<NativeRouteProps, "route"> & { tool: ReactNode }) {
+}: Omit<NativeRouteProps, "route"> & { tool?: ReactNode }) {
   const t = uiStringsFor(config.language);
   const faq: ReadonlyArray<{ question: string; answer: string }> = content.faq ?? [];
 
@@ -135,18 +135,20 @@ export default function ToolPage({
                     </details>
                   ))}
                 </div>
-                <p className="home-end">
-                  <a className="text-link" href="#page-title">
-                    {t.endAction}
-                  </a>
-                </p>
+                {tool ? (
+                  <p className="home-end">
+                    <a className="text-link" href="#page-title">
+                      {t.endAction}
+                    </a>
+                  </p>
+                ) : null}
               </div>
             </div>
           </section>
         ) : null}
         </article>
 
-        {content.ctas && faq.length === 0 ? (
+        {content.ctas && (faq.length === 0 || !tool) ? (
           <section className="page-section home-start" id="start">
             <div className="ss-container">
               <div className="home-start-inner">

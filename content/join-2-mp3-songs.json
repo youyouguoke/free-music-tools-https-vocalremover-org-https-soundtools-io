@@ -3,7 +3,7 @@
   "description": "Join two MP3 songs into one file in your browser, in order, with no upload and no sign-up. Free, exports WAV or MP3.",
   "h1": "Join 2 MP3 songs online — into one file, in order",
   "heroText": "Drop two songs in, and this page merges them back to back into a single file you can download. Both stay at their own tempo — nothing is stretched, faded or re-mixed.",
-  "ctas": [{ "label": "Join two songs now", "href": "/join-2-mp3-songs/", "primary": true }],
+  "ctas": [{ "label": "Join two songs now", "href": "/audio-joiner/", "primary": true }],
   "sections": [
     {
       "id": "why-join",

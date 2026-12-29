@@ -13,6 +13,7 @@ import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import SampleExample from "./SampleExample";
 import { loadFfmpeg } from "@/lib/ffmpeg-client";
 import {
+  MoreOptions,
   RunButton,
   ToolAlert,
   ToolSection,
@@ -211,6 +212,11 @@ export default function ConverterTool({
               <option value="ogg">OGG</option>
             </select>
           </div>
+        </div>
+
+        <MoreOptions label={t.moreOptions} open={file !== null}>
+          <div className="ss-tool-part">
+            <div className="tool-fields">
           <div className="tool-field">
             <label htmlFor="vbr">{t.converterBitrate}</label>
             <select
@@ -239,7 +245,9 @@ export default function ConverterTool({
               <option value="48000">48000 Hz</option>
             </select>
           </div>
-        </div>
+            </div>
+          </div>
+        </MoreOptions>
 
         <RunButton
           label={t.converterRun}
