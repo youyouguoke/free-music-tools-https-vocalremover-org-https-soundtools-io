@@ -65,7 +65,7 @@
     {
       "id": "video-extract",
       "title": "Audio from video",
-      "body": "Open a video file, choose the audio format you want, and the converter extracts its sound track. Use it to save a lecture as MP3 for listening on a commute, or to pull the music out of a clip so the [vocal remover](/vocal-remover/) can turn it into a karaoke maker backing track."
+      "body": "Open a video file, choose the audio format you want, and the converter extracts its sound track. Use it to save a lecture as MP3 for listening on a commute, or to pull the music out of a clip so the [vocal remover](/vocal-remover/) can turn it into a karaoke maker backing track. Once that file is an MP3, change its tempo with the [audio speed changer](/speed-changer/) without uploading it."
     },
     {
       "id": "faq",
