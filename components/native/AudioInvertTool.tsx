@@ -215,7 +215,7 @@ export default function AudioInvertTool({ t }: { t: UiStrings }) {
     <ToolSection id="audio-invert" state={state} label={t.invertTool}>
       <div className="ss-tool-head">
         <h3 className="ss-tool-title">{t.invertTool}</h3>
-        <p className="ss-tool-hint">{t.dropHint}</p>
+        <p className="ss-tool-hint">{t.invertHint}</p>
       </div>
       <ToolAlert message={error} />
       <div
