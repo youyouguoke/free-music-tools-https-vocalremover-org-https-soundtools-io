@@ -39,18 +39,10 @@ export function ExampleStrip({
     { key: "voc", label: t.vocals, src: example.vocals, playLabel: t.playExampleVocals, pauseLabel: t.pauseExampleVocals, tone: "karaoke" as const },
   ];
   const toggle = useCallback((key: string) => {
-    const audio = refs.current.get(key);
-    if (!audio) return;
+    // TrackCard owns play/pause. Only stop the other example tracks.
     refs.current.forEach((a, k) => {
       if (k !== key && !a.paused) a.pause();
     });
-    if (audio.paused) {
-      void audio.play();
-      setPlaying(key);
-    } else {
-      audio.pause();
-      setPlaying(null);
-    }
   }, []);
   const use = useCallback(async () => {
     try {
@@ -84,6 +76,7 @@ export function ExampleStrip({
               else refs.current.delete(tr.key);
             }}
             onAudioEnd={() => setPlaying(null)}
+            onPlayingChange={(on) => setPlaying(on ? tr.key : (cur) => (cur === tr.key ? null : cur))}
           />
         ))}
       </div>

@@ -166,10 +166,8 @@ export default function JoinerTool({
   };
 
   const togglePlay = () => {
-    const el = audioRef.current;
-    if (!el) return;
-    if (el.paused) void el.play();
-    else el.pause();
+    // TrackCard owns play/pause on the same element. Calling play() here on a
+    // second press restarts the track before pause can stick.
   };
 
   const ready = clips.length >= 1;
@@ -268,6 +266,7 @@ export default function JoinerTool({
                 if (el) el.volume = volume;
               }}
               onAudioEnd={() => setPlaying(false)}
+              onPlayingChange={setPlaying}
               volId="joiner-vol"
             />
           </div>
