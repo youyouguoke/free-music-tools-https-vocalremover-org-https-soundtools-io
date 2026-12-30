@@ -83,7 +83,8 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                     <ul className="tool-paths">
                       {items.map((item) => (
                         <li key={item.title}>
-                          <strong>{item.title}</strong> — {inlineMd(item.body)}
+                          <h3>{item.title}</h3>
+                          <p>{inlineMd(item.body)}</p>
                         </li>
                       ))}
                     </ul>
@@ -98,33 +99,58 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           }
 
           // Every other section renders as quiet prose, with its lists when
-          // the copy carries them.
+          // the copy carries them. A figure sits beside that prose so the
+          // reading column never leaves an empty half.
+          const image = "image" in section ? section.image : undefined;
+          const prose = (
+            <>
+              <h2 id={headingId}>{section.title}</h2>
+              <p className="section-lede">{inlineMd(section.body)}</p>
+              {steps ? (
+                <ol className="how-steps">
+                  {steps.map((step) => (
+                    <li key={step.title}>
+                      <h3>{step.title}</h3>
+                      <p>{inlineMd(step.body)}</p>
+                    </li>
+                  ))}
+                </ol>
+              ) : null}
+              {items ? (
+                <ul className="points-list">
+                  {items.map((item) => (
+                    <li key={item.title}>
+                      <h3>{item.title}</h3>
+                      <p>{inlineMd(item.body)}</p>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </>
+          );
           return (
             <section className="page-section" id={section.id} key={section.id} aria-labelledby={headingId}>
               <div className="ss-container">
-                <div className="section-inner">
-                  <h2 id={headingId}>{section.title}</h2>
-                  <p className="section-lede">{inlineMd(section.body)}</p>
-                  {steps ? (
-                    <ol className="how-steps">
-                      {steps.map((step) => (
-                        <li key={step.title}>
-                          <h3>{step.title}</h3>
-                          <p>{inlineMd(step.body)}</p>
-                        </li>
-                      ))}
-                    </ol>
-                  ) : null}
-                  {items ? (
-                    <ul className="points-list">
-                      {items.map((item) => (
-                        <li key={item.title}>
-                          <strong>{item.title}</strong> {inlineMd(item.body)}
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-                </div>
+                {image ? (
+                  <div className="section-split">
+                    <div className="section-prose">{prose}</div>
+                    <figure className="section-figure">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={image.src} alt={image.alt} width={640} height={480} />
+                      <figcaption>
+                        {image.credit}
+                        {image.sourceUrl ? (
+                          <>
+                            {" "}
+                            <a href={image.sourceUrl}>{image.sourceUrl.replace("https://", "").replace("http://", "")}</a>
+                          </>
+                        ) : null}
+                      </figcaption>
+                    </figure>
+                  </div>
+                ) : (
+                  <div className="section-inner">{prose}</div>
+                )}
               </div>
             </section>
           );

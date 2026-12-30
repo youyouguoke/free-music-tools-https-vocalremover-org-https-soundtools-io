@@ -2,7 +2,7 @@
   "title": "Audio Speed Changer – Change Song Speed Online Free",
   "description": "Speed a song up or slow it down in your browser, with or without changing the pitch. Free, no upload, exports WAV or MP3.",
   "h1": "Change a song's speed — in your browser, without uploading it",
-  "heroText": "Load a file, drag the speed slider, and hear the result before you export. Keep the pitch locked when you want a track slower but still in key, or let it drift for that classic slowed-down tape feel.",
+  "heroText": "Load a file, drag the speed slider, and hear the result before you export. The pitch switch sits beside the slider, and the finished file downloads as WAV or MP3.",
   "ctas": [
     {
       "label": "Change the speed now",
@@ -14,12 +14,12 @@
     {
       "id": "why-speed",
       "title": "What changing the speed does",
-      "body": "Two things happen when a recording plays faster or slower: the tempo moves and the pitch moves with it, because both come from how fast the waveform is read. A 120 BPM song played at half speed becomes a 60 BPM song a full octave down. This tool gives you both halves of that trade separately. The **Keep pitch** setting resamples the audio so the tempo moves while the key stays where it was — that is what you want for fitting a song into a mix, a workout set or a video edit. Switch it off and you get the raw tape-style change, where slowing something down drops its pitch the way a turntable does at 33 RPM under a 45.\n\nDJs use the pitch-locked mode to beatmatch tracks that sit a few BPM apart. Editors use it to fit a cue under a fixed-length clip. And the unlocked mode is the one that makes a chorus sound like it is playing off a worn cassette — a sound that only exists because speed and pitch were once the same dial."
+      "body": "Two things happen when a recording plays faster or slower: the tempo moves and the pitch moves with it, because both come from how fast the waveform is read. A 120 BPM song played at half speed becomes a 60 BPM song a full octave down. The slider covers 0.5× to 2×, so a 4-minute song becomes about 8 minutes at the slow end and about 2 minutes at the fast end.\n\nDJs use a small move to beatmatch tracks that sit a few BPM apart. Editors use it to fit a cue under a fixed-length clip. The tape-style setting is the one that makes a chorus sound like it is playing off a worn cassette — a sound that only exists because speed and pitch were once the same dial."
     },
     {
       "id": "how-to",
       "title": "How to change the speed",
-      "body": "1. **Choose your file.** Drop an MP3, WAV, M4A, FLAC or OGG onto the panel, or click to pick one. Nothing leaves your device.\n2. **Drag the speed slider.** 1.00× is the original. Anything below slows the track down; anything above speeds it up. The new duration and the effective BPM show next to the slider as you move it.\n3. **Decide about the pitch.** With *Keep pitch* on, the key holds while the tempo moves. Turn it off for the tape-style change.\n4. **Listen, then export.** Play the result straight from the page, then download it as WAV or MP3. Undo is one drag of the slider back to 1.00×."
+      "body": "1. **Choose your file.** Drop an MP3, WAV, M4A, FLAC or OGG onto the panel, or click to pick one. Nothing leaves your device.\n2. **Drag the speed slider.** 1.00× is the original. Anything below slows the track down; anything above speeds it up. The new duration and the effective BPM show next to the slider as you move it.\n3. **Read the worked example.** A 3:20 track at 120 BPM and 1.25× exports at 2:40 and 150 BPM. At 0.75× the same track exports at about 4:27 and 90 BPM.\n4. **Listen, then export.** Play the result straight from the page, then download it as WAV or MP3. Undo is one drag of the slider back to 1.00×."
     },
     {
       "id": "closing",
@@ -30,11 +30,11 @@
   "faq": [
     {
       "question": "What is the difference between changing speed and changing pitch?",
-      "answer": "Speed changes how fast the recording plays, which moves the tempo and normally the pitch with it. Pitch shifting keeps the tempo and moves the key. With Keep pitch switched on, this tool changes the tempo while holding the key; with it off, both move together the way a tape recorder or turntable does."
+      "answer": "Speed changes how fast the recording plays. Pitch shifting is the other half: the notes move and the length stays. If you only need a key change at the original tempo, the pitch tool on the home page is the one for that job."
     },
     {
       "question": "How far can I slow a song down before it sounds bad?",
-      "answer": "With pitch locked, 0.5× to 2× stays clean on most material; beyond about 0.5× you may hear a slight softness on percussive hits. Unlocked (tape-style) stretching degrades faster, but that degradation is often the sound people are after."
+      "answer": "0.5× to 2× stays clean on most material; beyond about 0.5× you may hear a slight softness on percussive hits. The tape-style setting degrades faster, but that degradation is often the sound people are after."
     },
     {
       "question": "Does the tool change the BPM automatically?",
@@ -73,7 +73,7 @@
             "name": "What is the difference between changing speed and changing pitch?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Speed changes how fast the recording plays, which moves the tempo and normally the pitch with it. Pitch shifting keeps the tempo and moves the key. With Keep pitch switched on, this tool changes the tempo while holding the key; with it off, both move together the way a tape recorder or turntable does."
+              "text": "Speed changes how fast the recording plays. Pitch shifting is the other half: the notes move and the length stays. If you only need a key change at the original tempo, the pitch tool on the home page is the one for that job."
             }
           },
           {
@@ -81,7 +81,7 @@
             "name": "How far can I slow a song down before it sounds bad?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "With pitch locked, 0.5× to 2× stays clean on most material; beyond about 0.5× you may hear a slight softness on percussive hits. Unlocked (tape-style) stretching degrades faster, but that degradation is often the sound people are after."
+              "text": "0.5× to 2× stays clean on most material; beyond about 0.5× you may hear a slight softness on percussive hits. The tape-style setting degrades faster, but that degradation is often the sound people are after."
             }
           },
           {

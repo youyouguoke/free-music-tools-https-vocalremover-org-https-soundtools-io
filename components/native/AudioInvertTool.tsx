@@ -405,7 +405,8 @@ export function AudioInvertToolPage({ content, config }: NativeRouteProps) {
                     <ul className="points-list">
                       {items.map((item) => (
                         <li key={item.title}>
-                          <strong>{item.title}:</strong> {inlineMd(item.body)}
+                          <h3>{item.title}</h3>
+                          <p>{inlineMd(item.body)}</p>
                         </li>
                       ))}
                     </ul>

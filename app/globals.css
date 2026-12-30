@@ -562,8 +562,9 @@ h1, h2, h3 {
   line-height: 1.15;
   letter-spacing: -0.02em;
   margin: 0 0 18px;
+  max-width: 28ch;
 }
-.stage-intro { max-width: 68ch; color: var(--text-muted); margin: 22px 0 0; }
+.stage-intro { max-width: 62ch; color: var(--text-muted); margin: 22px 0 0; }
 
 .example-figure { margin: 6px 0 10px; display: grid; gap: 12px; }
 .example-audio {
@@ -628,14 +629,20 @@ main > .page-section { margin-top: var(--ss-section); }
 .flow-grid svg { width: 28px; height: 28px; }
 .flow-grid h3 { margin: 0; font-size: 16px; }
 .flow-grid p { margin: 0; color: var(--text-muted); font-size: 14.5px; }
-.section-inner { max-width: 72ch; margin: 0 auto; }
-.section-inner > h2, .reading-column h2 {
+.section-inner { max-width: 62ch; margin-inline: auto; }
+.section-inner > h2, .reading-column h2, .tools-head > h2, .stage-title, .page-article > h1, .page-article > h2 {
+  max-width: 28ch;
+}
+.section-inner > h2, .reading-column h2, .tools-head > h2, .page-article > h2 {
   font-size: 26px;
   line-height: 1.25;
   letter-spacing: -0.015em;
   margin: 0 0 14px;
 }
-.section-lede { color: var(--text-muted); max-width: 68ch; margin: 0 0 18px; }
+.section-lede, .tools-head > .section-lede, .page-article > .section-lede, .stage-intro, .reading-column > p, .prose > p {
+  max-width: 62ch;
+}
+.section-lede { color: var(--text-muted); margin: 0 0 18px; }
 
 .step-grid {
   list-style: none;
@@ -1172,9 +1179,9 @@ main > .page-section { margin-top: var(--ss-section); }
 .tool-card-meta { color: var(--text-muted); font-size: 13.5px; }
 .tool-card-open { font-size: 14.5px; font-weight: 700; color: var(--secondary); text-decoration: underline; text-underline-offset: 3px; }
 .tool-card:hover .tool-card-open { color: var(--text); text-decoration-color: var(--text); }
-.tool-paths { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; max-width: 70ch; }
-.tool-paths li { color: var(--text-muted); font-size: 15px; }
-.tool-paths strong { color: var(--text); }
+.tool-paths { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.tool-paths li { color: var(--text-muted); font-size: 15px; background: var(--surface); border-radius: 12px; padding: 14px 16px; display: grid; gap: 4px; align-content: start; }
+.tool-paths strong { color: var(--text); display: block; }
 
 @media (max-width: 980px) { .tool-matrix { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 620px) { .tool-matrix { grid-template-columns: 1fr; } }
@@ -1217,9 +1224,83 @@ main > .page-section { margin-top: var(--ss-section); }
 .page-section > .ss-container,
 .tool-stage > .ss-container { inline-size: 100%; margin-inline: 0; }
 
-/* Reading columns keep their measure but start on the section's edge. */
+/* One reading measure, centred in the container — never a left column with an empty half. */
 .page-section > .ss-container > .section-inner,
-.page-section > .ss-container > .home-start-inner {
-  max-inline-size: 760px;
+.page-section > .ss-container > .home-start-inner,
+.tool-stage > .ss-container > .stage-intro,
+.page-article {
+  max-inline-size: 62ch;
+  margin-inline: auto;
+}
+.page-section > .ss-container > .section-split {
+  max-inline-size: none;
   margin-inline: 0;
+}
+
+/* A figure beside the prose, so a text section never leaves an empty half. */
+.section-split {
+  display: grid;
+  grid-template-columns: minmax(0, 62ch) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+.section-figure { margin: 0; }
+.section-figure img { width: 100%; height: auto; border-radius: 12px; display: block; }
+.section-figure figcaption { margin-top: 8px; color: var(--text-muted); font-size: 13px; }
+.section-prose > h2,
+.section-prose > .section-lede,
+.section-prose p { max-width: 62ch; }
+.section-prose > h2 { max-width: 28ch; }
+
+/* Tool paths: one card per tool, title on its own line, so the list scans. */
+.tool-paths {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: none;
+}
+.tool-paths li {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface);
+  border-radius: 12px;
+}
+.tool-paths h3,
+.points-list h3 { display: block; font-weight: 650; font-size: 16px; margin: 0 0 4px; max-width: none; }
+.tool-paths p,
+.points-list p { margin: 0; color: var(--text-muted); font-size: 14.5px; max-width: 48ch; }
+.points-list {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: none;
+}
+.points-list li {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface);
+  border-radius: 12px;
+}
+
+/* The example's own output, kept apart from the visitor's drop zone. */
+.sample-output {
+  margin-top: 12px;
+  padding: 12px;
+  background: var(--bg);
+  border-radius: 10px;
+}
+.sample-wave { width: 100%; height: 36px; display: block; }
+.sample-output-meta { margin: 8px 0 0; font-size: 13px; color: var(--text-muted); }
+.sample-player { width: 100%; margin-top: 8px; }
+
+@media (max-width: 720px) {
+  .section-split,
+  .tool-paths,
+  .points-list { grid-template-columns: 1fr; }
 }

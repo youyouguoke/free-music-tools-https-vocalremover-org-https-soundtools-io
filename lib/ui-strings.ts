@@ -175,6 +175,8 @@ const primary = {
   speedTool: "Audio speed changer",
   stageStretching: "Time-stretching…",
   speedReadout: "{tempo}%",
+  // The one place the keep-pitch fact is stated, beside the speed field.
+  speedPitchHeld: "With Keep pitch on, the key holds while the tempo moves.",
   speedDone: "Pitch untouched — only the tempo moved.",
   startOverSpeed: "Change another song's speed",
   // BPM finder

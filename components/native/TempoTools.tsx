@@ -254,6 +254,7 @@ function StretchTool({ t, kind }: { t: UiStrings; kind: "pitch" | "speed" }) {
               if (!Number.isNaN(v)) setValue(v);
             }}
           />
+          {kind === "speed" ? <p className="tool-fieldhint">{t.speedPitchHeld}</p> : null}
         </div>
       </div>
       <RunButton
