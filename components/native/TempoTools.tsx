@@ -276,15 +276,7 @@ function StretchTool({ t, kind }: { t: UiStrings; kind: "pitch" | "speed" }) {
               duration={fmtDuration(result.duration)}
               playing={playing}
               onToggle={() => {
-                const audio = audioRef.current;
-                if (!audio) return;
-                if (audio.paused) {
-                  void audio.play();
-                  setPlaying(true);
-                } else {
-                  audio.pause();
-                  setPlaying(false);
-                }
+                // TrackCard owns play/pause on the same element.
               }}
               playLabel={t.playResult}
               pauseLabel={t.pauseResult}
@@ -301,6 +293,7 @@ function StretchTool({ t, kind }: { t: UiStrings; kind: "pitch" | "speed" }) {
               }}
               audioSrc={result.url}
               onAudioEnd={() => setPlaying(false)}
+              onPlayingChange={setPlaying}
             />
             <p className="tool-doneline">{copy.doneLine}</p>
           </>

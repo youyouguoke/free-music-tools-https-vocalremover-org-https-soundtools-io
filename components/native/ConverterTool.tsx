@@ -271,10 +271,7 @@ export default function ConverterTool({
               duration={fmtDuration(result.duration)}
               playing={playing}
               onToggle={() => {
-                const el = audioRef.current;
-                if (!el) return;
-                if (el.paused) void el.play();
-                else el.pause();
+                // TrackCard owns play/pause on the same element.
               }}
               playLabel={t.play}
               pauseLabel={t.pause}
@@ -294,6 +291,7 @@ export default function ConverterTool({
                 if (el) el.volume = volume;
               }}
               onAudioEnd={() => setPlaying(false)}
+              onPlayingChange={setPlaying}
               volId="converter-vol"
             />
           </div>

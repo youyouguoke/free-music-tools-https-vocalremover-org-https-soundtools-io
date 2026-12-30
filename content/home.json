@@ -1,6 +1,6 @@
 {
-  "title": "Music Tools Collection – 6 Free Online Audio Tools",
-  "description": "A collection of free online audio tools that run in your browser: merge tracks with the audio joiner, trim audio, convert formats, reduce vocals or noise. No sign-up, nothing uploaded.",
+  "title": "Music Tools Collection – 8 Free Online Audio Tools, No Upload",
+  "description": "Eight free online audio tools that run in your browser: join tracks, trim a clip, convert formats, change speed, invert a channel, or reduce vocals and noise. No sign-up, nothing uploaded.",
   "h1": "Music Tools Collection",
   "heroText": "Music Tools is a collection of eight free online audio tools for the jobs that come up around sound files: joining tracks into one file, trimming a clip out of a longer recording, converting between formats, reducing vocals or background noise. Every tool runs entirely in your browser, so your files never leave your device, and none of them asks you to sign up.",
   "ctas": [
@@ -44,6 +44,14 @@
         {
           "title": "Audio Invert",
           "body": "Inverts the polarity of one channel. A small, specific tool that also helps push vocals further down when the vocal remover is not enough on its own. [Invert a channel](/audio-invert/)."
+        },
+        {
+          "title": "Audio Speed Changer",
+          "body": "Speed a song up or slow it down in your browser, with or without changing the pitch, then export WAV or MP3. Nothing is uploaded. [Change the speed](/speed-changer/)."
+        },
+        {
+          "title": "Join 2 MP3 Songs",
+          "body": "Join two MP3 songs into one file in your browser, in the order you choose, then download the result. [Join two songs](/join-2-mp3-songs/)."
         }
       ]
     },
@@ -106,7 +114,8 @@
       },
       {
         "@type": "WebSite",
-        "name": "Music Tools",
+        "name": "Music Tools Collection – 8 Free Online Audio Tools, No Upload",
+        "description": "Eight free online audio tools that run in your browser: join tracks, trim a clip, convert formats, change speed, invert a channel, or reduce vocals and noise. No sign-up, nothing uploaded.",
         "url": "https://freemusictools.net/"
       },
       {

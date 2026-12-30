@@ -333,8 +333,11 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": `${homeUrl}#website`,
-    name: config.title || config.brandName,
-    description: config.description,
+    // The home route's own title and description, the same values the document
+    // head carries — not the short brand name, which left search engines a
+    // different name than the page itself.
+    name: pageTitle,
+    description: pageDescription,
     url: homeUrl,
     publisher: { "@id": `${homeUrl}#organization` },
   } : null;

@@ -4,7 +4,7 @@
 // the console pieces every tool on the page shares (section shell, file pick,
 // primary action, working panel, result track card).
 
-import { type ReactNode, type RefObject } from "react";
+import { type ReactNode, type RefObject, useEffect, useRef, useState } from "react";
 
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 
@@ -221,6 +221,7 @@ export function TrackCard({
   audioRef,
   audioSrc,
   onAudioEnd,
+  onPlayingChange,
   volId,
 }: {
   tone: "inst" | "voc" | "karaoke" | "single";
@@ -246,8 +247,53 @@ export function TrackCard({
   audioRef?: (el: HTMLAudioElement | null) => void;
   audioSrc?: string;
   onAudioEnd?: () => void;
+  /** Fired when the element actually starts or stops, so the button matches playback. */
+  onPlayingChange?: (playing: boolean) => void;
   volId: string;
 }) {
+  const elRef = useRef<HTMLAudioElement | null>(null);
+  // The button follows the element, not the parent flag. A second press must
+  // pause even when the parent still thinks playback has not started.
+  const [live, setLive] = useState(playing);
+  const setBoth = (next: boolean) => {
+    setLive(next);
+    onPlayingChange?.(next);
+  };
+  useEffect(() => {
+    const el = elRef.current;
+    if (!el) return;
+    const onPlay = () => setBoth(true);
+    const onStop = () => setBoth(false);
+    el.addEventListener("play", onPlay);
+    el.addEventListener("pause", onStop);
+    el.addEventListener("ended", onStop);
+    return () => {
+      el.removeEventListener("play", onPlay);
+      el.removeEventListener("pause", onStop);
+      el.removeEventListener("ended", onStop);
+    };
+  }, [audioSrc, onPlayingChange]);
+  const toggle = () => {
+    const el = elRef.current;
+    if (!el || !el.src) {
+      onToggle();
+      setBoth(!live);
+      return;
+    }
+    // Own the element here. Parent onToggle handlers must not call play() on
+    // a second press: that restarts the track before pause can stick.
+    if (el.paused) {
+      const started = el.play();
+      if (started && typeof started.then === "function") {
+        started.then(() => setBoth(true)).catch(() => setBoth(false));
+      } else {
+        setBoth(true);
+      }
+    } else {
+      el.pause();
+      setBoth(false);
+    }
+  };
   return (
     <div className={`tool-track tone-${tone}`}>
       <div className="tool-track-head">
@@ -260,12 +306,12 @@ export function TrackCard({
         <button
           type="button"
           className="ss-secondary tool-play"
-          aria-label={playing ? pauseLabel : playLabel}
-          aria-pressed={playing}
-          onClick={onToggle}
+          aria-label={live ? pauseLabel : playLabel}
+          aria-pressed={live}
+          onClick={toggle}
         >
-          {playing ? <PauseIcon /> : <PlayIcon />}
-          <span>{playing ? t.pause : t.play}</span>
+          {live ? <PauseIcon /> : <PlayIcon />}
+          <span>{live ? t.pause : t.play}</span>
         </button>
         {volume !== undefined && onVolume ? (
           <span className="tool-volwrap">
@@ -309,11 +355,18 @@ export function TrackCard({
       </div>
       {audioSrc ? (
         <audio
-          ref={audioRef}
+          ref={(el) => {
+            elRef.current = el;
+            audioRef?.(el);
+          }}
           src={audioSrc}
           preload="metadata"
-          onEnded={onAudioEnd}
-          onPause={onAudioEnd}
+          onPlay={() => setBoth(true)}
+          onEnded={() => {
+            setBoth(false);
+            onAudioEnd?.();
+          }}
+          onPause={() => setBoth(false)}
         />
       ) : null}
     </div>

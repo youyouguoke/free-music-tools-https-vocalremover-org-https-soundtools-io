@@ -70,7 +70,7 @@ export default function AudioInvertTool({ t }: { t: UiStrings }) {
   const [error, setError] = useState("");
   const [originalUrl, setOriginalUrl] = useState("");
   const [originalPeaks, setOriginalPeaks] = useState<number[] | undefined>(undefined);
-  const [playing, setPlaying] = useState<"original" | "inverted" | null>(null);
+  const [playing, setPlaying] = useState<"original" | "inverted" | "ex-orig" | "ex-inv" | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const runId = useRef(0);
   const urls = useRef<string[]>([]);
@@ -193,18 +193,13 @@ export default function AudioInvertTool({ t }: { t: UiStrings }) {
   }, [takeFile, t]);
 
   const toggle = useCallback(
-    (which: "original" | "inverted") => {
-      const el = which === "original" ? originalAudio.current : invertedAudio.current;
-      const other = which === "original" ? invertedAudio.current : originalAudio.current;
-      if (!el) return;
-      if (playing === which) {
-        el.pause();
-        return;
-      }
+    (which: "original" | "inverted" | "ex-orig" | "ex-inv") => {
+      // TrackCard owns play/pause. Only stop the other preview so one plays at a time.
+      const other =
+        which === "original" || which === "ex-orig" ? invertedAudio.current : originalAudio.current;
       other?.pause();
-      void el.play();
     },
-    [playing],
+    [],
   );
 
   const stopped = useCallback((which: "original" | "inverted") => () => {
@@ -281,6 +276,7 @@ export default function AudioInvertTool({ t }: { t: UiStrings }) {
                 }}
                 audioSrc={originalUrl}
                 onAudioEnd={stopped("original")}
+                onPlayingChange={(on) => setPlaying(on ? "original" : (cur) => (cur === "original" ? null : cur))}
                 volId="invert-vol-original"
               />
               <TrackCard
@@ -298,6 +294,7 @@ export default function AudioInvertTool({ t }: { t: UiStrings }) {
                 }}
                 audioSrc={result.url}
                 onAudioEnd={stopped("inverted")}
+                onPlayingChange={(on) => setPlaying(on ? "inverted" : (cur) => (cur === "inverted" ? null : cur))}
                 volumeLabel={t.volumeInverted}
                 volume={1}
                 onVolume={() => undefined}
@@ -320,8 +317,28 @@ export default function AudioInvertTool({ t }: { t: UiStrings }) {
           <h4 className="tool-example-heading">{t.exampleHeadingInvert}</h4>
           <p className="tool-example-body">{t.exampleBodyInvert}</p>
           <div className="tool-example-players">
-            <audio controls preload="none" src={EXAMPLE.original} aria-label={`${t.original}: ${EXAMPLE.title}`} />
-            <audio controls preload="none" src={EXAMPLE.inverted} aria-label={`${t.invertedTrack}: ${EXAMPLE.title}`} />
+            <TrackCard
+              t={t}
+              tone="single"
+              label={`${t.original}: ${EXAMPLE.title}`}
+              playing={false}
+              onToggle={() => undefined}
+              playLabel={t.playOriginal}
+              pauseLabel={t.pauseOriginal}
+              audioSrc={EXAMPLE.original}
+              volId="invert-ex-orig"
+            />
+            <TrackCard
+              t={t}
+              tone="single"
+              label={`${t.invertedTrack}: ${EXAMPLE.title}`}
+              playing={false}
+              onToggle={() => undefined}
+              playLabel={t.playInverted}
+              pauseLabel={t.pauseInverted}
+              audioSrc={EXAMPLE.inverted}
+              volId="invert-ex-inv"
+            />
           </div>
           <p className="tool-example-actions">
             <button type="button" className="ss-secondary" onClick={() => void useExample()}>

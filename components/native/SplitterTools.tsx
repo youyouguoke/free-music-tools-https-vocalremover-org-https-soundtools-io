@@ -248,18 +248,11 @@ function SplitterTool({
   }, [tracks]);
 
   const toggle = useCallback((key: string) => {
-    const audio = audioRefs.current.get(key);
-    if (!audio) return;
+    // TrackCard owns play/pause on the same element. A second call to play()
+    // here restarts the track before pause can stick.
     audioRefs.current.forEach((a, k) => {
       if (k !== key && !a.paused) a.pause();
     });
-    if (audio.paused) {
-      void audio.play();
-      setPlaying(key);
-    } else {
-      audio.pause();
-      setPlaying(null);
-    }
   }, []);
 
   const setVolume = useCallback((key: string, v: number) => {
@@ -431,6 +424,7 @@ function SplitterTool({
                 }}
                 audioSrc={track.url}
                 onAudioEnd={() => setPlaying(null)}
+                onPlayingChange={(on) => setPlaying(on ? track.key : (cur) => (cur === track.key ? null : cur))}
               />
             );
           })}
