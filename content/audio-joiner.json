@@ -53,7 +53,7 @@
     },
     {
       "question": "Is my audio uploaded to a server?",
-      "answer": "No. The merge runs entirely in your browser using local browser audio processing, so your files never leave your device. You can even keep working offline once the page has loaded, and every [tool in the collection](/) works the same way."
+      "answer": "No. The merge runs entirely in your browser using local browser audio processing, so your files never leave your device. You can even keep working offline once the page has loaded, and every [tool in the collection](/) works the same way. Just joining two songs? The dedicated [join 2 mp3 songs online](/join-2-mp3-songs/) page does that in one step."
     }
   ],
   "schema": {
